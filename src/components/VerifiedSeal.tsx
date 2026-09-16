@@ -43,18 +43,27 @@ export default function VerifiedSeal({ size = 88, className }: VerifiedSealProps
     };
     let colors = getColors();
 
+    // A soft base fill plus a sweeping point light, so the ring reads as a
+    // struck metal medallion instead of a flat-shaded ring — the highlight
+    // travels across its surface as it orbits.
+    const ambient = new THREE.AmbientLight(0xffffff, 0.7);
+    scene.add(ambient);
+    const glint = new THREE.PointLight(0xffffff, 3.5, 20, 2);
+    glint.position.set(2, 2, 3);
+    scene.add(glint);
+
     const group = new THREE.Group();
     scene.add(group);
 
-    // Outer ring — the seal's rim
+    // Outer ring — the seal's rim, metallic so the glint above actually reads
     const ringGeo = new THREE.TorusGeometry(1.3, 0.09, 16, 64);
-    const ringMat = new THREE.MeshBasicMaterial({ color: colors.ring });
+    const ringMat = new THREE.MeshStandardMaterial({ color: colors.ring, metalness: 0.75, roughness: 0.28 });
     const ring = new THREE.Mesh(ringGeo, ringMat);
     group.add(ring);
 
     // Notched inner rim, evenly spaced — reads as a coin/medal edge
     const notchGeo = new THREE.BoxGeometry(0.06, 0.16, 0.16);
-    const notchMat = new THREE.MeshBasicMaterial({ color: colors.ring, transparent: true, opacity: 0.55 });
+    const notchMat = new THREE.MeshStandardMaterial({ color: colors.ring, metalness: 0.6, roughness: 0.4, transparent: true, opacity: 0.7 });
     const notches = new THREE.Group();
     const notchCount = 16;
     for (let i = 0; i < notchCount; i++) {
@@ -120,6 +129,9 @@ export default function VerifiedSeal({ size = 88, className }: VerifiedSealProps
       core.rotation.x = elapsed * 0.6;
       core.rotation.y = elapsed * 0.8;
       checkGroup.rotation.z = -elapsed * 0.15;
+
+      glint.position.x = Math.sin(elapsed * 0.6) * 2.2;
+      glint.position.y = Math.cos(elapsed * 0.5) * 1.6 + 0.4;
 
       renderer.render(scene, camera);
     };

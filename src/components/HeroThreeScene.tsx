@@ -2,6 +2,10 @@
 
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 interface HeroThreeSceneProps {
   className?: string;
@@ -48,9 +52,30 @@ export default function HeroThreeScene({ className }: HeroThreeSceneProps) {
         glass: dark ? 0x3b82f6 : 0x2563eb,
         ui: dark ? 0x34d399 : 0x059669,
         particles: dark ? 0x93c5fd : 0x475569,
+        panel: dark ? 0x13203c : 0xffffff,
       };
     };
     let colors = getColors();
+
+    // UnrealBloomPass's combine step doesn't carry alpha through, so a
+    // transparent scene.background would come out fully opaque anyway (a
+    // black rectangle instead of "no pixel drawn"). Painting an explicit
+    // background that matches the card behind this canvas keeps the bloom
+    // pass safe without a visible seam.
+    scene.background = new THREE.Color(colors.panel);
+
+    // Bloom makes the wireframe edges and the screen glass genuinely glow
+    // instead of just being bright-colored lines. It only makes sense
+    // against the dark panel: a bloom threshold that reads as "glow the
+    // bright bits" on a near-black background reads as "glow the entire
+    // background" once that background is white, blowing the whole scene
+    // out — so bloom is dark-mode only.
+    const composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    const bloomPass = new UnrealBloomPass(new THREE.Vector2(width, height), 0.7, 0.55, 0.15);
+    bloomPass.enabled = isDark();
+    composer.addPass(bloomPass);
+    composer.addPass(new OutputPass());
 
     // -------------------------------------------------------------------------
     // 1. The laptop — base, hinge and screen, built from primitives.
@@ -243,6 +268,8 @@ export default function HeroThreeScene({ className }: HeroThreeSceneProps) {
       padMat.color.setHex(colors.ui);
       camDotMat.color.setHex(colors.ui);
       particleMat.color.setHex(colors.particles);
+      (scene.background as THREE.Color).setHex(colors.panel);
+      bloomPass.enabled = isDark();
       uiLines.forEach((line, i) => {
         (line.material as THREE.LineBasicMaterial).color.setHex(i === 0 ? colors.ui : colors.screenFrame);
       });
@@ -264,6 +291,8 @@ export default function HeroThreeScene({ className }: HeroThreeSceneProps) {
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
       renderer.setSize(width, height);
+      composer.setSize(width, height);
+      bloomPass.resolution.set(width, height);
     };
     const resizeObserver = new ResizeObserver(handleResize);
     resizeObserver.observe(container);
@@ -353,7 +382,7 @@ export default function HeroThreeScene({ className }: HeroThreeSceneProps) {
         });
       }
 
-      renderer.render(scene, camera);
+      composer.render();
     };
 
     animate();
@@ -390,6 +419,8 @@ export default function HeroThreeScene({ className }: HeroThreeSceneProps) {
       camDotMat.dispose();
       particleGeo.dispose();
       particleMat.dispose();
+      bloomPass.dispose();
+      composer.dispose();
       renderer.dispose();
 
       if (container.contains(renderer.domElement)) {

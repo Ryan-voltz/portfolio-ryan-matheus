@@ -21,6 +21,7 @@ import ScheduleOfWorks from '@/components/ScheduleOfWorks';
 import ContactBlock from '@/components/ContactBlock';
 import TitleBlock from '@/components/TitleBlock';
 import CredentialsSection from '@/components/CredentialsSection';
+import SignalCore from '@/components/SignalCore';
 import Reveal from '@/components/Reveal';
 import HeroThreeScene from '@/components/HeroThreeScene';
 import TiltCard from '@/components/TiltCard';
@@ -363,6 +364,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <div className="field-grid" aria-hidden />
           <CredentialsSection />
         </Reveal>
+
+        <SignalCore />
 
         {/* ------------------------------------------------------------------
             DETAILS A / B / C — the three cases, each given the full measure.
