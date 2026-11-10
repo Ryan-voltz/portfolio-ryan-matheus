@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -9,18 +10,18 @@ import { absolute, alternates } from '@/lib/seo';
 import { Link } from '@/i18n/navigation';
 
 import Header from '@/components/Header';
-import SheetFrame from '@/components/SheetFrame';
 import DockedActions from '@/components/DockedActions';
 import { CaseJsonLd } from '@/components/JsonLd';
-import Cartouche from '@/components/Cartouche';
-import SectionHead from '@/components/SectionHead';
-import MountedShot from '@/components/MountedShot';
-import RedlineNote from '@/components/RedlineNote';
 import TitleBlock from '@/components/TitleBlock';
-import Reveal from '@/components/Reveal';
-import { ArrowRight, ArrowLeft, ArrowOut } from '@/components/Icons';
+import Stamp from '@/components/manifest/Stamp';
+import CaseMotion from '@/components/case/CaseMotion';
+import SmoothScroll from "@/components/manifest/SmoothScroll";
+import RouteRail from "@/components/manifest/RouteRail";
+import { ArrowRight, ArrowLeft, ArrowOut, WhatsApp } from '@/components/Icons';
 
 const stackKey = (name: string) => name.toLowerCase().replace(/[^a-z]/g, '');
+const pad = (n: number) => String(n).padStart(2, '0');
+const ROTATIONS = [-7, -4, -8, -3];
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) =>
@@ -44,7 +45,7 @@ export async function generateMetadata({
     description: t('summary'),
     alternates: alternates(locale as Locale, path),
     openGraph: {
-      title: `${t('name')} — ${site.name}`,
+      title: `${t('name')} | ${site.name}`,
       description: t('summary'),
       url: absolute(locale as Locale, path),
     },
@@ -70,7 +71,15 @@ export default async function CasePage({
   const nav = await getTranslations('nav');
   const hm = await getTranslations('home');
   const contact = await getTranslations('contact');
+  const mc = await getTranslations('manifest.cases');
+  const mh = await getTranslations('manifest');
+  const k = await getTranslations('case');
   const { previous, next } = getSiblings(slug);
+
+  const index = featuredProjects.findIndex((p) => p.slug === slug) + 1;
+  const total = featuredProjects.length;
+  const code = `${pad(index)} / ${pad(total)}`;
+  const wa = whatsappHref(contact('whatsappMessage'));
 
   const stations = [
     { id: 'top', name: s('stationOverview') },
@@ -81,6 +90,7 @@ export default async function CasePage({
   ];
 
   const delivered = ['d1', 'd2', 'd3', 'd4'] as const;
+  const siblingIndex = (sl: string) => pad(featuredProjects.findIndex((p) => p.slug === sl) + 1);
 
   return (
     <>
@@ -95,130 +105,156 @@ export default async function CasePage({
       <a href="#main" className="u-skip u-label">
         {c('skipToContent')}
       </a>
-      <SheetFrame />
+      <RouteRail stations={stations} />
       <Header stations={stations} />
 
+      <SmoothScroll>
       <main id="main">
-        <Reveal as="section" id="top" className="relative scroll-mt-28">
-          <div className="field-grid" aria-hidden />
-          <div className="sheet relative py-14 md:py-20">
-            <Link
-              href="/#work"
-              className="inline-flex items-center gap-2 rounded-lg border border-[var(--rule)] bg-[var(--card)] px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--ink-2)] transition-all duration-200 hover:border-[var(--brand)] hover:text-[var(--brand-ink)] no-underline shadow-2xs"
-            >
-              <ArrowLeft size={13} />
-              {s('backToSheet')}
-            </Link>
+        <CaseMotion>
+          {/* FIRST VIEWPORT: the manifest header ------------------------- */}
+          <section id="top" aria-labelledby="case-name" className="relative scroll-mt-28">
+            <div className="sheet pb-14 pt-8 md:pb-20 md:pt-12">
+              <div data-hero-rise className="flex flex-wrap items-center justify-between gap-4">
+                <Link href="/#work" className="mf-ghost">
+                  <ArrowLeft size={14} />
+                  {k('back')}
+                </Link>
+                <p className="mf-code">
+                  <span className="text-[var(--stamp-ink)]">{mc('consignment')}</span> {code}
+                </p>
+              </div>
 
-            <div className="mt-10 grid items-end gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,1fr)_auto]">
-              <div>
-                <div className="flex items-center gap-3">
-                  <span className="inline-flex items-center rounded-md bg-[var(--brand)]/10 px-2.5 py-1 text-xs font-bold text-[var(--brand-ink)]">
-                    Case {project.callout}
-                  </span>
-                  <span className="text-xs font-medium text-[var(--ink-3)]">
-                    · {t('type')}
-                  </span>
+              <div className="mt-10 grid gap-x-12 gap-y-10 md:mt-14 lg:grid-cols-12 lg:items-end">
+                <div className="lg:col-span-7">
+                  <h1 id="case-name">
+                    <span data-case-name className="mf-display block text-[clamp(3rem,1.6rem+7vw,7.5rem)]">
+                      {t('name')}
+                    </span>
+                  </h1>
+                  <p data-hero-rise className="mt-4 font-medium text-[var(--stamp-ink)]">
+                    {t('type')}
+                  </p>
+                  <p data-hero-rise className="u-lead mt-6 max-w-[56ch]">
+                    {t('summary')}
+                  </p>
+                  <div data-hero-rise className="mt-9 flex flex-wrap gap-3">
+                    <a href={project.url} target="_blank" rel="noreferrer noopener" className="mf-dispatch">
+                      {mc('visit')}
+                      <ArrowOut size={16} />
+                    </a>
+                    <a href={wa} target="_blank" rel="noreferrer noopener" className="mf-ghost">
+                      <WhatsApp size={16} />
+                      {mh('dispatch')}
+                    </a>
+                  </div>
                 </div>
 
-                <h1 className="u-display marks mt-7 text-[clamp(2.5rem,7.6vw,4.75rem)]">
-                  {t('name')}
-                </h1>
-
-                <p className="u-lead marks mt-7 max-w-[56ch]">{t('summary')}</p>
-
-                <div className="marks mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
-                  <a
-                    href={project.url}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="plate"
-                  >
-                    {s('visitLive')}
-                    <ArrowOut size={16} />
-                  </a>
-                  <span className="u-num text-[0.8125rem] tracking-[0.04em] text-[var(--ink-3)]">
-                    {project.domain}
-                  </span>
+                <div className="lg:col-span-5">
+                  <dl data-hero-rise className="relative border-t border-[var(--rule-strong)]">
+                    <div className="mf-row grid-cols-[7rem_minmax(0,1fr)]">
+                      <dt className="mf-code">{mc('destination')}</dt>
+                      <dd className="min-w-0">
+                        <a
+                          href={project.url}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          className="u-num inline-block break-all py-2 text-sm text-[var(--ink)] underline decoration-[var(--rule-strong)] hover:decoration-[var(--stamp)]"
+                        >
+                          {project.domain}
+                        </a>
+                      </dd>
+                    </div>
+                    <div className="mf-row grid-cols-[7rem_minmax(0,1fr)]">
+                      <dt className="mf-code">{k('status')}</dt>
+                      <dd className="text-sm text-[var(--ink)]">{k('statusLive')}</dd>
+                    </div>
+                    <div className="mf-row grid-cols-[7rem_minmax(0,1fr)]">
+                      <dt className="mf-code">{mc('cargo')}</dt>
+                      <dd className="text-sm text-[var(--ink)]">{project.stack.join(' / ')}</dd>
+                    </div>
+                    <div className="mf-row grid-cols-[7rem_minmax(0,1fr)]">
+                      <dt className="mf-code">{k('author')}</dt>
+                      <dd className="text-sm text-[var(--ink-2)]">{mc('author')}</dd>
+                    </div>
+                    <Stamp
+                      label={mc('liveStamp')}
+                      sub={project.domain}
+                      rotate={-6}
+                      strike="pending"
+                      className="data-hero-stamp absolute -top-5 right-0 bg-[var(--sheet)]"
+                    />
+                  </dl>
                 </div>
               </div>
 
-              <Cartouche
-                className="marks w-full max-w-sm lg:w-auto"
-                rows={[
-                  { label: c('drawnBy'), value: c('soleAuthor') },
-                  { label: c('stack'), value: project.stack.join(' · ') },
-                  { label: c('status'), value: hm('meta.status'), accent: true },
-                ]}
-              />
+              <figure data-case-sheet className="mf-shot mt-14 md:mt-16">
+                <div className="flex items-center justify-between gap-3 border-b border-[var(--rule-strong)] bg-[var(--sheet)] px-4 py-2.5">
+                  <span className="mf-code truncate">{project.domain}</span>
+                  <span className="mf-code">{code}</span>
+                </div>
+                <Image
+                  src={project.shot}
+                  alt={t('shotAlt')}
+                  width={1600}
+                  height={1000}
+                  priority
+                  sizes="(min-width: 1280px) 1200px, 100vw"
+                />
+                <figcaption className="mf-code border-t border-[var(--rule-strong)] bg-[var(--sheet)] px-4 py-2.5 normal-case tracking-[0.04em]">
+                  {k('shotCaption')}
+                </figcaption>
+              </figure>
             </div>
+          </section>
 
-            <div className="marks mt-14 md:mt-16">
-              <MountedShot
-                src={project.shot}
-                alt={t('shotAlt')}
-                caption={`${c('detail')} ${project.callout} — ${project.domain}`}
-                url={project.url}
-                priority
-                sizes="(max-width: 1023px) 100vw, 92vw"
-                expandLabel={c('expand', { name: t('name') })}
-                closeLabel={c('close')}
-                bleed
-              />
-            </div>
-          </div>
-        </Reveal>
+          <div className="mf-perf" aria-hidden />
 
-        {/* CONTEXT + CHALLENGE ------------------------------------------- */}
-        <Reveal as="section" id="context" className="field scroll-mt-28 py-20 md:py-24">
-          <div className="sheet">
-            <SectionHead
-              gutter={s('gutterContext')}
-              headingId="context-heading"
-              heading={s('headingContext')}
-            />
-            <div className="mt-12 grid gap-x-12 gap-y-10 lg:grid-cols-[9rem_minmax(0,1fr)]">
-              <div className="hidden lg:block" />
-              <div className="marks space-y-10">
-                <p className="u-body text-[1.0625rem] leading-relaxed">{t('context')}</p>
-                <div className="border-t border-[var(--rule)] pt-10">
-                  <h3 className="u-h3">{s('headingChallenge')}</h3>
+          {/* CONTEXT + CHALLENGE: calm reading column ------------------- */}
+          <section id="context" aria-labelledby="context-heading" className="mf-section">
+            <div data-rise-group className="sheet grid gap-x-12 gap-y-8 lg:grid-cols-12">
+              <div className="lg:col-span-4">
+                <h2 data-rise id="context-heading" className="mf-h2">
+                  {s('headingContext')}
+                </h2>
+              </div>
+              <div className="max-w-[68ch] lg:col-span-8">
+                <p data-rise className="u-body text-[1.0625rem] leading-relaxed">
+                  {t('context')}
+                </p>
+                <div data-rise className="mt-12 border-t border-[var(--rule-strong)] pt-8">
+                  <h3 className="mf-code text-[var(--ink)]">{s('headingChallenge')}</h3>
                   <p className="u-body mt-4 text-[1.0625rem] leading-relaxed">{t('challenge')}</p>
                 </div>
               </div>
             </div>
-          </div>
-        </Reveal>
+          </section>
 
-        {/* STACK ---------------------------------------------------------- */}
-        <Reveal as="section" id="stack" className="field scroll-mt-28 py-20 md:py-24">
-          <div className="sheet">
-            <SectionHead
-              gutter={s('gutterStack')}
-              headingId="stack-heading"
-              heading={s('headingStack')}
-            />
-            <div className="mt-12 grid gap-x-12 lg:grid-cols-[9rem_minmax(0,1fr)]">
-              <div className="hidden lg:block" />
-              <table className="schedule marks">
-                <caption className="u-label mb-4 text-left">{s('stackCaption')}</caption>
+          {/* CARGO: ruled table ----------------------------------------- */}
+          <section id="stack" aria-labelledby="stack-heading" className="mf-section mf-wipe tone-contrast">
+            <div data-rise-group className="sheet">
+              <h2 data-rise id="stack-heading" className="mf-h2">
+                {s('headingStack')}
+              </h2>
+              <table data-rise className="mt-10 w-full border-collapse text-left">
+                <caption className="sr-only">{s('stackCaption')}</caption>
                 <thead>
-                  <tr className="u-label">
-                    <th scope="col" className="w-16 pl-0">
-                      {c('item')}
-                    </th>
-                    <th scope="col">{s('component')}</th>
-                    <th scope="col">{s('role')}</th>
+                  <tr className="border-b border-[var(--rule-strong)]">
+                    <th scope="col" className="mf-code w-14 py-3 font-normal">{c('item')}</th>
+                    <th scope="col" className="mf-code py-3 pr-4 font-normal">{s('component')}</th>
+                    <th scope="col" className="mf-code py-3 font-normal">{s('role')}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {project.stack.map((item, i) => (
-                    <tr key={item}>
-                      <td className="u-num pl-0 text-[0.6875rem] text-[var(--ink-3)]">
-                        {String(i + 1).padStart(2, '0')}
+                    <tr
+                      key={item}
+                      className="border-b border-[var(--rule)] transition-[border-color,transform] duration-[160ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-[var(--stamp)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                    >
+                      <td className="mf-code py-5 align-baseline">{pad(i + 1)}</td>
+                      <td className="py-5 pr-4 align-baseline text-[clamp(1.15rem,1rem+0.8vw,1.6rem)] font-bold tracking-[-0.02em] text-[var(--ink)]">
+                        {item}
                       </td>
-                      <td className="font-medium tracking-[-0.01em]">{item}</td>
-                      <td className="text-[0.9375rem] text-[var(--ink-2)]">
+                      <td className="py-5 align-baseline text-[0.9375rem] text-[var(--ink-2)]">
                         {c(`stackRole.${stackKey(item)}`)}
                       </td>
                     </tr>
@@ -226,117 +262,140 @@ export default async function CasePage({
                 </tbody>
               </table>
             </div>
-          </div>
-        </Reveal>
+          </section>
 
-        {/* DELIVERED ------------------------------------------------------ */}
-        <Reveal as="section" id="delivered" className="field scroll-mt-28 py-20 md:py-24">
-          <div className="sheet">
-            <SectionHead
-              gutter={s('gutterDelivered')}
-              headingId="delivered-heading"
-              heading={s('headingDelivered')}
-            />
-            <div className="mt-12 grid gap-x-12 lg:grid-cols-[9rem_minmax(0,1fr)]">
-              <div className="hidden lg:block" />
-              <div className="marks">
-                <div className="flex gap-6">
-                  <div className="dim-bracket-v shrink-0 self-stretch" aria-hidden />
-                  <ol className="min-w-0 flex-1 border-t border-[var(--rule)]">
-                    {delivered.map((key, i) => (
-                      <li
-                        key={key}
-                        className="grid grid-cols-[2.75rem_minmax(0,1fr)] gap-x-4 border-b border-[var(--rule)] py-6"
-                      >
-                        <span className="u-num pt-[0.3rem] text-[0.6875rem] text-[var(--ink-3)]">
-                          {String(i + 1).padStart(2, '0')}
-                        </span>
-                        <p className="u-body max-w-[62ch]">{t(`delivered.${key}`)}</p>
-                      </li>
-                    ))}
-                  </ol>
+          {/* DELIVERED: stamped checkpoints ----------------------------- */}
+          <section id="delivered" aria-labelledby="delivered-heading" className="mf-section border-t border-[var(--rule-strong)]">
+            <div data-rise-group className="sheet grid gap-x-12 gap-y-10 lg:grid-cols-12">
+              <div className="lg:col-span-4">
+                <h2 data-rise id="delivered-heading" className="mf-h2">
+                  {s('headingDelivered')}
+                </h2>
+                <p data-rise className="u-body mt-6 max-w-[36ch]">{k('deliveredNote')}</p>
+              </div>
+              <ol data-rise className="border-t border-[var(--rule-strong)] lg:col-span-8">
+                {delivered.map((key, i) => (
+                  <li
+                    key={key}
+                    data-interactive
+                    className="mf-row grid-cols-[2.5rem_minmax(0,1fr)] items-center py-6 sm:grid-cols-[2.5rem_minmax(0,1fr)_auto]"
+                  >
+                    <span className="mf-code self-baseline">{pad(i + 1)}</span>
+                    <p className="u-body max-w-[60ch] text-[var(--ink)]">
+                      {t(`delivered.${key}`)}
+                      <span className="sr-only">: {mh('stamp')}</span>
+                    </p>
+                    <span className="col-start-2 sm:col-start-auto">
+                      <Stamp
+                        label={mh('stamp')}
+                        sub={mh('stampBy')}
+                        rotate={ROTATIONS[i % ROTATIONS.length]}
+                        strike="pending"
+                        className="data-cp-stamp"
+                      />
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </section>
+
+          <div className="mf-perf" aria-hidden />
+
+          {/* RESULT: a large quiet statement ---------------------------- */}
+          <section id="result" aria-labelledby="result-heading" className="mf-section">
+            <div data-rise-group className="sheet">
+              <h2 data-rise id="result-heading" className="sr-only">
+                {s('headingResult')}
+              </h2>
+              {project.result === 'qualitative' ? (
+                <p
+                  data-rise
+                  className="mt-6 max-w-[34ch] text-[clamp(1.35rem,1rem+1.6vw,2.25rem)] font-semibold leading-[1.25] tracking-[-0.02em] text-[var(--ink)]"
+                >
+                  {t('result')}
+                </p>
+              ) : (
+                <div data-rise className="mt-6 max-w-[60ch] border border-dashed border-[var(--rule-strong)] p-6">
+                  <p className="mf-code text-[var(--stamp-ink)]">{s('pendingTag')}</p>
+                  <p className="mt-3 text-xl font-bold text-[var(--ink)]">{s('pendingTitle')}</p>
+                  <p className="u-body mt-3">{s('pendingBody')}</p>
                 </div>
-                <p className="u-label u-label-red mt-4 pl-6 font-medium">{c('soleAuthor')}</p>
+              )}
+            </div>
+          </section>
+
+          {/* SIBLINGS ---------------------------------------------------- */}
+          <nav aria-label={s('otherSheets')} className="border-t border-[var(--rule-strong)]">
+            <div className="sheet grid sm:grid-cols-2">
+              {previous ? (
+                <Link
+                  href={`/work/${previous.slug}`}
+                  className="mf-row group grid-cols-[auto_minmax(0,1fr)] items-center border-b-0 py-8 no-underline hover:border-[var(--stamp)]"
+                  data-interactive
+                >
+                  <ArrowLeft size={17} className="text-[var(--ink-3)] group-hover:text-[var(--stamp-ink)]" />
+                  <span className="min-w-0">
+                    <span className="mf-code block">
+                      {k('previous')} {siblingIndex(previous.slug)}
+                    </span>
+                    <span className="mt-2 block truncate text-xl font-bold text-[var(--ink)]">
+                      {tw(`${previous.slug}.name`)}
+                    </span>
+                  </span>
+                </Link>
+              ) : (
+                <span className="hidden sm:block" />
+              )}
+              {next ? (
+                <Link
+                  href={`/work/${next.slug}`}
+                  className="mf-row group grid-cols-[minmax(0,1fr)_auto] items-center border-b-0 border-t border-[var(--rule)] py-8 text-right no-underline sm:border-t-0"
+                  data-interactive
+                >
+                  <span className="min-w-0">
+                    <span className="mf-code block">
+                      {k('next')} {siblingIndex(next.slug)}
+                    </span>
+                    <span className="mt-2 block truncate text-xl font-bold text-[var(--ink)]">
+                      {tw(`${next.slug}.name`)}
+                    </span>
+                  </span>
+                  <ArrowRight size={17} className="text-[var(--ink-3)] group-hover:text-[var(--stamp-ink)]" />
+                </Link>
+              ) : null}
+            </div>
+          </nav>
+
+          {/* CLOSING DISPATCH ------------------------------------------- */}
+          <section aria-labelledby="dispatch-heading" className="mf-section mf-wipe tone-cobalt">
+            <div data-rise-group className="sheet">
+              <h2 data-rise id="dispatch-heading" className="mf-h2 max-w-[18ch]">
+                {k('closeHeading')}
+              </h2>
+              <p data-rise className="u-lead mt-6 max-w-[52ch]">{k('closeLead')}</p>
+              <div data-rise className="mt-9 flex flex-wrap gap-3">
+                <a href={wa} target="_blank" rel="noreferrer noopener" className="mf-dispatch">
+                  <WhatsApp size={18} />
+                  {mh('dispatch')}
+                  <ArrowRight size={16} />
+                </a>
+                <a href={`mailto:${site.email}`} className="mf-ghost">
+                  {k('email')}
+                  <span className="hidden text-[var(--ink-3)] sm:inline">{site.email}</span>
+                </a>
               </div>
             </div>
-          </div>
-        </Reveal>
-
-        {/* RESULT --------------------------------------------------------- */}
-        <Reveal as="section" id="result" className="field relative scroll-mt-28 py-20 md:py-24">
-          <div className="field-grid" aria-hidden />
-          <div className="sheet relative">
-            <SectionHead
-              gutter={s('gutterResult')}
-              headingId="result-heading"
-              heading={s('headingResult')}
-            />
-            <div className="mt-12 grid gap-x-12 lg:grid-cols-[9rem_minmax(0,1fr)]">
-              <div className="hidden lg:block" />
-              <div className="marks max-w-[68ch]">
-                {project.result === 'qualitative' ? (
-                  <p className="u-body text-[1.0625rem] leading-relaxed">{t('result')}</p>
-                ) : (
-                  <RedlineNote
-                    tag={s('pendingTag')}
-                    title={s('pendingTitle')}
-                    body={s('pendingBody')}
-                    editKey={`messages/{en,pt,es}.json → work.${slug}.result`}
-                  />
-                )}
-              </div>
-            </div>
-          </div>
-        </Reveal>
-
-        {/* SHEET NAVIGATION ----------------------------------------------- */}
-        <nav aria-label={s('otherSheets')} className="sheet pb-8 pt-4">
-          <div className="grid border border-[var(--rule-strong)] sm:grid-cols-2">
-            {previous ? (
-              <Link
-                href={`/work/${previous.slug}`}
-                className="group flex items-center gap-5 p-6 no-underline transition-colors duration-200 hover:bg-[color-mix(in_oklab,var(--red)_5%,transparent)]"
-              >
-                <ArrowLeft
-                  size={17}
-                  className="shrink-0 text-[var(--ink-3)] transition-all duration-200 group-hover:-translate-x-0.5 group-hover:text-[var(--red-ink)]"
-                />
-                <span className="min-w-0">
-                  <span className="u-tag block">
-                    {s('previousSheet')} · {previous.sheet}
-                  </span>
-                  <span className="u-h3 mt-2 block truncate">{tw(`${previous.slug}.name`)}</span>
-                </span>
-              </Link>
-            ) : null}
-
-            {next ? (
-              <Link
-                href={`/work/${next.slug}`}
-                className="group flex items-center justify-end gap-5 border-t border-[var(--rule)] p-6 text-right no-underline transition-colors duration-200 hover:bg-[color-mix(in_oklab,var(--red)_5%,transparent)] sm:border-l sm:border-t-0"
-              >
-                <span className="min-w-0">
-                  <span className="u-tag block">
-                    {s('nextSheet')} · {next.sheet}
-                  </span>
-                  <span className="u-h3 mt-2 block truncate">{tw(`${next.slug}.name`)}</span>
-                </span>
-                <ArrowRight
-                  size={17}
-                  className="shrink-0 text-[var(--ink-3)] transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-[var(--red-ink)]"
-                />
-              </Link>
-            ) : null}
-          </div>
-        </nav>
-
+          </section>
+        </CaseMotion>
       </main>
 
       <TitleBlock />
+      </SmoothScroll>
 
       <DockedActions
         email={site.email}
-        whatsappHref={whatsappHref(contact('whatsappMessage'))}
+        whatsappHref={wa}
         status={hm('meta.statusShort')}
         cta={hm('cta')}
         whatsappLabel="WhatsApp"

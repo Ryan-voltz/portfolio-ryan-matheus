@@ -1,0 +1,740 @@
+/* ==========================================================================
+   MANIFEST
+   Every system Ryan ships is a cleared consignment. The page is its manifest:
+   ruled rows, edge codes, numbered checkpoints, cobalt clearance stamps.
+   Palette and type are the incumbent ones (slate + cobalt, Archivo + Martian
+   Mono). Cobalt is stamp ink and action, never decoration.
+   ========================================================================== */
+
+:root {
+  /* Motion tokens — the interaction thesis, in one place. */
+  --dur-micro: 160ms;
+  --dur-ui: 240ms;
+  --dur-stamp: 180ms;
+  --dur-enter: 700ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);   /* expo.out */
+  --ease-stamp: cubic-bezier(0.23, 1, 0.32, 1); /* power4.out */
+
+  /* Spacing rhythm */
+  --row-y: 1.05rem;
+  --section-y: clamp(5rem, 9vw, 9rem);
+
+  /* Stamp ink */
+  --stamp: var(--brand);
+  --stamp-ink: var(--brand-ink);
+  --stamp-wash: color-mix(in oklab, var(--brand) 9%, transparent);
+}
+
+@layer components {
+
+/* --- Sheet ground --------------------------------------------------------- */
+
+.mf-sheet {
+  position: relative;
+  background: var(--sheet);
+}
+
+/* A ruled manifest field: faint horizontal rules every row, nothing else. */
+.mf-ruled {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(2.75rem - 1px),
+    color-mix(in oklab, var(--rule) 55%, transparent) calc(2.75rem - 1px),
+    color-mix(in oklab, var(--rule) 55%, transparent) 2.75rem
+  );
+}
+
+.mf-section {
+  padding-block: var(--section-y);
+  scroll-margin-top: calc(var(--bar-h) + 1rem);
+}
+
+/* --- Perforation: the tear line between sheets of the manifest ----------- */
+
+/* A row of punched holes on the tear line, with a notch at each end. */
+.mf-perf {
+  position: relative;
+  height: 12px;
+  margin-inline: clamp(0.75rem, 3vw, 2.25rem);
+  background: radial-gradient(circle at 6px 6px, var(--rule-strong) 2.5px, transparent 3px) 0 0 / 16px 12px repeat-x;
+}
+.mf-perf::before,
+.mf-perf::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  width: 12px;
+  height: 24px;
+  background: var(--field);
+  border: 1px solid var(--rule-strong);
+}
+.mf-perf::before {
+  left: calc(-1 * clamp(0.75rem, 3vw, 2.25rem));
+  border-left: 0;
+  border-radius: 0 12px 12px 0;
+}
+.mf-perf::after {
+  right: calc(-1 * clamp(0.75rem, 3vw, 2.25rem));
+  border-right: 0;
+  border-radius: 12px 0 0 12px;
+}
+
+/* --- Lettering ------------------------------------------------------------ */
+
+.mf-code {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-stretch: 88%;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  color: var(--ink-3);
+}
+
+.mf-display {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-stretch: 88%;
+  letter-spacing: -0.04em;
+  line-height: 0.88;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+.mf-h2 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-stretch: 90%;
+  font-size: clamp(2rem, 1.2rem + 3.6vw, 4.25rem);
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+/* --- Rows ----------------------------------------------------------------- */
+
+.mf-row {
+  position: relative;
+  display: grid;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: var(--row-y);
+  border-bottom: 1px solid var(--rule);
+  transition:
+    transform var(--dur-micro) var(--ease-out),
+    border-color var(--dur-micro) var(--ease-out);
+}
+
+a.mf-row:hover,
+.mf-row[data-interactive]:hover {
+  transform: translateY(-2px);
+  border-bottom-color: var(--stamp);
+}
+
+/* --- Clearance stamp ------------------------------------------------------ */
+
+.mf-stamp {
+  --stamp-rot: -6deg;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.45rem 0.8rem 0.4rem;
+  border: 2px solid var(--stamp);
+  outline: 1px solid var(--stamp);
+  outline-offset: 2px;
+  color: var(--stamp-ink);
+  background: var(--stamp-wash);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+  transform: rotate(var(--stamp-rot));
+  mix-blend-mode: normal;
+  user-select: none;
+  position: relative;
+}
+
+/* The outer ring, drawn by DrawSVG once the stamp lands (JS only). */
+.mf-stamp.is-ringed {
+  outline-color: transparent;
+}
+.mf-stamp-ring {
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  overflow: visible;
+  pointer-events: none;
+}
+.mf-stamp-ring rect {
+  fill: none;
+  stroke: var(--stamp);
+  stroke-width: 1;
+}
+
+.mf-stamp small {
+  font-size: 0.5625rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  opacity: 0.85;
+}
+
+/* Before the stamp is struck it holds its space, invisibly. Without JS or with
+   reduced motion it is shown struck (see bottom of file). */
+.js-motion .mf-stamp[data-strike='pending'] {
+  opacity: 0;
+  transform: rotate(var(--stamp-rot)) scale(1.15);
+}
+
+/* --- Actions -------------------------------------------------------------- */
+
+.mf-dispatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 3.25rem;
+  padding: 0.95rem 1.4rem;
+  background: var(--brand);
+  color: var(--plate-ink);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  border: 1px solid var(--brand);
+  transition:
+    background-color var(--dur-micro) var(--ease-out),
+    transform var(--dur-micro) var(--ease-out);
+}
+.mf-dispatch:hover {
+  background: var(--brand-hover);
+  transform: translateY(-2px);
+}
+.mf-dispatch:active {
+  transform: translateY(0);
+}
+.mf-dispatch:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.mf-dispatch[aria-disabled='true'] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.mf-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 3.25rem;
+  padding: 0.95rem 1.1rem;
+  border: 1px solid var(--rule-strong);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  background: transparent;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-micro) var(--ease-out),
+    color var(--dur-micro) var(--ease-out),
+    transform var(--dur-micro) var(--ease-out);
+}
+.mf-ghost:hover {
+  border-color: var(--stamp);
+  color: var(--stamp-ink);
+  transform: translateY(-2px);
+}
+.mf-ghost:active {
+  transform: translateY(0);
+}
+.mf-ghost:disabled,
+.mf-ghost[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* --- Scroll trace: a cobalt hairline that tracks progress ----------------- */
+
+.mf-trace {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 70;
+  height: 2px;
+  background: var(--stamp);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+/* --- Case sheet (pinned on desktop) -------------------------------------- */
+
+.mf-shot {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--rule-strong);
+  background: var(--field);
+}
+.mf-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+} /* @layer components */
+
+/* The docked action bar sits over the bottom of the screen below 1024px:
+   keep the end of the page (footer, last rows) reachable above it. */
+@media (max-width: 63.99rem) {
+  body {
+    padding-bottom: calc(4.75rem + var(--safe-b, 0px));
+  }
+}
+
+/* No JS: every stamp is already struck, every row already in place. */
+html:not(.js-motion) .mf-stamp[data-strike] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-motion .mf-stamp[data-strike='pending'] {
+    opacity: 1;
+    transform: rotate(var(--stamp-rot));
+  }
+  .mf-row,
+  .mf-dispatch,
+  .mf-ghost {
+    transition: none;
+  }
+  a.mf-row:hover,
+  .mf-dispatch:hover,
+  .mf-ghost:hover {
+    transform: none;
+  }
+  .mf-trace {
+    display: none;
+  }
+}
+
+/* --- Mobile manifest index (SheetNav dialog) ------------------------------ */
+.mf-navsheet {
+  margin: 0 0 0 auto;
+  width: min(22rem, 100vw);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--rule-strong);
+  background: var(--sheet);
+  color: var(--ink);
+}
+.mf-navsheet::backdrop {
+  background: color-mix(in oklab, var(--sheet) 70%, transparent);
+}
+.mf-navsheet[open] {
+  animation: mf-sheet-in var(--dur-ui) var(--ease-out);
+}
+@keyframes mf-sheet-in {
+  from { transform: translateX(24px); }
+  to { transform: none; }
+}
+
+/* Action contrast: white on cobalt must hold 4.5:1 in both themes. */
+.mf-dispatch {
+  background: #2563eb; /* 5.17:1 with #ffffff */
+  border-color: #2563eb;
+}
+.mf-dispatch:hover {
+  background: #1d4ed8; /* 6.70:1 */
+}
+
+/* Docked bar on narrow phones: the two actions only, no status text. */
+@media (max-width: 30rem) {
+  .dock .dock-status {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mf-navsheet[open] {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   SECTION TONES
+   Each section owns its ground, so the scroll moves between fields instead
+   of repeating one blue-slate sheet. Tones redefine the same tokens, so every
+   component inside follows without knowing which tone it sits on.
+   -------------------------------------------------------------------------
+   tone-contrast  the opposite of the current theme (paper in dark, night in light)
+   tone-ink       near-black ledger, both themes
+   tone-cobalt    drenched cobalt, the dispatch, both themes
+   tone-field     one step off the base, both themes
+   ========================================================================== */
+
+.tone-contrast,
+.tone-ink,
+.tone-cobalt,
+.tone-field {
+  background: var(--sheet);
+  color: var(--ink);
+}
+
+/* Dark theme (default when the OS is dark, or forced) → contrast is paper */
+.tone-contrast {
+  --sheet: #f8fafc;
+  --field: #eef2f7;
+  --card: #ffffff;
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --ink-3: #526077;
+  --rule: #dfe5ec;
+  --rule-strong: #b4bfcd;
+  --brand-ink: #1d4ed8;
+  --stamp: #2563eb;
+  --stamp-ink: #1d4ed8;
+  --stamp-wash: rgba(37, 99, 235, 0.07);
+  color-scheme: light;
+}
+/* Light theme → contrast is night */
+:root[data-theme='light'] .tone-contrast {
+  --sheet: #0a1120;
+  --field: #101a30;
+  --card: #13203c;
+  --ink: #f8fafc;
+  --ink-2: #cbd5e1;
+  --ink-3: #94a3b8;
+  --rule: rgba(148, 163, 184, 0.22);
+  --rule-strong: rgba(148, 163, 184, 0.42);
+  --brand-ink: #93c5fd;
+  --stamp: #3b82f6;
+  --stamp-ink: #93c5fd;
+  --stamp-wash: rgba(59, 130, 246, 0.1);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) .tone-contrast {
+    --sheet: #0a1120;
+    --field: #101a30;
+    --card: #13203c;
+    --ink: #f8fafc;
+    --ink-2: #cbd5e1;
+    --ink-3: #94a3b8;
+    --rule: rgba(148, 163, 184, 0.22);
+    --rule-strong: rgba(148, 163, 184, 0.42);
+    --brand-ink: #93c5fd;
+    --stamp: #3b82f6;
+    --stamp-ink: #93c5fd;
+    --stamp-wash: rgba(59, 130, 246, 0.1);
+    color-scheme: dark;
+  }
+}
+
+.tone-ink {
+  --sheet: #05070c;
+  --field: #0c111a;
+  --card: #0c111a;
+  --ink: #f8fafc;
+  --ink-2: #c3cbd6;
+  --ink-3: #8a96a8;
+  --rule: #1a2130;
+  --rule-strong: #2d3747;
+  --brand-ink: #93c5fd;
+  --stamp: #3b82f6;
+  --stamp-ink: #93c5fd;
+  --stamp-wash: rgba(59, 130, 246, 0.1);
+  color-scheme: dark;
+}
+
+.tone-cobalt {
+  --sheet: #1e40af; /* white on it: 8.72:1 */
+  --field: #1c3c9f;
+  --card: #1c3c9f;
+  --ink: #ffffff;
+  --ink-2: #dce6ff; /* 7.2:1 */
+  --ink-3: #c2d3fb; /* 5.9:1 */
+  --rule: rgba(255, 255, 255, 0.2);
+  --rule-strong: rgba(255, 255, 255, 0.42);
+  --brand-ink: #ffffff;
+  --stamp: #ffffff;
+  --stamp-ink: #ffffff;
+  --stamp-wash: rgba(255, 255, 255, 0.08);
+  color-scheme: dark;
+}
+.tone-cobalt .mf-dispatch {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #1e40af;
+}
+.tone-cobalt .mf-dispatch:hover {
+  background: #dce6ff;
+}
+.tone-cobalt :focus-visible {
+  outline-color: #ffffff;
+}
+
+.tone-field {
+  --sheet: #0e1628;
+}
+:root[data-theme='light'] .tone-field {
+  --sheet: #eef2f7;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) .tone-field {
+    --sheet: #eef2f7;
+  }
+}
+
+/* --- Motion layers --------------------------------------------------------
+   Only what moves during the pinned scrub is promoted, nothing else. */
+[data-case-shot],
+[data-case-sheet] {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* --- Section wipe ----------------------------------------------------------
+   A wedge of the section's own ground cut into the one above. It is scaled by
+   --wipe (1 → 0 on scroll), so the scrub moves a transform and nothing else.
+   Without JS --wipe is 0 and the edge is simply straight. */
+.mf-wipe {
+  position: relative;
+  --wipe: 0;
+}
+.mf-wipe::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 100%;
+  height: clamp(2.5rem, 6vw, 5.5rem);
+  background: var(--sheet);
+  clip-path: polygon(0 100%, 100% 0, 100% 100%);
+  transform-origin: 50% 100%;
+  transform: scaleY(var(--wipe));
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* --- Cases track fallback --------------------------------------------------
+   The horizontal track only makes sense while it is pinned and scrubbed.
+   Without JS, or with reduced motion, the three sheets stack vertically. */
+@media (prefers-reduced-motion: reduce) {
+  [data-cases-viewport] { height: auto; overflow: visible; }
+  [data-cases-viewport] > div:last-child { display: none; }
+  [data-cases-track] { display: block; width: auto; height: auto; }
+  [data-case] { width: auto; height: auto; border-left: 0; border-top: 1px solid var(--rule); }
+  [data-case] > .sheet { height: auto; }
+}
+html:not(.js-motion) [data-cases-viewport] { height: auto; overflow: visible; }
+html:not(.js-motion) [data-cases-viewport] > div:last-child { display: none; }
+html:not(.js-motion) [data-cases-track] { display: block; width: auto; height: auto; }
+html:not(.js-motion) [data-case] { width: auto; height: auto; border-left: 0; border-top: 1px solid var(--rule); }
+html:not(.js-motion) [data-case] > .sheet { height: auto; }
+
+/* --- Home → case flip layer ---------------------------------------------- */
+.mf-flip {
+  position: fixed;
+  z-index: 45;
+  overflow: hidden;
+  background: var(--field);
+  pointer-events: none;
+  will-change: transform, width, height;
+}
+.mf-flip img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* --- Cursor (fine pointers, JS on) ---------------------------------------- */
+.mf-cursor-ring,
+.mf-cursor-dot {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 90;
+  pointer-events: none;
+  visibility: hidden;
+  border-radius: 999px;
+  will-change: transform;
+}
+.mf-cursor-ring {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1.5px solid #3b82f6;
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-align: center;
+  line-height: 1.05;
+  transition: background-color var(--dur-ui) var(--ease-out), border-color var(--dur-ui) var(--ease-out);
+}
+.mf-cursor-ring span {
+  max-width: 5rem;
+  opacity: 0;
+  transition: opacity var(--dur-micro) var(--ease-out);
+}
+.mf-cursor-ring[data-mode='hover'] {
+  background: rgba(59, 130, 246, 0.14);
+}
+.mf-cursor-ring[data-mode='view'] {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+.mf-cursor-ring[data-mode='view'] span {
+  opacity: 1;
+}
+.mf-cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: #3b82f6;
+}
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+html.has-cursor input,
+html.has-cursor textarea {
+  cursor: text !important;
+}
+/* Magnetic actions: GSAP owns their transform, CSS keeps only the colours. */
+html.has-cursor .mf-dispatch,
+html.has-cursor .mf-ghost {
+  transition-property: background-color, border-color, color;
+}
+html.has-cursor .mf-dispatch:hover,
+html.has-cursor .mf-ghost:hover {
+  transform: none;
+}
+
+/* --- Route rail (≥1024px, JS on) ------------------------------------------ */
+.mf-rail {
+  display: none;
+}
+.mf-rail[data-on='true'] {
+  display: block;
+  position: fixed;
+  z-index: 40;
+  left: clamp(0.5rem, 1.1vw, 1.1rem);
+  top: calc(var(--bar-h) + 1.5rem);
+  bottom: 1.5rem;
+  width: 2px;
+  pointer-events: none;
+}
+.mf-rail-svg {
+  position: absolute;
+  inset: 0;
+  width: 2px;
+  height: 100%;
+  overflow: visible;
+}
+.mf-rail-svg line {
+  stroke-width: 1.5;
+}
+.mf-rail-svg [data-rail-base] {
+  stroke: color-mix(in oklab, #94a3b8 30%, transparent);
+}
+.mf-rail-svg [data-rail-draw] {
+  stroke: #3b82f6;
+}
+.mf-rail-stop {
+  position: absolute;
+  left: 1px;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.mf-rail-stop i {
+  display: block;
+  width: 9px;
+  height: 9px;
+  margin-left: -4.5px;
+  margin-top: -4.5px;
+  border: 1.5px solid #64748b;
+  background: #0b1220;
+  transform: rotate(45deg);
+  transition: background-color var(--dur-ui) var(--ease-out), border-color var(--dur-ui) var(--ease-out), transform var(--dur-ui) var(--ease-out);
+}
+.mf-rail-stop.is-passed i {
+  border-color: #3b82f6;
+  background: #3b82f6;
+}
+.mf-rail-stop.is-here i {
+  transform: rotate(45deg) scale(1.35);
+}
+/* Stop names stay off: the header names the stations, and a tag here would
+   sit on top of the content beside the rail. Kept for screen-size tuning. */
+.mf-rail-stop b {
+  display: none;
+  margin-top: -4.5px;
+  padding: 0.2rem 0.4rem;
+  background: #2563eb;
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity var(--dur-ui) var(--ease-out), transform var(--dur-ui) var(--ease-out);
+}
+.mf-rail-stop.is-here b {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- Marquee fallback: no JS or reduced motion → a wrapped list ----------- */
+.mf-marquee:not([data-running]) [data-marquee-track] {
+  width: auto;
+  flex-wrap: wrap;
+  padding-inline: clamp(0.75rem, 3vw, 2.25rem);
+}
+.mf-marquee:not([data-running]) [data-marquee-track] > ul {
+  flex-wrap: wrap;
+}
+.mf-marquee:not([data-running]) [data-marquee-track] > ul[aria-hidden] {
+  display: none;
+}
+
+/* --- Entrance veil ---------------------------------------------------------
+   Elements that make an entrance start hidden so the server-rendered frame
+   never shows them at rest and then jumps them back to their start state.
+   Fail-safe: if the script never runs, they appear after 2.5s on their own. */
+.js-motion [data-hero-name],
+.js-motion [data-hero-rise],
+.js-motion [data-cp-row],
+.js-motion [data-case-name] {
+  visibility: hidden;
+  animation: mf-failsafe 0s linear 2.5s forwards;
+}
+@keyframes mf-failsafe {
+  to { visibility: visible; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js-motion [data-hero-name],
+  .js-motion [data-hero-rise],
+  .js-motion [data-cp-row],
+  .js-motion [data-case-name] {
+    visibility: visible;
+    animation: none;
+  }
+}

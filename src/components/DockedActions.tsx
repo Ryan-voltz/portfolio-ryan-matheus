@@ -62,26 +62,24 @@ export default function DockedActions({ email, whatsappHref, status, cta, whatsa
 
   return (
     <div className="dock" data-shown={shown} aria-hidden={!shown}>
-      <p className="dock-status flex items-center gap-2 text-xs font-semibold text-emerald-600 dark:text-emerald-400" title={status}>
-        <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden />
-        <span className="truncate">{status}</span>
-        <span className="sr-only">{status}</span>
+      <p className="dock-status mf-code truncate text-[var(--ink-2)]" title={status}>
+        {status}
       </p>
+
+      <a href={`mailto:${email}`} className="mf-ghost min-h-11 shrink-0 px-3 py-2" tabIndex={shown ? undefined : -1}>
+        {cta}
+        <ArrowRight size={14} />
+      </a>
 
       <a
         href={whatsappHref}
         target="_blank"
         rel="noreferrer noopener"
-        className="chip u-tag u-tag-ink shrink-0"
+        className="mf-dispatch min-h-11 shrink-0 px-4 py-2 text-sm"
         tabIndex={shown ? undefined : -1}
       >
         {whatsappLabel}
         <ArrowOut size={13} />
-      </a>
-
-      <a href={`mailto:${email}`} className="plate" tabIndex={shown ? undefined : -1}>
-        {cta}
-        <ArrowRight size={15} />
       </a>
     </div>
   );

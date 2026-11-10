@@ -1,0 +1,21 @@
+{
+  "case": {
+    "back": "Todas las cargas",
+    "manifest": "Manifiesto del caso",
+    "status": "Estado",
+    "statusLive": "En producción",
+    "author": "Autor",
+    "shotCaption": "Captura del sitio en línea",
+    "contextCode": "Hoja 1 / Contexto",
+    "cargoCode": "Hoja 2 / Carga",
+    "deliveredCode": "Hoja 3 / Puntos de control",
+    "resultCode": "Hoja 4 / Resultado",
+    "deliveredNote": "Cada punto de control lo construí y aprobé yo.",
+    "previous": "Carga anterior",
+    "next": "Siguiente carga",
+    "closeCode": "Despacho",
+    "closeHeading": "Tu sistema puede ser la próxima carga.",
+    "closeLead": "Cuéntame qué necesita tu empresa para funcionar. Respondo yo mismo, normalmente por WhatsApp.",
+    "email": "Escribir un correo"
+  }
+}

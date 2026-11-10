@@ -175,7 +175,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   /* Clears the sticky bar plus the dimension strip beneath it. */
   scroll-padding-top: calc(var(--bar-h) + var(--strip-h) + 1rem);
   -webkit-text-size-adjust: 100%;

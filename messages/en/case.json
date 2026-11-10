@@ -1,0 +1,21 @@
+{
+  "case": {
+    "back": "All consignments",
+    "manifest": "Case manifest",
+    "status": "Status",
+    "statusLive": "In production",
+    "author": "Author",
+    "shotCaption": "Captured from the live site",
+    "contextCode": "Sheet 1 / Context",
+    "cargoCode": "Sheet 2 / Cargo",
+    "deliveredCode": "Sheet 3 / Checkpoints",
+    "resultCode": "Sheet 4 / Result",
+    "deliveredNote": "Every checkpoint was built and signed off by me.",
+    "previous": "Previous consignment",
+    "next": "Next consignment",
+    "closeCode": "Dispatch",
+    "closeHeading": "Your system could be the next consignment.",
+    "closeLead": "Tell me what your company needs to run. I reply myself, usually on WhatsApp.",
+    "email": "Write an email"
+  }
+}

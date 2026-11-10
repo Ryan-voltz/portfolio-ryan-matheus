@@ -1,7 +1,7 @@
 {
   "meta": {
-    "titleSuffix": "Business Systems, Landing Pages & Portfolios — CRM, ERP & E-commerce",
-    "description": "Full-stack developer building custom CRM, ERP, e-commerce and business systems — designed, built and delivered end to end, alone."
+    "titleSuffix": "Full-Stack Developer · CRM, ERP & internal systems · Open to work",
+    "description": "Full-stack developer open to full-time roles and projects. Experience with companies’ internal systems (PHP, Laravel, SQL) and with custom CRM, ERP and e-commerce, delivered end to end."
   },
   "nav": {
     "home": "Ryan Matheus — home",
@@ -13,7 +13,8 @@
     "work": "Work",
     "projects": "Projects",
     "contact": "Contact",
-    "write": "WhatsApp"
+    "write": "WhatsApp",
+    "close": "Close"
   },
   "common": {
     "skipToContent": "Skip to content",
@@ -60,8 +61,8 @@
       "systems": "08 live · Systems & Pages",
       "industries": "Any sector",
       "education": "B.S. Systems Analysis (ADS)",
-      "status": "Available for new projects",
-      "statusShort": "Available"
+      "status": "Open to full-time roles and projects",
+      "statusShort": "Open to work"
     },
     "credentials": {
       "gutter": "Credentials",
@@ -82,8 +83,8 @@
       "heading": "One person, the whole delivery",
       "lead": "Where I started, what I build, and how a system gets from a requirement to a handoff.",
       "n1": "I build custom business systems — CRM, ERP, e-commerce, electronic invoicing (NF-e) systems, high-converting landing pages, and corporate portfolios — for companies across any sector.",
-      "n2": "I started as an IT assistant at a logistics and customs-brokerage company, working on their internal systems. That is where I learned SQL, PHP, Firebird and Laravel.",
-      "n3": "I founded Voltz Agency, where I personally develop the company's flagship systems end to end. I also take on select freelance projects directly.",
+      "n2": "At Log Trade I gained experience in logistics and customs brokerage, working on the company's internal systems. That is where I learned SQL, PHP, Firebird and Laravel.",
+      "n3": "I founded Voltz Agency, where I personally build the company’s core systems end to end. I take on projects directly and I am open to a full-time role, if the offer is a good one.",
       "n4": "I own the full delivery process: requirements and system architecture, AI-accelerated development across front end and back end, and hands-on refinement — security, edge cases and finalization — before every handoff. I hold a certification in prompt engineering.",
       "n5": "I built my own automated auditing tool to test delivered systems end to end.",
       "n6": "I develop with industry-leading technologies including React, Next.js, modern JavaScript (ES6+), TypeScript, and Python, backed by robust back-ends in Node.js and PHP/Laravel with PostgreSQL and Supabase.",
@@ -205,7 +206,7 @@
     "heading": "Tell me what your company runs on.",
     "lead": "Send a short note about the system you need: what it has to do, who works inside it, and what it has to replace. I read and answer every message myself.",
     "cta": "Write to Ryan",
-    "status": "Available for new projects",
+    "status": "Open to full-time roles and projects",
     "note": "Write in English, Portuguese or Spanish — whichever you prefer.",
     "whatsappMessage": "Hi Ryan, I saw your portfolio and I would like to talk about a system."
   },

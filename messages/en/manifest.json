@@ -1,0 +1,58 @@
+{
+  "manifest": {
+    "kicker": "Delivery manifest",
+    "consignee": "Consignee",
+    "offer": "I build custom business systems, such as CRM, ERP, e-commerce with admin panels and compliance platforms, and I run every stage myself, from requirements to handoff.",
+    "dispatch": "Request a quote on WhatsApp",
+    "copyEmail": "Copy email",
+    "copied": "Email copied",
+    "facts": {
+      "live": "8 systems live",
+      "years": "3+ years in production",
+      "languages": "Working in EN · PT · ES",
+      "open": "Open to full-time roles"
+    },
+    "checkpointsLabel": "Clearance checkpoints",
+    "checkpointsNote": "Every checkpoint goes through the same hand.",
+    "stamp": "Cleared",
+    "stampBy": "R. Matheus",
+    "checkpoints": {
+      "c1": {
+        "name": "Requirements",
+        "detail": "What the system has to do, and who works inside it."
+      },
+      "c2": {
+        "name": "Architecture",
+        "detail": "Data model, screens and integrations settled before the code."
+      },
+      "c3": {
+        "name": "Build",
+        "detail": "Front-end and back-end, from the database to the interface."
+      },
+      "c4": {
+        "name": "Hardening",
+        "detail": "Security, edge cases and an end-to-end audit run with my own tool."
+      },
+      "c5": {
+        "name": "Handoff",
+        "detail": "Published, tested and handed over to the operation."
+      }
+    },
+    "cases": {
+      "kicker": "Cleared consignments",
+      "heading": "Three systems I built alone, end to end.",
+      "lead": "Each one is live, and each one has its own manifest: context, stack and what was delivered.",
+      "consignment": "Consignment",
+      "destination": "Destination",
+      "cargo": "Stack",
+      "delivered": "Delivered",
+      "liveStamp": "Live",
+      "openManifest": "Open the full case",
+      "visit": "See it live",
+      "author": "Built by Ryan Matheus, 100%"
+    },
+    "hire": "Talk about a role",
+    "hireMessage": "Hi Ryan! I saw your portfolio and I have a role that could be a fit for you. Can we talk?",
+    "openLine": "I am open to a full-time role and to projects, and I have worked on internal systems inside an IT team."
+  }
+}

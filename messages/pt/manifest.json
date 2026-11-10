@@ -1,0 +1,58 @@
+{
+  "manifest": {
+    "kicker": "Manifesto de entrega",
+    "consignee": "Responsável pela carga",
+    "offer": "Eu construo sistemas de gestão sob medida, como CRM, ERP, e-commerce com painel e plataformas de compliance, e conduzo sozinho cada etapa, do requisito ao handoff.",
+    "dispatch": "Pedir um orçamento pelo WhatsApp",
+    "copyEmail": "Copiar e-mail",
+    "copied": "E-mail copiado",
+    "facts": {
+      "live": "8 sistemas no ar",
+      "years": "3+ anos em produção",
+      "languages": "Atendo em PT · EN · ES",
+      "open": "Aberto a vaga CLT"
+    },
+    "checkpointsLabel": "Postos de liberação",
+    "checkpointsNote": "Todos os postos passam pela mesma mão.",
+    "stamp": "Liberado",
+    "stampBy": "R. Matheus",
+    "checkpoints": {
+      "c1": {
+        "name": "Levantamento",
+        "detail": "O que o sistema precisa fazer, e quem trabalha dentro dele."
+      },
+      "c2": {
+        "name": "Arquitetura",
+        "detail": "Modelo de dados, telas e integrações decididos antes do código."
+      },
+      "c3": {
+        "name": "Desenvolvimento",
+        "detail": "Front-end e back-end, do banco à interface."
+      },
+      "c4": {
+        "name": "Refinamento",
+        "detail": "Segurança, casos de borda e auditoria end-to-end com ferramenta própria."
+      },
+      "c5": {
+        "name": "Handoff",
+        "detail": "Publicado, testado e entregue para a operação."
+      }
+    },
+    "cases": {
+      "kicker": "Cargas liberadas",
+      "heading": "Três sistemas que eu fiz sozinho, do começo ao fim.",
+      "lead": "Cada um está no ar e cada um tem o próprio manifesto, com contexto, stack e o que foi entregue.",
+      "consignment": "Consignação",
+      "destination": "Destino",
+      "cargo": "Stack",
+      "delivered": "Entregue",
+      "liveStamp": "No ar",
+      "openManifest": "Abrir o case completo",
+      "visit": "Ver o site no ar",
+      "author": "Feito por Ryan Matheus, 100%"
+    },
+    "hire": "Falar sobre uma vaga",
+    "hireMessage": "Olá, Ryan! Vi seu portfólio e tenho uma vaga que pode combinar com você. Podemos conversar?",
+    "openLine": "Estou aberto a vaga CLT e a projetos, e já trabalhei com sistemas internos dentro de um time de TI."
+  }
+}

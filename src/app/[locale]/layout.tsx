@@ -5,9 +5,11 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Archivo, Martian_Mono } from 'next/font/google';
 
 import '../globals.css';
+import '../../styles/manifest.css';
 import { routing, localeTags, type Locale } from '@/i18n/routing';
 import { site } from '@/content/site';
 import { absolute, alternates } from '@/lib/seo';
+import Cursor from '@/components/manifest/Cursor';
 
 // `latin` alone covers every character these three languages set: Portuguese
 // and Spanish diacritics all live in Latin-1 Supplement (U+00C0-00FF), so the
@@ -34,19 +36,6 @@ const martian = Martian_Mono({
   preload: false,
   fallback: ['ui-monospace', 'SFMono-Regular', 'monospace'],
 });
-
-/**
- * DIRECTION CONTRACT — kept in the emitted markup so the built page can be
- * audited against the decision that produced it.
- */
-const CONTRACT = `<!--
-THESIS: This portfolio is the general-arrangement drawing of the systems Ryan builds, and one dimension chain measures the whole delivery under a single name. It refuses the dev-portfolio hero-plus-card-grid.
-OWN-WORLD: Cool vellum/graphite sheet, drafting redline as the sole accent. Hairline rules, dimension chains, section callout bubbles, mounted details with registration ticks, schedule tables, a title block. Archivo semi-condensed lettering; Martian Mono for dimensions, codes and status.
-STORY: A buyer sees who drew this, sees eight systems live with their addresses, and writes.
-FIRST VIEWPORT: Bordered sheet over a faint construction grid. Name at drawing scale top-left with the pinned headline and lead beneath; the sheet index and the title-block cartouche close the right column, cartouche last; the four-stage delivery chain measured across the full measure with a redline overall bracket naming one author; the single red action plate anchored bottom-left, where every left-set line above it ends and a Persuade visitor's scan actually arrives.
-FORM: General Arrangement — candidate 4 of 7 on the grounded list; seed key 076c60c5.
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance.
--->`;
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -107,7 +96,7 @@ export async function generateMetadata({
   };
 }
 
-const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);if(t==='dark'){document.documentElement.classList.add('dark');}else{document.documentElement.classList.remove('dark');}}catch(e){}})();`;
+const THEME_SCRIPT = `(function(){try{document.documentElement.classList.add('js-motion');var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);if(t==='dark'){document.documentElement.classList.add('dark');}else{document.documentElement.classList.remove('dark');}}catch(e){}})();`;
 
 export default async function LocaleLayout({
   children,
@@ -126,7 +115,6 @@ export default async function LocaleLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body>
-        <div hidden aria-hidden dangerouslySetInnerHTML={{ __html: CONTRACT }} />
         {/* Without JavaScript the reveal observer never runs, so the rules would
             stay drawn to zero width. Text is never gated on it — only the rules. */}
         <noscript>
@@ -138,6 +126,7 @@ export default async function LocaleLayout({
             set keeps the whole locale dictionary (including every case-page
             paragraph) out of the HTML and the RSC payload of every route. */}
         <NextIntlClientProvider messages={{}}>{children}</NextIntlClientProvider>
+        <Cursor />
       </body>
     </html>
   );

@@ -7,6 +7,7 @@ import { WhatsApp } from '@/components/Icons';
 export default async function TitleBlock() {
   const t = await getTranslations('titleBlock');
   const h = await getTranslations('home');
+  const c = await getTranslations('contact');
 
   const cells = [
     { label: t('drawnBy'), value: site.name, sub: site.headline },
@@ -46,17 +47,15 @@ export default async function TitleBlock() {
                 className="brand-logo-dark h-9 sm:h-11 md:h-12 w-auto transition-transform duration-200 hover:scale-[1.02]"
               />
             </div>
-            <p className="text-xs text-[var(--ink-3)] font-mono tracking-tight">
-              Full-Stack Developer · CRM/ERP, E-commerce, Landing Pages & Portfólios
-            </p>
+            <p className="mf-code normal-case tracking-[0.04em]">{site.headline}</p>
           </div>
 
           <div className="flex items-center gap-4">
             <a
-              href={whatsappHref('Olá Ryan! Vi seu portfólio e gostaria de iniciar um projeto.')}
+              href={whatsappHref(c('whatsappMessage'))}
               target="_blank"
               rel="noreferrer noopener"
-              className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 transition-all duration-200 hover:bg-emerald-500/20 hover:scale-105"
+              className="mf-ghost min-h-0 py-2"
             >
               <WhatsApp size={16} />
               <span>WhatsApp · {site.links.whatsappDisplay}</span>

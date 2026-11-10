@@ -9,9 +9,10 @@ import { WhatsApp } from '@/components/Icons';
 
 export default async function Header({ stations }: { stations: Station[] }) {
   const t = await getTranslations('nav');
+  const c = await getTranslations('contact');
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--rule)] bg-[var(--sheet)] transition-colors duration-200">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-[var(--rule)] bg-[var(--sheet)] transition-colors duration-200">
       <div className="sheet">
         <div className="flex h-[var(--bar-h)] items-center justify-between gap-4">
           <HomeLink
@@ -58,9 +59,6 @@ export default async function Header({ stations }: { stations: Station[] }) {
               />
             </div>
 
-            <span className="u-label hidden rounded-md bg-[var(--field)] px-2 py-0.5 md:inline" aria-hidden>
-              Full-Stack
-            </span>
           </HomeLink>
 
           <div className="flex items-center gap-2.5 sm:gap-3 md:gap-4">
@@ -81,22 +79,24 @@ export default async function Header({ stations }: { stations: Station[] }) {
               </ul>
             </nav>
 
-            <LocaleSwitcher label={t('language')} />
+            <LocaleSwitcher label={t('language')} className="hidden sm:block" />
 
             <ThemeToggle />
 
-            {/* Direct WhatsApp CTA Button on Header */}
+            {/* The one action, in the manifest's dispatch style */}
             <a
-              href={whatsappHref('Olá Ryan! Vi seu portfólio e gostaria de iniciar um projeto.')}
+              href={whatsappHref(c('whatsappMessage'))}
               target="_blank"
               rel="noreferrer noopener"
-              className="hidden sm:inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-1.5 text-xs font-bold transition-all duration-200 shadow-sm hover:shadow hover:scale-105"
+              className="mf-dispatch hidden min-h-0 px-3.5 py-2 text-sm sm:inline-flex"
             >
               <WhatsApp size={16} />
-              <span>WhatsApp</span>
+              <span>{t('write')}</span>
             </a>
 
-            <SheetNav stations={stations} label={t('sections')} />
+            <SheetNav stations={stations.filter((s) => s.id !== 'top')} label={t('sections')} closeLabel={t('close')}>
+              <LocaleSwitcher label={t('language')} />
+            </SheetNav>
           </div>
         </div>
       </div>

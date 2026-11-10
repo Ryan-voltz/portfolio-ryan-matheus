@@ -1,0 +1,126 @@
+{
+  "lower": {
+    "about": {
+      "kicker": "Route of origin",
+      "heading": "One person, the whole delivery",
+      "lead": "I build custom business systems, and I have worked inside a company, on its internal systems and alongside its IT team. This is the route that brought me here.",
+      "l1": {
+        "code": "Origin",
+        "title": "Log Trade",
+        "body": "That is where I gained experience in logistics and customs brokerage. I worked on the company’s internal systems with PHP, Laravel, SQL and Firebird, and learned how an IT team works day to day."
+      },
+      "l2": {
+        "code": "Founded",
+        "title": "Voltz Agency",
+        "body": "I founded the agency and personally develop its flagship systems, end to end."
+      },
+      "l3": {
+        "code": "Now",
+        "title": "Open to a full-time role and to projects",
+        "body": "I take on projects directly with the company that needs the system. And if a good offer comes along, I am open to a full-time position (CLT, in Brazil) working within a team."
+      },
+      "portraitCode": "Consignee",
+      "portraitAlt": "Portrait of Ryan Matheus, full-stack developer",
+      "portraitCaption": "Ryan Matheus, founder of Voltz Agency",
+      "howHeading": "How a system gets delivered",
+      "s1": {
+        "title": "Requirements",
+        "body": "I map what the system has to do, who works inside it and what it replaces."
+      },
+      "s2": {
+        "title": "Architecture",
+        "body": "I design the data model and the structure of the system before building."
+      },
+      "s3": {
+        "title": "Build",
+        "body": "AI-accelerated development across front end and back end, directed by me."
+      },
+      "s4": {
+        "title": "Hardening",
+        "body": "Hands-on refinement: security, edge cases, finalization. Then my own auditing tool tests the system end to end."
+      },
+      "s5": {
+        "title": "Handoff",
+        "body": "The system goes live and is handed over."
+      },
+      "stackHeading": "Stack I work in"
+    },
+    "credentials": {
+      "kicker": "Issued documents",
+      "heading": "Degree and certificates",
+      "lead": "A higher education degree in Systems Analysis and Development, plus technical certificates. Every document opens as the original PDF.",
+      "degreeAlt": "Digital diploma in Systems Analysis and Development, Universidade Anhanguera - Uniderp",
+      "registered": "Registered",
+      "degreeCode": "Higher education degree, MEC",
+      "degreeTitle": "Systems Analysis and Development (ADS)",
+      "fDegree": "Degree",
+      "vDegree": "Technologist",
+      "fConferred": "Conferred",
+      "vConferred": "19 August 2025",
+      "fRegister": "Diploma register",
+      "book": "book",
+      "fValidator": "MEC validator code",
+      "openDiploma": "Open diploma (PDF)",
+      "validate": "Official validator",
+      "certHeading": "Certificates, DIO",
+      "hours": "{count}h workload",
+      "issued": "Issued",
+      "certs": {
+        "ux-architecture": "Fundamentals of User Experience (UX) Architecture",
+        "dbms": "Database Management Systems",
+        "php-oop": "Object Orientation, Exceptions and Databases with PHP",
+        "git-github": "Code Versioning with Git and GitHub"
+      }
+    },
+    "projects": {
+      "kicker": "Ledger",
+      "heading": "Other systems in production",
+      "lead": "Five more sites and stores I built that are live today. Each row opens the site.",
+      "colNo": "No.",
+      "colName": "Consignment",
+      "colType": "What it is",
+      "colDest": "Destination",
+      "opens": "Opens the live site in a new tab"
+    },
+    "faq": {
+      "kicker": "Before you write",
+      "heading": "Working with one person",
+      "q1": {
+        "q": "Who actually builds the system?",
+        "a": "I do. I handle requirements, architecture, development across front end and back end, hardening and handoff myself. There is no team behind the name."
+      },
+      "q2": {
+        "q": "How does a project run?",
+        "a": "Five checkpoints: requirements, architecture, build, hardening, handoff. Before handoff, my own auditing tool tests the delivered system end to end."
+      },
+      "q3": {
+        "q": "What kind of systems do you build?",
+        "a": "Business systems: CRM, ERP, e-commerce with its own admin, electronic invoicing (NF-e), compliance platforms, plus landing pages and corporate portfolios."
+      },
+      "q4": {
+        "q": "Which languages can we work in?",
+        "a": "Portuguese, English or Spanish. Write in whichever you prefer."
+      },
+      "q5": {
+        "q": "How do we start?",
+        "a": "Send a short note by WhatsApp or email: what the system has to do, who works inside it, and what it has to replace. I read and answer every message myself."
+      },
+      "q6": {
+        "q": "Are you open to a full-time job?",
+        "a": "Yes. I am open to a full-time position (CLT, in Brazil) if the offer is a good one. At Log Trade I worked in the IT team on the company’s internal systems, with PHP, Laravel and databases, so I know how teamwork runs day to day. I keep taking on projects as well."
+      }
+    },
+    "contact": {
+      "kicker": "Dispatch",
+      "to": "To",
+      "heading": "Hiring, or need a system built?",
+      "lead": "For a role, tell me the position, the type of contract and where the description is. For a project, a short note is enough: what the system has to do and who works inside it. I answer myself.",
+      "whatsapp": "Message on WhatsApp",
+      "copy": "Copy email address",
+      "copied": "Email address copied",
+      "langLabel": "Languages",
+      "langs": "I answer in Portuguese, English and Spanish.",
+      "hire": "Talk about a role"
+    }
+  }
+}

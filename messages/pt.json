@@ -1,7 +1,7 @@
 {
   "meta": {
-    "titleSuffix": "Sistemas, Landing Pages e Portfólios — CRM, ERP e E-commerce",
-    "description": "Desenvolvedor full-stack que constrói CRM, ERP, e-commerce e sistemas de gestão sob medida — projetados, construídos e entregues de ponta a ponta, sozinho."
+    "titleSuffix": "Desenvolvedor Full-Stack · CRM, ERP e sistemas internos · Aberto a vagas",
+    "description": "Desenvolvedor full-stack aberto a vagas CLT e a projetos. Experiência com sistemas internos de empresas (PHP, Laravel, SQL) e com CRM, ERP e e-commerce sob medida, entregues de ponta a ponta."
   },
   "nav": {
     "home": "Ryan Matheus — início",
@@ -13,7 +13,8 @@
     "work": "Cases",
     "projects": "Projetos",
     "contact": "Contato",
-    "write": "WhatsApp"
+    "write": "WhatsApp",
+    "close": "Fechar"
   },
   "common": {
     "skipToContent": "Ir para o conteúdo",
@@ -60,8 +61,8 @@
       "systems": "08 no ar · Sistemas & Páginas",
       "industries": "Qualquer setor",
       "education": "Tecnólogo em ADS · Anhanguera",
-      "status": "Disponível para novos projetos",
-      "statusShort": "Disponível"
+      "status": "Aberto a vagas CLT e projetos",
+      "statusShort": "Aberto a vagas"
     },
     "credentials": {
       "gutter": "Credenciais",
@@ -82,8 +83,8 @@
       "heading": "Uma pessoa, a entrega inteira",
       "lead": "De onde eu vim, o que eu construo, e como um sistema sai de um requisito e chega ao handoff.",
       "n1": "Construo sistemas de gestão sob medida — CRM, ERP, e-commerce, emissão de nota fiscal eletrônica (NF-e), landing pages estratégicas de alta conversão e portfólios institucionais — para empresas de qualquer setor.",
-      "n2": "Comecei como assistente de TI numa empresa de logística e despacho aduaneiro, trabalhando nos sistemas internos deles. Foi ali que aprendi SQL, PHP, Firebird e Laravel.",
-      "n3": "Fundei a Voltz Agency, onde desenvolvo pessoalmente os sistemas principais da empresa, de ponta a ponta. Também aceito projetos freelance selecionados, diretamente.",
+      "n2": "Na Log Trade adquiri experiência com logística e despacho aduaneiro, trabalhando nos sistemas internos da empresa. Foi ali que aprendi SQL, PHP, Firebird e Laravel.",
+      "n3": "Fundei a Voltz Agency, onde desenvolvo pessoalmente os sistemas principais da empresa, de ponta a ponta. Atendo projetos diretamente e estou aberto a uma vaga CLT, se a proposta for boa.",
       "n4": "Conduzo todo o processo de entrega: levantamento de requisitos e arquitetura do sistema, desenvolvimento acelerado por IA no front-end e no back-end, e refinamento manual — segurança, casos de borda e finalização — antes de cada entrega. Tenho certificação em engenharia de prompt.",
       "n5": "Construí minha própria ferramenta automatizada de auditoria para testar os sistemas entregues de ponta a ponta.",
       "n6": "Desenvolvo com tecnologias líderes de mercado como React, Next.js, JavaScript moderno (ES6+), TypeScript e Python, além de back-ends robustos em Node.js e PHP/Laravel integrados a bancos de dados PostgreSQL e Supabase.",
@@ -205,7 +206,7 @@
     "heading": "Me conte o que sustenta a sua operação hoje.",
     "lead": "Mande um resumo curto do sistema que você precisa: o que ele tem que fazer, quem trabalha dentro dele, e o que ele precisa substituir. Eu leio e respondo cada mensagem pessoalmente.",
     "cta": "Falar com o Ryan",
-    "status": "Disponível para novos projetos",
+    "status": "Aberto a vagas CLT e projetos",
     "note": "Pode escrever em português, inglês ou espanhol — como preferir.",
     "whatsappMessage": "Olá Ryan, vi o seu portfólio e gostaria de conversar sobre um sistema."
   },

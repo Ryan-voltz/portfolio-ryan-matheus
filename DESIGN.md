@@ -1,54 +1,51 @@
 ---
-name: Ryan Matheus — General Arrangement
-description: The portfolio of a solo systems developer, set as an engineering drawing sheet.
+name: Ryan Matheus — Cleared Manifest
+description: The portfolio of a solo systems developer, set as a customs manifest whose every checkpoint is stamped cleared.
 colors:
-  sheet: "#eff1f2"
-  field: "#e4e7e9"
-  ink: "#111518"
-  ink-2: "#4e585f"
-  ink-3: "#5f6c73"
-  rule: "#c3cace"
-  rule-strong: "#7c888e"
-  redline: "#c8271a"
-  redline-ink: "#a8200f"
-  plate-ink: "#fbfcfc"
-  sheet-dark: "#0f1315"
-  field-dark: "#171c1f"
-  ink-dark: "#e8ecee"
-  ink-2-dark: "#a5b0b6"
-  ink-3-dark: "#79868d"
-  rule-dark: "#2c3438"
-  rule-strong-dark: "#5a666c"
-  redline-dark: "#ff5340"
-  redline-ink-dark: "#ff7361"
-  plate-ink-dark: "#12100f"
+  sheet: "#f8fafc"
+  field: "#f1f5f9"
+  ink: "#0f172a"
+  ink-2: "#334155"
+  ink-3: "#64748b"
+  rule: "#e2e8f0"
+  rule-strong: "#cbd5e1"
+  cobalt: "#2563eb"
+  cobalt-hover: "#1d4ed8"
+  cobalt-ink: "#1d4ed8"
+  plate-ink: "#ffffff"
+  sheet-dark: "#0a1120"
+  field-dark: "#101a30"
+  ink-dark: "#f8fafc"
+  ink-2-dark: "#cbd5e1"
+  ink-3-dark: "#94a3b8"
+  rule-dark: "rgba(148, 163, 184, 0.22)"
+  rule-strong-dark: "rgba(148, 163, 184, 0.40)"
+  cobalt-dark: "#3b82f6"
+  cobalt-hover-dark: "#60a5fa"
+  cobalt-ink-dark: "#93c5fd"
+  dispatch-fill: "#2563eb"
+  dispatch-fill-hover: "#1d4ed8"
 typography:
   display:
     fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(2.85rem, 8.2vw, 5.5rem)"
-    fontWeight: 700
-    lineHeight: 0.92
-    letterSpacing: "-0.032em"
-    fontVariation: "'wdth' 92"
+    fontSize: "clamp(3.4rem, min(10.5vw, 17svh), 9rem)"
+    fontWeight: 800
+    lineHeight: 0.88
+    letterSpacing: "-0.04em"
+    fontVariation: "'wdth' 88"
   headline:
     fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(1.15rem, 2vw, 1.7rem)"
-    fontWeight: 500
-    lineHeight: 1.2
-    letterSpacing: "-0.02em"
+    fontSize: "clamp(2rem, 1.2rem + 3.6vw, 4.25rem)"
+    fontWeight: 700
+    lineHeight: 0.95
+    letterSpacing: "-0.035em"
+    fontVariation: "'wdth' 90"
   title:
     fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(1.65rem, 1.1rem + 2.4vw, 2.6rem)"
-    fontWeight: 600
-    lineHeight: 1.04
-    letterSpacing: "-0.022em"
-    fontVariation: "'wdth' 94"
-  subtitle:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(1.15rem, 0.95rem + 0.9vw, 1.45rem)"
-    fontWeight: 600
-    lineHeight: 1.15
-    letterSpacing: "-0.015em"
+    fontSize: "1.25rem"
+    fontWeight: 700
+    lineHeight: 1.25
+    letterSpacing: "-0.025em"
   lead:
     fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
     fontSize: "clamp(1.0625rem, 0.98rem + 0.42vw, 1.25rem)"
@@ -59,286 +56,221 @@ typography:
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.6
-  tag:
+  action:
     fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.6875rem"
-    fontWeight: 600
-    lineHeight: 1.1
-    letterSpacing: "0.13em"
-    fontVariation: "'wdth' 92"
+    fontSize: "1rem"
+    fontWeight: 700
+    letterSpacing: "-0.01em"
   label:
     fontFamily: "Martian Mono, ui-monospace, SFMono-Regular, monospace"
     fontSize: "0.6875rem"
     fontWeight: 400
-    lineHeight: 1.1
+    lineHeight: 1.2
     letterSpacing: "0.14em"
     fontVariation: "'wdth' 88"
     fontFeature: "tabular-nums"
-  wordmark:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.1875rem"
-    fontWeight: 700
-    letterSpacing: "-0.02em"
-  meta:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.9375rem"
-    fontWeight: 500
-    letterSpacing: "-0.01em"
-  caption:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.8125rem"
-    fontWeight: 400
-    lineHeight: 1.4
-  micro:
+  stamp:
     fontFamily: "Martian Mono, ui-monospace, SFMono-Regular, monospace"
-    fontSize: "0.75rem"
-    fontWeight: 400
-    letterSpacing: "0.05em"
-    fontFeature: "tabular-nums"
+    fontSize: "0.6875rem"
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: "0.16em"
   data:
     fontFamily: "Martian Mono, ui-monospace, SFMono-Regular, monospace"
-    fontSize: "0.625rem"
+    fontSize: "0.8rem"
     fontWeight: 400
-    letterSpacing: "0.04em"
     fontFeature: "tabular-nums"
-  code:
-    fontFamily: "Martian Mono, ui-monospace, SFMono-Regular, monospace"
-    fontSize: "0.5625rem"
-    fontWeight: 400
-    letterSpacing: "0.08em"
-  strip:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(0.5rem, 2.1vw, 0.625rem)"
-    fontWeight: 600
-    letterSpacing: "0.08em"
-    fontVariation: "'wdth' 92"
 rounded:
-  none: "0"
-  hairline: "1px"
-  circle: "50%"
+  none: "0px"
 spacing:
-  row: "0.9rem"
-  field-head: "1.5rem"
-  list-row: "1.5rem"
-  block: "2.25rem"
-  field: "5rem"
-  field-lg: "7rem"
-  filing-margin: "11rem"
+  row: "1.05rem"
+  ruled-pitch: "2.75rem"
+  gutter: "clamp(0.75rem, 3vw, 2.25rem)"
+  section: "clamp(5rem, 9vw, 9rem)"
+  sheet-max: "96rem"
 components:
-  plate:
-    backgroundColor: "{colors.redline}"
+  button-dispatch:
+    backgroundColor: "{colors.dispatch-fill}"
     textColor: "{colors.plate-ink}"
-    typography: "{typography.body}"
+    typography: "{typography.action}"
     rounded: "{rounded.none}"
     padding: "0.95rem 1.4rem"
-  plate-hover:
+    height: "3.25rem"
+  button-dispatch-hover:
+    backgroundColor: "{colors.dispatch-fill-hover}"
+  button-ghost:
     backgroundColor: "transparent"
-    textColor: "{colors.redline-ink}"
-  chip:
-    backgroundColor: "transparent"
-    textColor: "{colors.ink-2}"
-    typography: "{typography.tag}"
-    rounded: "{rounded.none}"
-    padding: "0.6rem 0.85rem"
-  chip-hover:
     textColor: "{colors.ink}"
-  cartouche-label:
+    rounded: "{rounded.none}"
+    padding: "0.95rem 1.1rem"
+    height: "3.25rem"
+  button-ghost-hover:
+    textColor: "{colors.cobalt-ink}"
+  clearance-stamp:
+    backgroundColor: "transparent"
+    textColor: "{colors.cobalt-ink}"
+    typography: "{typography.stamp}"
+    rounded: "{rounded.none}"
+    padding: "0.45rem 0.8rem 0.4rem"
+  manifest-row:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    padding: "1.05rem 0"
+  sheet-frame:
     backgroundColor: "{colors.field}"
-    textColor: "{colors.ink-3}"
-    typography: "{typography.label}"
-    padding: "0.5rem 0.75rem"
-  cartouche-value:
+    rounded: "{rounded.none}"
+  nav-sheet:
     backgroundColor: "{colors.sheet}"
     textColor: "{colors.ink}"
-    typography: "{typography.label}"
-    padding: "0.5rem 0.75rem"
-  callout:
-    backgroundColor: "transparent"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.circle}"
-    width: "3.25rem"
-    height: "3.25rem"
-  mount:
-    backgroundColor: "{colors.field}"
     rounded: "{rounded.none}"
-  redline-note:
-    backgroundColor: "transparent"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
-    padding: "1.15rem 1.25rem 1.25rem"
-  schedule-row:
-    backgroundColor: "transparent"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
-    padding: "1.25rem 0"
+    width: "min(22rem, 100vw)"
 ---
 
-# Design System: Ryan Matheus — General Arrangement
+# Design System: Ryan Matheus — Cleared Manifest
 
 ## Overview
 
-**Creative North Star: "The General Arrangement Drawing"**
+**Creative North Star: "The Cleared Manifest"**
 
-This is not a portfolio that shows work. It is the *drawing* of the work — the general-arrangement sheet an engineer produces between "we need a system" and "here is the system." Every page is a plotted sheet: a double border with registration ticks, a filing margin down the bound edge, hairline rules dividing the fields, section callouts pointing at mounted details, a schedule of parts, and a title block that closes the sheet. The subject is a developer who architects, builds, hardens and hands over business systems alone, and the sheet is the artifact that claim naturally produces.
+The site is a customs manifest for systems one person shipped. Every page is a ruled sheet: hairline rows with a code at the left edge, a consignee's name set heavy at the top, a column of numbered checkpoints, and cobalt clearance stamps struck onto the rows whose state is true. Sections are separated the way sheets of a bill of lading are, by a perforated tear line. The visitor reads it the way a customs officer reads a manifest: top to bottom, row by row, looking for the stamp.
 
-The system's density is low and its precision is high. Nothing is decorated; everything is measured, labelled or ruled. Type is set at two extremes — a heading at drawing scale and a lettered label at 11px — with very little in between, exactly as a real sheet is lettered. The one saturated field on any screen is the primary action.
+Density is moderate and strictly tabular. Copy sits in rows, not in cards; each row has an edge code in Martian Mono and its content in Archivo. Type runs at two extremes: a heavy, narrowed Archivo at manifest-header scale and an 11px tracked mono for codes, with plain reading sizes between. Palette and type are inherited from the previous world (slate and cobalt, Archivo and Martian Mono); layout and motion are what this world replaced.
 
-The rejected reference is the category default this world exists to refuse: the developer portfolio as a hero band over a grid of same-size project cards, with a gradient headline and a soft-shadowed card lift on hover. There is no gradient, no card lift and no shadow anywhere in this system.
+Motion is the stamp. Things assemble once on arrival, quickly and on one curve, and a stamp is struck once and stays struck. Nothing loops, bounces or drifts. With reduced motion, everything is already in place and every stamp is already struck.
 
 **Key Characteristics:**
-- Line, label and field — never fill, shadow or ornament.
-- One accent, drafting redline, reserved for revision, state and the single primary action.
-- Two lettering registers (drawing gothic and dimension mono) with a strict division of labour.
-- Every claim that can be measured is drawn as a dimension, not written as an adjective.
-- Sheets, not pages: home is sheet 01, each case sheet 02–04, and the set is numbered on every screen.
+- Ruled rows with mono edge codes; the row, not the card, is the unit of content.
+- One accent, cobalt, used only as stamp ink and for action.
+- Clearance stamps mark true states only: a checkpoint passed, a site live, a document registered.
+- Perforated tear lines between sections; square corners everywhere else.
+- Dark slate night ground by default where the OS asks for it; light theme is the same manifest on pale slate paper.
 
 ## Colors
 
-A cool, neutral drafting palette in both themes, with exactly one saturated colour. Light is vellum under office light; dark is drafting film on a light table. Neither is a default — the site follows `prefers-color-scheme` and has no toggle.
+Cool slate neutrals in both themes with exactly one saturated hue, cobalt.
 
 ### Primary
-- **Drafting Redline** (`#c8271a` light / `#ff5340` dark): the pen an engineer marks a check print with. Reserved for revision marks, the active state of navigation and locale, the registration ticks, the overall dimension bracket, the "to be supplied" and "rev pending" notes, and the single filled action plate. **Redline Ink** (`#a8200f` / `#ff7361`) is its text-safe sibling, used wherever the accent carries words rather than a rule.
+- **Stamp Cobalt** (light `cobalt`, dark `cobalt-dark`): stamp borders and double rule, the scroll trace, hover borders on rows and ghost buttons, link underline on hover. **Cobalt Ink** (`cobalt-ink` / `cobalt-ink-dark`) is its text-safe sibling for stamp lettering, edge codes that carry cobalt, project type lines and hover text.
+- **Dispatch Cobalt** (`dispatch-fill`, hover `dispatch-fill-hover`): the filled action button, fixed to the same value in both themes so white text holds 4.5:1 (5.17:1, 6.70:1 on hover). The lighter dark-theme cobalt is never used as a fill behind white text.
 
 ### Neutral
-- **Vellum** (`#eff1f2` light) / **Film** (`#0f1315` dark): the sheet itself; the page ground everywhere.
-- **Field Tone** (`#e4e7e9` / `#171c1f`): recessed cells — the title block's label column, the inside of an empty mount, the scrollbar track.
-- **Graphite** (`#111518` / `#e8ecee`): headings and any lettering that must read first.
-- **Graphite 2** (`#4e585f` / `#a5b0b6`): body copy and leads. 6.5:1 on vellum.
-- **Graphite 3** (`#5f6c73` / `#79868d`): labels, dimensions, captions, inactive stations. 4.75:1 on vellum — chosen so an 11px label still clears AA.
-- **Hairline** (`#c3cace` / `#2c3438`): the construction rules that divide fields and list rows.
-- **Heavy Line** (`#7c888e` / `#5a666c`): the drawing border, the dimension chain, table heads and control edges. 3.3:1 on vellum, so it clears the non-text contrast floor.
+- **Pale Slate Paper** (`sheet`) / **Slate Night** (`sheet-dark`): the ground of every section, the header, the docked bar and the nav sheet.
+- **Slate Field** (`field` / `field-dark`): the inside of a screenshot frame, the diploma well, the perforation notches, the scrollbar track.
+- **Ink** (`ink` / `ink-dark`): headings, row content, anything read first.
+- **Ink 2** (`ink-2` / `ink-2-dark`): leads, body, secondary row values.
+- **Ink 3** (`ink-3` / `ink-3-dark`): edge codes and labels.
+- **Hairline** (`rule` / `rule-dark`): row dividers and the ruled background.
+- **Heavy Rule** (`rule-strong` / `rule-strong-dark`): the top rule of every table or list, frame borders, ghost-button borders, perforation holes.
 
 ### Named Rules
 
-**The One Pen Rule.** Redline is the only saturated colour in the system, and it is never used for emphasis, decoration or category. It appears where a real drafting pen appears: a revision, an unresolved item, the current position, and the one thing the visitor is asked to do. If a second colour is ever needed, the answer is a second *mark*, not a second hue.
+**The Stamp Ink Rule.** Cobalt is stamp ink and action, never decoration. It appears on a stamp, on the one filled button, on a hover that answers a pointer, and on the scroll trace. A second hue is never the answer; a second mark is.
 
-**The Cool Ground Rule.** Both grounds are blue-grey neutrals. Warm paper, cream and ivory are prohibited: the world is film and vellum, not stationery, and a warm ground reads as an editorial template rather than a plotted sheet.
+**The Two Cobalts Rule.** Text on a cobalt fill uses the fixed dispatch cobalt in both themes. The brighter dark-theme cobalt draws lines; it does not sit behind white text.
 
 ## Typography
 
-**Display Font:** Archivo (variable, `wdth` 62–125 and `wght` 100–900), self-hosted via `next/font/google`, with `ui-sans-serif, system-ui, sans-serif` behind it.
-**Body Font:** Archivo — the same family, at 400.
-**Label/Mono Font:** Martian Mono (variable `wdth`), with `ui-monospace, SFMono-Regular, monospace` behind it.
+**Display Font:** Archivo (variable width and weight), with `ui-sans-serif, system-ui, sans-serif`.
+**Body Font:** Archivo.
+**Label/Mono Font:** Martian Mono (variable width), with `ui-monospace, SFMono-Regular, monospace`.
 
-**Character:** A real drawing is lettered in one single-stroke gothic throughout, so this system is essentially monotypic: Archivo does headings, body and labels, semi-condensed (`wdth` 88–94%) wherever it is set in caps. Martian Mono is the second register only — the typewriter face a drawing uses for figures, codes and stamped status.
+**Character:** A heavy, narrowed grotesque for the consignee's name and section headings, against a narrowed, tracked mono for the manifest's codes. Archivo carries everything a person reads or clicks; Martian Mono carries what a manifest would print by machine.
 
 ### Hierarchy
-- **Display** (700, `clamp(2.85rem, 8.2vw, 5.5rem)`, lh 0.92, ls −0.032em, `wdth` 92): the name on sheet 01 and the project name on each case sheet. One per page.
-- **Headline** (500, `clamp(1.15rem, 2vw, 1.7rem)`, lh 1.2, ls −0.02em): the pinned role line under the name. Measure capped at 38ch.
-- **Title** (600, `clamp(1.65rem, 1.1rem + 2.4vw, 2.6rem)`, lh 1.04, ls −0.022em, `wdth` 94): field headings — one per section.
-- **Subtitle** (600, `clamp(1.15rem, 0.95rem + 0.9vw, 1.45rem)`, lh 1.15): sub-headings inside a field, project names in a schedule row.
-- **Lead** (400, `clamp(1.0625rem, 0.98rem + 0.42vw, 1.25rem)`, lh 1.55, Graphite 2): the sentence under a field heading. Measure 62–64ch.
-- **Body** (400, 1rem, lh 1.6, Graphite 2): notes, context, delivered items. Measure capped at 68ch.
-- **Tag** (600, 0.6875rem, ls 0.13em, uppercase, `wdth` 92): drawing lettering for names and actions — navigation, field labels in the margin, project type lines, secondary actions, channel chips, sheet-nav labels, station names.
-- **Label** (Martian Mono, 0.6875rem, ls 0.14em, uppercase, tabular): dimensions, codes and status — title-block labels and values, station numbers, revision numbers, detail captions, schedule column heads and item numbers, domains, stack values, status lines.
-- **Wordmark** (700, 1.1875rem, ls −0.02em): the header signature only.
-- **Meta** (500, 0.9375rem): title-block values, schedule row names, redline body.
-- **Caption** (400, 0.8125rem): title-block sub-lines, the portrait slot's note.
-- **Micro / Data** (Martian Mono, 0.75rem / 0.625rem, tabular): stack values in a case band, station numbers, the sheet index's callout codes.
-- **Code** (Martian Mono, 0.5625rem, ls 0.08em): the sheet number inside a callout bubble — the smallest lettering in the system, and the only thing set at it.
-- **Strip** (600, `clamp(0.5rem, 2.1vw, 0.625rem)`, ls 0.08em, uppercase): the mobile dimension strip's five span labels, sized to survive five of them across a 320px screen.
+- **Display** (800, `wdth` 88, lh 0.88, ls -0.04em): the name in the home header, the case name on each case sheet (`clamp(3rem, 1.6rem + 7vw, 7.5rem)` there) and the contact heading (`clamp(2.5rem, 1rem + 6vw, 6.5rem)`). One per page plus the closing request.
+- **Headline** (700, `wdth` 90, lh 0.95, ls -0.035em): one per section; case titles on the home sheet at `clamp(2.2rem, 1.4rem + 3vw, 4rem)`.
+- **Title** (700, 1.25rem to 1.5rem, tight tracking): names inside rows (ledger projects, about legs, degree title, sibling links).
+- **Lead** (400, lh 1.55, Ink 2): the sentence beside or under a headline, measure 38 to 56ch.
+- **Body** (400, 1rem, lh 1.6, Ink 2): row descriptions and case prose, measure capped at 68ch.
+- **Label** (Martian Mono, 0.6875rem, ls 0.14em, uppercase, tabular, `wdth` 88, Ink 3): edge codes, row keys, column heads, frame captions, header nav links, locale links.
+- **Stamp** (Martian Mono 700, 0.6875rem, ls 0.16em, uppercase): stamp lettering only; its sub-line drops to 0.5625rem at 400.
+- **Data** (Martian Mono, 0.8rem to 0.875rem): domains, register numbers, stack chips, the WhatsApp number.
 
 ### Named Rules
 
-**The Two Registers Rule.** Mono is for what a drawing sets in mono: dimensions, codes, item numbers, domains, revision and status. Everything a person reads or clicks — nav, headings, body, buttons, chips, field labels — is the gothic. Monospace used to make something *look* technical is the failure this rule exists to prevent.
+**The Edge Code Rule.** Mono is for what a manifest prints: numbers, codes, domains, row keys, column heads. Headings, body, row content and button text are Archivo.
 
-**The Two Extremes Rule.** The sheet is lettered at drawing scale or at 11px, with very little between. Resist inventing a mid-size heading to soften a jump; the jump is the drawing's own rhythm.
-
-**The Decision Rule (cartouche).** A title block on this site carries facts a buyer decides on — experience, systems live, industries, languages, availability — never the drawing's own filing metadata. Scale and sheet number were removed from every cartouche for exactly this reason: they are world-native and they told the visitor nothing. The sheet reference survives only where it is functional, inside the callout bubble beside a case title.
+**The Numbered Row Rule.** A sequence that carries order (checkpoints, delivered items, ledger entries, FAQ, nav sheet stations) is numbered with two-digit mono codes (`01`, `02`) at the row's left edge.
 
 ## Layout
 
-The page is a sheet, not a column. `.sheet` centres at `max-width: 96rem` with `padding-inline: clamp(0.75rem, 3vw, 2.25rem)`. At ≥80rem the inline-start padding opens to **11rem**: that is the filing margin, the wider margin a plotted sheet keeps down its bound edge, and it is where the station rail and the fixed margin hairline live. Below 80rem the margin closes and the rail is replaced by the header's section strip.
+The page is a stack of full-width sheets. Content centres in a container of `sheet-max` with `gutter` side padding (opening to `clamp(1.5rem, 4vw, 3.5rem)` at 80rem). Sections take `section` vertical padding and a scroll margin that clears the sticky header (`3.75rem`, `4.75rem` at ≥1024px).
 
-Fields are separated by one full-measure `1px` heavy rule, then a `9rem` margin column and the content column: `lg:grid-cols-[9rem_minmax(0,1fr)]`. The field label sits in that margin beside the heading. Below `lg` the grid collapses and the label is **dropped, never stacked above the heading** — a label above a heading is a kicker, and this system does not ship one.
+Every two-column layout is a 12-column grid at `lg`: the home header splits 7/5 (consignee block, checkpoint column); cases split 5/7 (manifest column, live sheet); section heads split 8/4 (headline, lead); FAQ and case prose split 4/8. Below `lg` everything stacks in source order.
 
-Vertical rhythm: `py-20 md:py-28` per field, `mt-6` from the field rule to its heading, `mt-12`–`mt-14` from heading block to content, `py-6` per list row, `1.5rem`/`2.25rem`/`3rem` for internal gaps. More space above a heading than below it, everywhere.
+Rows are the rhythm: `row` vertical padding, a 1px hairline beneath, a fixed-width key column (`7rem` for key/value rows, `2.25rem` to `4rem` for numbered rows) and a fluid content column. A list or table opens with one heavy rule on top. The first viewport and the closing request sit on the ruled field: hairlines every `ruled-pitch`.
 
-Breakpoints are Tailwind's defaults — `sm` 640, `md` 768, `lg` 1024, `xl` 1280 — and the system changes shape at three of them: `md` turns the dimension chain from vertical to horizontal and reveals the drawing border, `lg` opens the two-column fields and the margin labels, `xl` (80rem) opens the filing margin, the station rail and the margin hairline.
+Home sheets are separated by perforated tear lines; case sheets mix tear lines with plain heavy rules. The home header fills `100svh` minus the bar. On the home page only, at ≥1024px, each of the three featured cases fills a viewport and pins for 90% of one more while its rows settle; below 1024px nothing pins.
 
-**Below `xl` the sheet is not a narrowed desktop — it is the drawing folded to pocket size**, and three things change rather than shrink:
-
-1. The station rail has no margin to live in, so wayfinding becomes the **dimension strip** in the header (see Components). The hero's measuring device does the navigation's job.
-2. Mounted details **break the sheet's side padding** (`.bleed`) and run to the physical screen edges. On a phone the screenshots are the evidence, and evidence gets the full width.
-3. Case bands **reverse their reading order**: the mounted detail leads and the prose follows. The desktop's left/right alternation has nowhere to go on one column, so the order carries the pacing instead.
-
-The page owns the physical screen: `viewport-fit=cover` plus `env(safe-area-inset-*)` on the body's inline padding, the docked issue bar's bottom padding, and the detail viewer's head. Touch targets are raised to a 44px minimum under `@media (pointer: coarse)` rather than globally, so a mouse still gets the tighter drawing density.
-
-The construction grid (`.field-grid`, 2.5rem squares at ~5% ink, radially masked) is laid under the fields where a drawing field belongs: the first viewport, the details field, the issue block and each case sheet's overview and result. It is a ground, not a texture — it never runs under running body copy at full strength.
+Below 1024px the header keeps logo, theme toggle and a 44px index button that opens the nav sheet; a docked action bar appears at the bottom once the header's action has scrolled away and stands down at the contact sheet. Body gains bottom padding so the bar never covers the end of the page.
 
 ## Elevation & Depth
 
-**There are no shadows in this system — none, in either theme.** Depth is conveyed the way a drawing conveys it: by line weight and by tone. A `1px` hairline is a construction line; a `1px` heavy line is a cut edge or a border; a `1.5px` redline is a revision. A recessed surface takes the Field Tone rather than an inset shadow, and the title block's label column additionally carries a 45° hairline hatch (`.hatch`) — poché, the tone a drawing puts on a cut face.
+Flat. There are no shadows, gradients, glass or glows on any shipped manifest surface. Separation comes from line weight (hairline for rows, heavy rule for table tops and frames, 2px double border for stamps) and from the Slate Field tone inside frames. Hover depth is a 2px lift with a cobalt border, never a shadow.
 
 ### Named Rules
 
-**The No-Shadow Rule.** A drawing is ink on a flat sheet. Any `box-shadow`, bevel, emboss, glow or faux-material effect is out of the world, including on hover. When an element needs to separate from the ground, it takes a rule, a tone or a tick — never a shadow.
+**The Ink-on-Paper Rule.** A manifest is ink on a flat sheet. When something needs to separate, it takes a rule, a frame or a tone. Stamps read as struck ink: their second border is an outline at 2px offset, not a shadow.
 
 ## Shapes
 
-Radius is **zero** everywhere. The two exceptions are both drawing devices, not styling: the section callout is a `50%` circle bisected by a rule (letter over sheet number), and the focus ring rounds by `1px` so a dashed rectangle does not read as a hard corner artefact.
+Square corners everywhere (`rounded.none`). The only curves in the system are the perforation's punched holes (5px dots on a 16px pitch) and its two half-round end notches (12px radius), which are the tear line's own geometry.
 
-Recurring silhouettes:
-- **Registration tick** — an L of two 2px redline borders on a 10–14px box, at the corners of the sheet frame and of every mounted detail.
-- **Revision triangle** — a CSS-border triangle, 11px wide, marking status and every unresolved item.
-- **Dimension chain** — a rule with vertical extension ticks at both ends and solid arrowheads inside, labelled beneath.
-- **Overall bracket** — a 1.5px redline rule with two downward end ticks, spanning a whole chain and carrying its total.
+Recurring forms:
+- **Clearance stamp:** a rectangle with a 2px cobalt border and a 1px cobalt outline 2px outside it, rotated between -8° and +5°, each one a little differently.
+- **Frame:** a 1px heavy-rule box with a mono caption bar on top (domain left, code right) and the image below.
+- **Perforation:** a 12px band of holes inset by the gutter, with notches biting into each edge.
 
 ## Components
 
 ### Buttons
-- **Shape:** square (radius 0), `1.5px` border.
-- **Primary — the Plate:** the only filled field on the page. Redline ground, `#fbfcfc` text (`#12100f` in dark), `0.95rem 1.4rem`, with a drawn arrow that advances 4px on hover.
-- **Hover / Focus:** the plate *empties* — ground goes transparent, text and border become Redline Ink. Focus is the global dashed redline ring at 3px offset.
-- **Secondary:** a Tag-set text link with a drawn arrow, no border, colour shifting to Redline Ink on hover.
-
-### Chips
-- **Style:** transparent, `1px` Heavy Line border, Tag lettering, `0.6rem 0.85rem`, an outbound arrow glyph inside.
-- **State:** hover raises the border to Redline and washes the ground with `color-mix(in oklab, redline 7%, transparent)`.
+Square, heavy-lettered, one filled and one outlined.
+- **Shape:** square (`rounded.none`), 1px border, minimum height 3.25rem (2.75rem in the docked bar, compact in the header).
+- **Dispatch (primary):** dispatch cobalt fill, white Archivo 700 text, a leading WhatsApp mark and trailing arrow where it opens a request. Used for "dispatch a request", "open manifest" and "visit live site" on a case header.
+- **Hover / Focus:** fill deepens to `dispatch-fill-hover` and the button lifts 2px in 160ms on the expo-out curve; active returns to 0. Focus is a 2px solid ink outline at 3px offset.
+- **Ghost (secondary):** transparent, 1px heavy-rule border, Ink text at 600. Hover turns border cobalt and text Cobalt Ink and lifts 2px. Used for copy email, visit, back, PDF and validator links, and the nav controls.
 
 ### Cards / Containers
-There are no cards. The container vocabulary is the **mount** (a `1px` Heavy Line frame with two redline registration ticks and a caption rule beneath, holding a screenshot), the **cartouche** (a bordered two-column table of label/value rows with a hatched label column), and the **redline note** (a `1.5px` dashed redline box on a 6% redline wash, used only where a fact is not yet supplied). Internal padding is `0.7rem 0.9rem` for table cells and `1.15rem 1.25rem` for notes.
+There are no cards. The containers are:
+- **Manifest row:** see Signature components.
+- **Frame:** for screenshots and the portrait. 1px heavy-rule border on Slate Field with a sheet-toned caption bar of two mono codes.
+- **Checkpoint column:** a heavy-rule bordered panel on the sheet with a header bar (label left, `01-05` right), numbered rows each carrying a stamp, and a mono footnote bar.
+- **Contact sheet:** a 2px heavy-rule frame with a mono header line, the display heading, the two actions and a key/value list of channels.
 
 ### Navigation
-- **Header:** Tag lettering, Graphite, shifting to Redline Ink on hover. Sticky, on a 94%-opaque sheet with a 6px backdrop blur and a hairline bottom rule. Below `lg` the section links move to a scrollable strip under the wordmark.
-- **Station rail (≥80rem):** the page's single vertical axis, fixed in the filing margin. A mono station number, a hairline mark, and a Tag-set name. The active station takes the redline **and** stretches its mark to `scaleX(1.45)` — the state is a mark first, a colour second.
-- **Locale switcher:** three real links in a bordered segmented control, not a dropdown. Active carries Redline Ink plus a redline underline that scales in from the left, and `aria-current`.
+- **Header:** sticky on the sheet with a hairline bottom rule. Logo left; at ≥1024px mono label links in Ink 2 (Ink on hover), then the locale switcher, theme toggle and a compact dispatch button.
+- **Locale switcher:** three links in a heavy-rule bordered segmented control; the active one carries Cobalt Ink and a 1px cobalt underline scaled in from the left.
+- **Nav sheet (below 1024px):** a native dialog that slides 24px in from the right in 240ms, full height, `min(22rem, 100vw)` wide, with a heavy left rule. Stations are numbered manifest rows at least 3.25rem tall; the locale switcher rides at the bottom.
+- **Docked bar (below 1024px):** sheet-toned bar with a heavy top rule; status code, ghost email action, dispatch WhatsApp action. Slides up in 420ms; hides its status below 30rem.
 
-### Dimension Strip (below 1280px)
-The phone's navigation, and the system's second use of its own signature device. Five spans across the header's full width, one per field, each a hairline with end ticks and a Tag-set label beneath. The span you are reading fills with redline in proportion to your scroll through that field; fields behind you are fully measured, fields ahead are still hairline. Position, progress and wayfinding in one mark, off a single rAF-throttled scroll listener shared with the desktop station rail. There is no hamburger anywhere in this system — a drawing already knows how to say where you are.
+### Signature component: the Clearance Stamp
+A stamp marks a state that is true and is `aria-hidden`, because the row it sits on states the same thing in text. Before it is struck it holds its space at opacity 0 and scale 1.15. It is struck once: scale 1.15 to 1 in 180ms on the power4-out curve, stamps in a sequence 120ms apart, and it never un-strikes on scroll back. Without JavaScript or with reduced motion it is shown struck. Lettering is a stamp label plus an optional small sub-line (the signer, a domain, a register number). On an image it takes a sheet-toned ground so it stays legible.
 
-### Issue Bar (below 1024px)
-The issue stamp, docked in the thumb zone. It slides up once the hero's own action has scrolled out of reach and stands down again over the contact block, so two primary actions are never on screen at once. Carries the redline status triangle, a WhatsApp chip and the action plate; `padding-bottom: max(0.6rem, env(safe-area-inset-bottom))`. The status word hides below 27rem and survives as screen-reader text.
+### Signature component: the Manifest Row
+The unit of content. A grid row with baseline alignment, `row` padding and a hairline beneath; a mono key or two-digit number in a fixed left column, content to the right. When it is a link (or marked interactive), hover lifts it 2px and turns its bottom rule cobalt in 160ms. Used for key/value lists (destination, cargo, delivered, status), numbered sequences, the certificate register, the ledger of other projects and the nav sheet.
 
-### Detail Viewer
-Tapping any mounted detail opens it in a native `<dialog>` at 220% of the viewport width on a phone, pannable, on the Field Tone ground. A 1600px capture shown 366px wide is a thumbnail of a system, not evidence of one. The full-size image is mounted only on first open — a closed dialog is `display:none`, which does not stop a fetch.
-
-### Signature component — the Dimension Chain
-The system's thesis device. Four spans measured across the full sheet width, each with extension ticks and inward arrowheads and its stage lettered beneath; then one redline overall bracket spanning all four, carrying a single name as its dimension value. It appears twice: measuring the delivery stages on sheet 01, and measuring the delivered scope on every case sheet. Below `md` it rotates to a vertical chain with the bracket running down the left.
+### Signature component: the Scroll Trace
+A 2px cobalt line fixed at the top edge, scaled from 0 to full width as the page is read (scrubbed, linear). Hidden with reduced motion.
 
 ### Motion
-One authored moment, one curve. Rules draw themselves in left to right (`transform: scaleX(0 → 1)`, 900ms), and labels settle 5px upward behind them (560ms, `--draw-delay` staggered). Every transition in the system uses `cubic-bezier(0.16, 1, 0.3, 1)`; durations are 200–260ms for state, 320–620ms for reveals, 900ms for a drawing rule. Leader lines are stroke-drawn to two-thirds at rest and complete on hover or focus. Under `prefers-reduced-motion: reduce` all of it resolves to the finished state, and a `<noscript>` block does the same, because **no text in this system is ever gated on JavaScript** — only rules animate.
+One timing source (`src/lib/motion.ts`, mirrored as CSS custom properties). Entrances: 700ms, expo-out, rows rise 12 to 24px, stagger 70ms, transform only, so text is readable before and without motion. Display names rise per character once on load. Screenshots arrive once by clip-path reveal. Hover: 160ms. Pinned case scrub: linear. No bounce, elastic, decorative parallax, custom cursor or infinite loop.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** carry state as a mark before a colour — a revision triangle, a stretched rail tick, an underline that scales in. It survives greyscale, colour blindness and a printed sheet.
-- **Do** keep the filing margin empty of content at ≥80rem; it belongs to the rail and the margin line.
-- **Do** give a new component a rule, a tick or a tone when it needs to separate — the vocabulary is already there.
-- **Do** put a fact that is not yet supplied into a redline note that names the gap, in every locale. An honest hole is part of this system.
-- **Do** set anything a person reads or clicks in Archivo, and anything measured in Martian Mono.
-- **Do** open every field with one full-measure heavy rule and put its label in the margin at `lg` and above.
-- **Do** let the phone reorder and re-house a device rather than shrink it: the rail becomes the strip, the detail leads the band, the shot reaches the screen edges.
-- **Do** put a cartouche row in front of a buyer only if it changes a hiring decision.
+- **Do** put new content in manifest rows: a mono key or number at the left edge, Archivo content beside it, a hairline beneath, a heavy rule on top of the list.
+- **Do** strike a stamp only where the state is true, keep it `aria-hidden`, and say the same thing in the row's text.
+- **Do** use the fixed dispatch cobalt (`#2563eb`, hover `#1d4ed8`) behind white text in both themes.
+- **Do** separate home sheets with the perforated tear line.
+- **Do** take every duration and curve from `src/lib/motion.ts` and the manifest CSS tokens: 700ms expo-out entrances, 180ms power4-out stamps 120ms apart, 160ms hover with a 2px lift.
+- **Do** animate transform only on text; content is readable at first paint, with or without JavaScript.
+- **Do** resolve everything to its finished state under `prefers-reduced-motion`, with stamps already struck.
 
 ### Don't:
-- **Don't** add a shadow, bevel, glow, gradient or faux material, in any theme or state.
-- **Don't** introduce a second accent colour, or use redline for anything that is not revision, state or the primary action.
-- **Don't** stack a label above a heading at any breakpoint.
-- **Don't** set body copy, headings, navigation or buttons in the mono. Monospace as a costume for "technical" is the one type mistake this system cannot absorb.
-- **Don't** use a warm or cream ground; the world is film and vellum.
-- **Don't** build a grid of same-size cards. The page's containers are mounts, cartouches, schedules and notes.
-- **Don't** gate text on a reveal animation. Content is readable at first paint, with or without JavaScript.
-- **Don't** ship a hamburger, a drawer, or a mobile-only menu pattern; the dimension strip is the navigation below 1280px.
-- **Don't** put the drawing's filing metadata (scale, sheet number, revision) in a cartouche a buyer reads to decide.
-- **Don't** number a section unless the sequence carries information the reader needs — the station rail and drawing notes are numbered because a drawing's index and notes genuinely are.
+- **Don't** add shadows, gradients, glass, glows or rounded corners to manifest surfaces.
+- **Don't** use cobalt for decoration, emphasis or category, or introduce a second accent hue.
+- **Don't** put a stamp on something that is not a passed checkpoint, a live system or a registered document.
+- **Don't** pin or scrub anything outside the three featured cases on the home page, and never below 1024px.
+- **Don't** set headings, body copy or button text in Martian Mono.
+- **Don't** build a grid of same-size project cards; the ledger is rows.

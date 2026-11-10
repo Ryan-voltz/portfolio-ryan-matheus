@@ -1,149 +1,150 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-09-02T00:00:00.000Z",
-  "title": "Design System: Ryan Matheus — General Arrangement",
+  "generatedAt": "2026-11-09T00:00:00.000Z",
+  "title": "Design System: Ryan Matheus — Cleared Manifest",
   "extensions": {
     "colorMeta": {
-      "redline": {
-        "role": "primary",
-        "displayName": "Drafting Redline",
-        "canonical": "#c8271a",
-        "tonalRamp": ["#c8271a", "#a8200f", "#ff5340", "#ff7361"]
-      },
-      "sheet": {
-        "role": "neutral",
-        "displayName": "Vellum",
-        "canonical": "#eff1f2",
-        "tonalRamp": ["#eff1f2", "#e4e7e9", "#171c1f", "#0f1315"]
-      },
-      "ink": {
-        "role": "neutral",
-        "displayName": "Graphite",
-        "canonical": "#111518",
-        "tonalRamp": ["#111518", "#4e585f", "#5f6c73", "#7c888e", "#c3cace"]
-      }
+      "sheet": { "role": "neutral", "displayName": "Pale Slate Paper", "canonical": "#f8fafc", "tonalRamp": ["#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#cbd5e1", "#f1f5f9", "#f8fafc"] },
+      "field": { "role": "neutral", "displayName": "Slate Field", "canonical": "#f1f5f9", "tonalRamp": ["#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#cbd5e1", "#e2e8f0", "#f1f5f9"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#0f172a", "tonalRamp": ["#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1", "#f1f5f9"] },
+      "ink-2": { "role": "neutral", "displayName": "Ink 2", "canonical": "#334155", "tonalRamp": ["#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1", "#f1f5f9"] },
+      "ink-3": { "role": "neutral", "displayName": "Ink 3", "canonical": "#64748b", "tonalRamp": ["#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1", "#f1f5f9"] },
+      "rule": { "role": "neutral", "displayName": "Hairline", "canonical": "#e2e8f0", "tonalRamp": ["#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1", "#e2e8f0"] },
+      "rule-strong": { "role": "neutral", "displayName": "Heavy Rule", "canonical": "#cbd5e1", "tonalRamp": ["#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1", "#f1f5f9"] },
+      "cobalt": { "role": "primary", "displayName": "Stamp Cobalt", "canonical": "#2563eb", "tonalRamp": ["#172554", "#1e3a8a", "#1e40af", "#1d4ed8", "#2563eb", "#3b82f6", "#93c5fd", "#dbeafe"] },
+      "cobalt-hover": { "role": "primary", "displayName": "Cobalt Deep", "canonical": "#1d4ed8", "tonalRamp": ["#172554", "#1e3a8a", "#1e40af", "#1d4ed8", "#2563eb", "#3b82f6", "#93c5fd", "#dbeafe"] },
+      "cobalt-ink": { "role": "primary", "displayName": "Cobalt Ink", "canonical": "#1d4ed8", "tonalRamp": ["#172554", "#1e3a8a", "#1e40af", "#1d4ed8", "#2563eb", "#3b82f6", "#93c5fd", "#dbeafe"] },
+      "plate-ink": { "role": "neutral", "displayName": "Plate White", "canonical": "#ffffff" },
+      "sheet-dark": { "role": "neutral", "displayName": "Slate Night", "canonical": "#0a1120", "tonalRamp": ["#05080f", "#0a1120", "#101a30", "#13203c", "#1e2d4f", "#334a74", "#64748b", "#cbd5e1"] },
+      "field-dark": { "role": "neutral", "displayName": "Night Field", "canonical": "#101a30", "tonalRamp": ["#05080f", "#0a1120", "#101a30", "#13203c", "#1e2d4f", "#334a74", "#64748b", "#cbd5e1"] },
+      "ink-dark": { "role": "neutral", "displayName": "Ink (dark)", "canonical": "#f8fafc" },
+      "ink-2-dark": { "role": "neutral", "displayName": "Ink 2 (dark)", "canonical": "#cbd5e1" },
+      "ink-3-dark": { "role": "neutral", "displayName": "Ink 3 (dark)", "canonical": "#94a3b8" },
+      "rule-dark": { "role": "neutral", "displayName": "Hairline (dark)", "canonical": "rgba(148, 163, 184, 0.22)" },
+      "rule-strong-dark": { "role": "neutral", "displayName": "Heavy Rule (dark)", "canonical": "rgba(148, 163, 184, 0.40)" },
+      "cobalt-dark": { "role": "primary", "displayName": "Stamp Cobalt (dark)", "canonical": "#3b82f6", "tonalRamp": ["#172554", "#1e3a8a", "#1e40af", "#1d4ed8", "#2563eb", "#3b82f6", "#93c5fd", "#dbeafe"] },
+      "cobalt-hover-dark": { "role": "primary", "displayName": "Cobalt Bright (dark)", "canonical": "#60a5fa" },
+      "cobalt-ink-dark": { "role": "primary", "displayName": "Cobalt Ink (dark)", "canonical": "#93c5fd" },
+      "dispatch-fill": { "role": "primary", "displayName": "Dispatch Cobalt", "canonical": "#2563eb" },
+      "dispatch-fill-hover": { "role": "primary", "displayName": "Dispatch Cobalt Deep", "canonical": "#1d4ed8" }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "The sheet's subject: the name on sheet 01, the project name on a case sheet. One per page." },
-      "headline": { "displayName": "Headline", "purpose": "The pinned role line under the name. Capped at 38ch." },
-      "title": { "displayName": "Field heading", "purpose": "One per field, after the field's heavy rule." },
-      "subtitle": { "displayName": "Sub-heading", "purpose": "Headings inside a field; project names in a schedule row." },
-      "lead": { "displayName": "Lead", "purpose": "The sentence under a field heading. 62-64ch." },
-      "body": { "displayName": "Body", "purpose": "Notes, context, delivered items. Capped at 68ch." },
-      "tag": { "displayName": "Drawing lettering", "purpose": "Anything a person reads or clicks in caps: nav, margin labels, project types, secondary actions, chips, station names." },
-      "label": { "displayName": "Dimension lettering", "purpose": "Anything measured: title-block labels and values, station and sheet numbers, revisions, captions, schedule heads, domains, stack values, status." }
+      "display": { "displayName": "Display", "purpose": "Consignee name on home, case name on case sheets, contact heading." },
+      "headline": { "displayName": "Headline", "purpose": "One section heading per sheet; featured case titles." },
+      "title": { "displayName": "Title", "purpose": "Names inside manifest rows." },
+      "lead": { "displayName": "Lead", "purpose": "Sentence beside or under a headline." },
+      "body": { "displayName": "Body", "purpose": "Row descriptions and case prose, 68ch max." },
+      "action": { "displayName": "Action", "purpose": "Dispatch button lettering." },
+      "label": { "displayName": "Edge Code", "purpose": "Mono codes, row keys, column heads, captions, nav and locale links." },
+      "stamp": { "displayName": "Stamp", "purpose": "Clearance stamp lettering only." },
+      "data": { "displayName": "Data", "purpose": "Domains, register numbers, stack entries." }
     },
     "shadows": [],
     "motion": [
-      { "name": "ease-draw", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "The only easing curve in the system. Every transition uses it." },
-      { "name": "duration-state", "value": "200ms", "purpose": "Hover and focus colour changes." },
-      { "name": "duration-mark", "value": "560ms", "purpose": "A label settling into place behind the rule it sits on." },
-      { "name": "duration-leader", "value": "620ms", "purpose": "A leader line completing from its two-thirds rest state." },
-      { "name": "duration-rule", "value": "900ms", "purpose": "A field rule drawing itself in from the left." }
+      { "name": "dur-micro", "value": "160ms", "purpose": "Hover: rows and buttons lift 2px, borders turn cobalt." },
+      { "name": "dur-ui", "value": "240ms", "purpose": "Nav sheet slide-in." },
+      { "name": "dur-stamp", "value": "180ms", "purpose": "Stamp strike, scale 1.15 to 1; strikes 120ms apart." },
+      { "name": "dur-enter", "value": "700ms", "purpose": "Entrances; rows rise 12-24px, stagger 70ms, transform only." },
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "expo.out; entrances and hovers." },
+      { "name": "ease-stamp", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "power4.out; stamp strike." },
+      { "name": "scrub", "value": "linear, scrub 0.6", "purpose": "Pinned featured cases on home, >=1024px only." }
     ],
     "breakpoints": [
+      { "name": "sm", "value": "640px" },
       { "name": "md", "value": "768px" },
       { "name": "lg", "value": "1024px" },
       { "name": "xl", "value": "1280px" }
-    ],
-    "surfaceGrid": {
-      "name": "field-grid",
-      "value": "2.5rem squares, 1px lines at ~5% ink, radial mask from 50% 30%",
-      "purpose": "The construction grid under the first viewport, the details field, the issue block and each case sheet's overview and result."
-    }
+    ]
   },
   "components": [
     {
-      "name": "Action Plate",
+      "name": "Dispatch Button",
       "kind": "button",
-      "refersTo": "plate",
-      "description": "The only filled field on any screen. It empties on hover rather than darkening.",
-      "html": "<a class=\"ds-plate\" href=\"#\">Write to Ryan <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"square\"><path d=\"M3 12h17\"/><path d=\"M14 6l6 6-6 6\"/></svg></a>",
-      "css": ".ds-plate{display:inline-flex;align-items:center;gap:.9rem;background:#c8271a;color:#fbfcfc;padding:.95rem 1.4rem;border:1.5px solid #c8271a;border-radius:0;font-family:Archivo,sans-serif;font-weight:600;letter-spacing:-.01em;text-decoration:none;transition:background-color 220ms cubic-bezier(.16,1,.3,1),color 220ms cubic-bezier(.16,1,.3,1)}.ds-plate:hover{background:transparent;color:#a8200f}.ds-plate svg{transition:transform 260ms cubic-bezier(.16,1,.3,1)}.ds-plate:hover svg{transform:translateX(4px)}"
+      "refersTo": "button-dispatch",
+      "description": "The filled action: dispatch a request, open a manifest, visit a live site.",
+      "html": "<a class=\"ds-dispatch\" href=\"#\">Dispatch a request <svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M3 8h10M9 4l4 4-4 4\"/></svg></a>",
+      "css": ".ds-dispatch { display: inline-flex; align-items: center; gap: 0.65rem; min-height: 3.25rem; padding: 0.95rem 1.4rem; background: #2563eb; color: #ffffff; border: 1px solid #2563eb; border-radius: 0; font-family: Archivo, ui-sans-serif, system-ui, sans-serif; font-weight: 700; font-size: 1rem; letter-spacing: -0.01em; text-decoration: none; transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1), transform 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-dispatch:hover { background: #1d4ed8; transform: translateY(-2px); } .ds-dispatch:active { transform: translateY(0); } .ds-dispatch:focus-visible { outline: 2px solid var(--ink, #0f172a); outline-offset: 3px; }"
     },
     {
-      "name": "Cartouche",
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Outlined secondary action: copy email, visit, back, open PDF.",
+      "html": "<button class=\"ds-ghost\" type=\"button\">Copy email</button>",
+      "css": ".ds-ghost { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 3.25rem; padding: 0.95rem 1.1rem; background: transparent; border: 1px solid var(--rule-strong, #cbd5e1); border-radius: 0; color: var(--ink, #0f172a); font-family: Archivo, ui-sans-serif, system-ui, sans-serif; font-size: 0.9375rem; font-weight: 600; letter-spacing: -0.01em; cursor: pointer; transition: border-color 160ms cubic-bezier(0.16, 1, 0.3, 1), color 160ms cubic-bezier(0.16, 1, 0.3, 1), transform 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-ghost:hover { border-color: var(--brand, #2563eb); color: var(--brand-ink, #1d4ed8); transform: translateY(-2px); } .ds-ghost:active { transform: translateY(0); } .ds-ghost:focus-visible { outline: 2px dashed var(--brand, #2563eb); outline-offset: 3px; }"
+    },
+    {
+      "name": "Clearance Stamp",
       "kind": "custom",
-      "refersTo": "cartouche-label",
-      "description": "The small title block that closes a drawing field: label/value rows, hatched label column, redline status row.",
-      "html": "<dl class=\"ds-cartouche\"><dt>Experience</dt><dd>3+ years</dd><dt>Sheet</dt><dd>01 / 04</dd><dt>Status</dt><dd class=\"on\"><i></i>Available for new projects</dd></dl>",
-      "css": ".ds-cartouche{display:grid;grid-template-columns:auto 1fr;border:1px solid #7c888e;background:#eff1f2;font-family:'Martian Mono',monospace;font-size:.6875rem;letter-spacing:.14em;font-variant-numeric:tabular-nums}.ds-cartouche dt{text-transform:uppercase;color:#5f6c73;border-right:1px solid #c3cace;border-top:1px solid #c3cace;padding:.5rem .75rem;background-image:repeating-linear-gradient(45deg,rgba(17,21,24,.055) 0,rgba(17,21,24,.055) 1px,transparent 1px,transparent 6px)}.ds-cartouche dd{border-top:1px solid #c3cace;padding:.5rem .75rem;margin:0;color:#111518;letter-spacing:.06em}.ds-cartouche dt:first-of-type,.ds-cartouche dd:first-of-type{border-top:0}.ds-cartouche dd.on{color:#a8200f;font-weight:500;display:flex;align-items:center;gap:.5rem}.ds-cartouche i{width:0;height:0;border-left:5.5px solid transparent;border-right:5.5px solid transparent;border-bottom:9.5px solid #c8271a}"
+      "refersTo": "clearance-stamp",
+      "description": "Struck once on a true state: checkpoint cleared, site live, document registered.",
+      "html": "<span class=\"ds-stamp\" aria-hidden=\"true\">Cleared<small>by R. Matheus</small></span>",
+      "css": ".ds-stamp { display: inline-flex; flex-direction: column; align-items: center; gap: 0.15rem; padding: 0.45rem 0.8rem 0.4rem; border: 2px solid var(--brand, #2563eb); outline: 1px solid var(--brand, #2563eb); outline-offset: 2px; color: var(--brand-ink, #1d4ed8); background: color-mix(in oklab, var(--brand, #2563eb) 9%, transparent); font-family: 'Martian Mono', ui-monospace, monospace; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; line-height: 1; white-space: nowrap; transform: rotate(-6deg); user-select: none; } .ds-stamp small { font-size: 0.5625rem; font-weight: 400; letter-spacing: 0.1em; opacity: 0.85; }"
     },
     {
-      "name": "Dimension Chain",
+      "name": "Manifest Row",
       "kind": "custom",
-      "refersTo": null,
-      "description": "The signature device: four measured spans with an overall redline bracket carrying one name as its dimension value.",
-      "html": "<div class=\"ds-dim\"><div class=\"row\"><span class=\"span\">Architecture</span><span class=\"span\">Build</span><span class=\"span\">Hardening</span><span class=\"span\">Handoff</span></div><div class=\"bracket\"></div><p class=\"total\">Ryan Matheus — 100%</p></div>",
-      "css": ".ds-dim .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.ds-dim .span{position:relative;border-top:1px solid #7c888e;padding-top:1rem;font-family:Archivo,sans-serif;font-weight:600;font-size:.6875rem;letter-spacing:.13em;text-transform:uppercase;color:#111518}.ds-dim .span::before,.ds-dim .span::after{content:'';position:absolute;top:-9px;width:1px;height:18px;background:#7c888e}.ds-dim .span::before{left:0}.ds-dim .span::after{right:0}.ds-dim .bracket{position:relative;margin-top:2rem;border-top:1.5px solid #c8271a}.ds-dim .bracket::before,.ds-dim .bracket::after{content:'';position:absolute;top:0;width:1.5px;height:11px;background:#c8271a}.ds-dim .bracket::before{left:0}.ds-dim .bracket::after{right:0}.ds-dim .total{margin:1rem 0 0;font-family:'Martian Mono',monospace;font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;color:#a8200f;font-weight:500}"
+      "refersTo": "manifest-row",
+      "description": "The unit of content: mono key at the left edge, Archivo value, hairline beneath.",
+      "html": "<div class=\"ds-rows\"><a class=\"ds-row\" href=\"#\"><span class=\"ds-code\">Destination</span><span class=\"ds-val\">volarecompany.com.br</span></a><a class=\"ds-row\" href=\"#\"><span class=\"ds-code\">Cargo</span><span class=\"ds-val\">React / Vite / Supabase</span></a></div>",
+      "css": ".ds-rows { border-top: 1px solid var(--rule-strong, #cbd5e1); } .ds-row { display: grid; grid-template-columns: 7rem minmax(0, 1fr); align-items: baseline; gap: 1rem; padding-block: 1.05rem; border-bottom: 1px solid var(--rule, #e2e8f0); color: var(--ink, #0f172a); text-decoration: none; transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), border-color 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-row:hover { transform: translateY(-2px); border-bottom-color: var(--brand, #2563eb); } .ds-row:focus-visible { outline: 2px dashed var(--brand, #2563eb); outline-offset: 3px; } .ds-code { font-family: 'Martian Mono', ui-monospace, monospace; font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; font-variant-numeric: tabular-nums; color: var(--ink-3, #64748b); } .ds-val { font-family: Archivo, ui-sans-serif, sans-serif; font-size: 0.875rem; }"
     },
     {
-      "name": "Mounted Detail",
+      "name": "Screenshot Frame",
       "kind": "card",
-      "refersTo": "mount",
-      "description": "A screenshot mounted on the sheet: heavy-line frame, two redline registration ticks, caption rule beneath.",
-      "html": "<figure class=\"ds-mount\"><div class=\"frame\"><img alt=\"\" src=\"\"></div><figcaption><span></span>Detail A — volarecompany.com.br</figcaption></figure>",
-      "css": ".ds-mount{margin:0}.ds-mount .frame{position:relative;border:1px solid #7c888e;background:#e4e7e9}.ds-mount .frame::before,.ds-mount .frame::after{content:'';position:absolute;width:10px;height:10px;border:0 solid #c8271a;z-index:2}.ds-mount .frame::before{top:-1px;left:-1px;border-top-width:2px;border-left-width:2px}.ds-mount .frame::after{bottom:-1px;right:-1px;border-bottom-width:2px;border-right-width:2px}.ds-mount img{display:block;width:100%;height:auto}.ds-mount figcaption{display:flex;align-items:center;gap:.75rem;margin-top:.75rem;font-family:'Martian Mono',monospace;font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;color:#5f6c73}.ds-mount figcaption span{width:1.5rem;height:1px;background:#c8271a;flex:none}"
+      "refersTo": "sheet-frame",
+      "description": "Heavy-rule frame with a mono caption bar, holding a live-site screenshot or portrait.",
+      "html": "<figure class=\"ds-frame\"><div class=\"ds-frame-bar\"><span>volarecompany.com.br</span><span>01 / 03</span></div><div class=\"ds-frame-img\"></div></figure>",
+      "css": ".ds-frame { margin: 0; border: 1px solid var(--rule-strong, #cbd5e1); background: var(--field, #f1f5f9); border-radius: 0; } .ds-frame-bar { display: flex; justify-content: space-between; gap: 0.75rem; padding: 0.625rem 1rem; border-bottom: 1px solid var(--rule-strong, #cbd5e1); background: var(--sheet, #f8fafc); font-family: 'Martian Mono', ui-monospace, monospace; font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3, #64748b); } .ds-frame-img { aspect-ratio: 16 / 10; background: var(--field, #f1f5f9); }"
     },
     {
-      "name": "Redline Note",
+      "name": "Perforation",
       "kind": "custom",
-      "refersTo": "redline-note",
-      "description": "The only place the system admits a gap: a fact not yet supplied, marked the way an engineer marks a check print.",
-      "html": "<div class=\"ds-redline\" role=\"note\"><p class=\"tag\"><i></i>Rev pending</p><p class=\"title\">Result not recorded yet</p><p class=\"body\">No outcome has been supplied for this project, so none is stated here and none has been invented.</p></div>",
-      "css": ".ds-redline{border:1.5px dashed #c8271a;background:color-mix(in oklab,#c8271a 6%,transparent);padding:1.15rem 1.25rem 1.25rem}.ds-redline .tag{display:flex;align-items:center;gap:.5rem;margin:0;font-family:'Martian Mono',monospace;font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;color:#a8200f;font-weight:500}.ds-redline i{width:0;height:0;border-left:5.5px solid transparent;border-right:5.5px solid transparent;border-bottom:9.5px solid #c8271a}.ds-redline .title{margin:.75rem 0 0;font-family:Archivo,sans-serif;font-weight:600;font-size:1.25rem;letter-spacing:-.015em;color:#111518}.ds-redline .body{margin:.5rem 0 0;color:#4e585f;font-family:Archivo,sans-serif;max-width:68ch}"
+      "description": "Tear line between sheets: punched holes with a half-round notch at each end.",
+      "html": "<div class=\"ds-perf-wrap\"><div class=\"ds-perf\" aria-hidden=\"true\"></div></div>",
+      "css": ".ds-perf-wrap { padding: 1.5rem 0; background: var(--sheet, #f8fafc); overflow: hidden; } .ds-perf { position: relative; height: 12px; margin-inline: 2rem; background: radial-gradient(circle at 6px 6px, var(--rule-strong, #cbd5e1) 2.5px, transparent 3px) 0 0 / 16px 12px repeat-x; } .ds-perf::before, .ds-perf::after { content: ''; position: absolute; top: -6px; width: 12px; height: 24px; background: var(--field, #f1f5f9); border: 1px solid var(--rule-strong, #cbd5e1); } .ds-perf::before { left: -2rem; border-left: 0; border-radius: 0 12px 12px 0; } .ds-perf::after { right: -2rem; border-right: 0; border-radius: 12px 0 0 12px; }"
     },
     {
-      "name": "Section Callout",
-      "kind": "custom",
-      "refersTo": "callout",
-      "description": "The circle a drawing points at a detail with: letter over sheet number, bisected by a rule.",
-      "html": "<span class=\"ds-callout\"><span>A</span><span>02</span></span>",
-      "css": ".ds-callout{display:grid;place-items:center;width:3.25rem;height:3.25rem;border:1.5px solid #111518;border-radius:50%;overflow:hidden;flex:none}.ds-callout>*{display:grid;place-items:center;width:100%;height:50%}.ds-callout>:first-child{border-bottom:1px solid #111518;font-family:Archivo,sans-serif;font-weight:700;font-size:.95rem;line-height:1}.ds-callout>:last-child{font-family:'Martian Mono',monospace;font-size:.5625rem;letter-spacing:.08em;color:#5f6c73}"
-    },
-    {
-      "name": "Station Rail Item",
+      "name": "Locale Switcher",
       "kind": "nav",
-      "refersTo": null,
-      "description": "The page's single vertical axis, fixed in the filing margin at >=1280px. Active state is a stretched mark first, a colour second.",
-      "html": "<a class=\"ds-station\" aria-current=\"true\" href=\"#\"><span class=\"num\">03</span><span class=\"grp\"><span class=\"mark\"></span><span class=\"name\">Work</span></span></a>",
-      "css": ".ds-station{display:grid;grid-template-columns:1.35rem 1fr;align-items:center;gap:.55rem;padding-block:.4rem;text-decoration:none;color:#5f6c73;transition:color 200ms cubic-bezier(.16,1,.3,1)}.ds-station .num{font-family:'Martian Mono',monospace;font-size:.625rem;font-variant-numeric:tabular-nums;opacity:.7}.ds-station .grp{display:grid;grid-template-columns:1.25rem auto;align-items:center;gap:.5rem}.ds-station .mark{height:1px;background:#7c888e;transform-origin:left center;transition:background-color 260ms,transform 420ms cubic-bezier(.16,1,.3,1)}.ds-station .name{font-family:Archivo,sans-serif;font-weight:600;font-size:.6875rem;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}.ds-station[aria-current=\"true\"]{color:#111518}.ds-station[aria-current=\"true\"] .mark{background:#c8271a;transform:scaleX(1.45)}"
+      "description": "Three links in a bordered segmented control; active carries cobalt ink and an underline.",
+      "html": "<ul class=\"ds-locale\"><li><a href=\"#\" aria-current=\"true\">EN</a></li><li><a href=\"#\">PT</a></li><li><a href=\"#\">ES</a></li></ul>",
+      "css": ".ds-locale { display: flex; list-style: none; margin: 0; padding: 0; border: 1px solid var(--rule-strong, #cbd5e1); } .ds-locale li + li { border-left: 1px solid var(--rule, #e2e8f0); } .ds-locale a { position: relative; display: flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; padding: 0.375rem 0.625rem; font-family: 'Martian Mono', ui-monospace, monospace; font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3, #64748b); text-decoration: none; transition: color 200ms; } .ds-locale a:hover { color: var(--ink, #0f172a); } .ds-locale a[aria-current='true'] { color: var(--brand-ink, #1d4ed8); } .ds-locale a[aria-current='true']::after { content: ''; position: absolute; left: 6px; right: 6px; bottom: 3px; height: 1px; background: var(--brand, #2563eb); } .ds-locale a:focus-visible { outline: 2px dashed var(--brand, #2563eb); outline-offset: 3px; }"
     }
   ],
   "narrative": {
-    "northStar": "The General Arrangement Drawing",
-    "overview": "This is not a portfolio that shows work — it is the drawing of the work: the general-arrangement sheet an engineer produces between 'we need a system' and 'here is the system'. Every page is a plotted sheet, with a double border and registration ticks, a filing margin down the bound edge, hairline rules dividing the fields, section callouts pointing at mounted details, a schedule of parts, and a title block that closes it. The subject is a developer who architects, builds, hardens and hands over business systems alone, and the sheet is the artifact that claim naturally produces. Density is low and precision is high: nothing is decorated, everything is measured, labelled or ruled. Type is set at two extremes — a heading at drawing scale and lettering at 11px — exactly as a real sheet is lettered, and the one saturated field on any screen is the primary action. The rejected reference is the category default this world exists to refuse: a hero band over a grid of same-size project cards, with a gradient headline and a soft-shadowed card lift on hover.",
+    "northStar": "The Cleared Manifest",
+    "overview": "The site is a customs manifest for systems one person shipped. Every page is a ruled sheet: hairline rows with a code at the left edge, a consignee's name set heavy at the top, a column of numbered checkpoints, and cobalt clearance stamps struck onto the rows whose state is true. Sections are separated the way sheets of a bill of lading are, by a perforated tear line. The visitor reads it the way a customs officer reads a manifest: top to bottom, row by row, looking for the stamp.\n\nDensity is moderate and strictly tabular. Copy sits in rows, not in cards; each row has an edge code in Martian Mono and its content in Archivo. Type runs at two extremes: a heavy, narrowed Archivo at manifest-header scale and an 11px tracked mono for codes, with plain reading sizes between. Palette and type are inherited from the previous world (slate and cobalt, Archivo and Martian Mono); layout and motion are what this world replaced.\n\nMotion is the stamp. Things assemble once on arrival, quickly and on one curve, and a stamp is struck once and stays struck. Nothing loops, bounces or drifts. With reduced motion, everything is already in place and every stamp is already struck.",
     "keyCharacteristics": [
-      "Line, label and field — never fill, shadow or ornament.",
-      "One accent, drafting redline, reserved for revision, state and the single primary action.",
-      "Two lettering registers (drawing gothic and dimension mono) with a strict division of labour.",
-      "Every claim that can be measured is drawn as a dimension, not written as an adjective.",
-      "Sheets, not pages: home is sheet 01, each case sheet 02-04, numbered on every screen."
+      "Ruled rows with mono edge codes; the row, not the card, is the unit of content.",
+      "One accent, cobalt, used only as stamp ink and for action.",
+      "Clearance stamps mark true states only: a checkpoint passed, a site live, a document registered.",
+      "Perforated tear lines between sections; square corners everywhere else.",
+      "Dark slate night ground by default where the OS asks for it; light theme is the same manifest on pale slate paper."
     ],
     "rules": [
-      { "name": "The One Pen Rule", "body": "Redline is the only saturated colour, and never used for emphasis, decoration or category. It appears where a drafting pen appears: a revision, an unresolved item, the current position, and the one thing the visitor is asked to do. If a second colour seems needed, the answer is a second mark, not a second hue.", "section": "colors" },
-      { "name": "The Cool Ground Rule", "body": "Both grounds are blue-grey neutrals. Warm paper, cream and ivory are prohibited: the world is film and vellum, and a warm ground reads as an editorial template rather than a plotted sheet.", "section": "colors" },
-      { "name": "The Two Registers Rule", "body": "Mono is for what a drawing sets in mono: dimensions, codes, item numbers, domains, revision and status. Everything a person reads or clicks is the gothic. Monospace used to make something look technical is the failure this rule prevents.", "section": "typography" },
-      { "name": "The Two Extremes Rule", "body": "The sheet is lettered at drawing scale or at 11px, with very little between. Resist inventing a mid-size heading to soften the jump; the jump is the drawing's rhythm.", "section": "typography" },
-      { "name": "The No-Shadow Rule", "body": "A drawing is ink on a flat sheet. Any box-shadow, bevel, emboss, glow or faux material is out of the world, including on hover. When an element needs to separate from the ground it takes a rule, a tone or a tick.", "section": "elevation" }
+      { "name": "The Stamp Ink Rule", "body": "Cobalt is stamp ink and action, never decoration. It appears on a stamp, on the one filled button, on a hover that answers a pointer, and on the scroll trace. A second hue is never the answer; a second mark is.", "section": "colors" },
+      { "name": "The Two Cobalts Rule", "body": "Text on a cobalt fill uses the fixed dispatch cobalt in both themes. The brighter dark-theme cobalt draws lines; it does not sit behind white text.", "section": "colors" },
+      { "name": "The Edge Code Rule", "body": "Mono is for what a manifest prints: numbers, codes, domains, row keys, column heads. Headings, body, row content and button text are Archivo.", "section": "typography" },
+      { "name": "The Numbered Row Rule", "body": "A sequence that carries order (checkpoints, delivered items, ledger entries, FAQ, nav sheet stations) is numbered with two-digit mono codes (01, 02) at the row's left edge.", "section": "typography" },
+      { "name": "The Ink-on-Paper Rule", "body": "A manifest is ink on a flat sheet. When something needs to separate, it takes a rule, a frame or a tone. Stamps read as struck ink: their second border is an outline at 2px offset, not a shadow.", "section": "elevation" }
     ],
     "dos": [
-      "Do carry state as a mark before a colour — a revision triangle, a stretched rail tick, an underline that scales in.",
-      "Do keep the filing margin empty of content at >=80rem; it belongs to the rail and the margin line.",
-      "Do give a new component a rule, a tick or a tone when it needs to separate.",
-      "Do put a fact that is not yet supplied into a redline note that names the gap, in every locale.",
-      "Do set anything a person reads or clicks in Archivo, and anything measured in Martian Mono.",
-      "Do open every field with one full-measure heavy rule and put its label in the margin at lg and above."
+      "Do put new content in manifest rows: a mono key or number at the left edge, Archivo content beside it, a hairline beneath, a heavy rule on top of the list.",
+      "Do strike a stamp only where the state is true, keep it aria-hidden, and say the same thing in the row's text.",
+      "Do use the fixed dispatch cobalt (#2563eb, hover #1d4ed8) behind white text in both themes.",
+      "Do separate home sheets with the perforated tear line.",
+      "Do take every duration and curve from src/lib/motion.ts and the manifest CSS tokens: 700ms expo-out entrances, 180ms power4-out stamps 120ms apart, 160ms hover with a 2px lift.",
+      "Do animate transform only on text; content is readable at first paint, with or without JavaScript.",
+      "Do resolve everything to its finished state under prefers-reduced-motion, with stamps already struck."
     ],
     "donts": [
-      "Don't add a shadow, bevel, glow, gradient or faux material, in any theme or state.",
-      "Don't introduce a second accent colour, or use redline for anything that is not revision, state or the primary action.",
-      "Don't stack a label above a heading at any breakpoint.",
-      "Don't set body copy, headings, navigation or buttons in the mono.",
-      "Don't use a warm or cream ground; the world is film and vellum.",
-      "Don't build a grid of same-size cards; the containers are mounts, cartouches, schedules and notes.",
-      "Don't gate text on a reveal animation — content is readable at first paint, with or without JavaScript.",
-      "Don't number a section unless the sequence carries information the reader needs."
+      "Don't add shadows, gradients, glass, glows or rounded corners to manifest surfaces.",
+      "Don't use cobalt for decoration, emphasis or category, or introduce a second accent hue.",
+      "Don't put a stamp on something that is not a passed checkpoint, a live system or a registered document.",
+      "Don't pin or scrub anything outside the three featured cases on the home page, and never below 1024px.",
+      "Don't set headings, body copy or button text in Martian Mono.",
+      "Don't build a grid of same-size project cards; the ledger is rows."
     ]
   }
 }

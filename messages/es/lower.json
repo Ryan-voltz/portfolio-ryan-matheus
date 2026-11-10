@@ -1,0 +1,126 @@
+{
+  "lower": {
+    "about": {
+      "kicker": "Ruta de origen",
+      "heading": "Una sola persona, la entrega completa",
+      "lead": "Construyo sistemas de gestión a medida y ya trabajé dentro de una empresa, en sus sistemas internos y junto a su equipo de TI. Esta es la ruta que me trajo hasta aquí.",
+      "l1": {
+        "code": "Origen",
+        "title": "Log Trade",
+        "body": "Ahí adquirí experiencia en logística y despacho aduanero. Trabajé en los sistemas internos de la empresa con PHP, Laravel, SQL y Firebird, y aprendí cómo funciona el día a día de un equipo de TI."
+      },
+      "l2": {
+        "code": "Fundación",
+        "title": "Voltz Agency",
+        "body": "Fundé la agencia y desarrollo personalmente sus sistemas principales, de principio a fin."
+      },
+      "l3": {
+        "code": "Hoy",
+        "title": "Abierto a empleo fijo y a proyectos",
+        "body": "Atiendo proyectos directamente con la empresa que necesita el sistema. Y, si llega una buena propuesta, estoy abierto a un empleo fijo (CLT, en Brasil) para trabajar dentro de un equipo."
+      },
+      "portraitCode": "Consignatario",
+      "portraitAlt": "Retrato de Ryan Matheus, desarrollador full-stack",
+      "portraitCaption": "Ryan Matheus, fundador de Voltz Agency",
+      "howHeading": "Cómo se entrega un sistema",
+      "s1": {
+        "title": "Requisitos",
+        "body": "Defino qué tiene que hacer el sistema, quién trabaja en él y qué reemplaza."
+      },
+      "s2": {
+        "title": "Arquitectura",
+        "body": "Diseño el modelo de datos y la estructura del sistema antes de construir."
+      },
+      "s3": {
+        "title": "Construcción",
+        "body": "Desarrollo acelerado por IA en front-end y back-end, dirigido por mí."
+      },
+      "s4": {
+        "title": "Refinamiento",
+        "body": "Refinamiento manual: seguridad, casos límite, finalización. Después, mi propia herramienta de auditoría prueba el sistema de principio a fin."
+      },
+      "s5": {
+        "title": "Entrega",
+        "body": "El sistema sale a producción y se entrega."
+      },
+      "stackHeading": "Tecnologías con las que trabajo"
+    },
+    "credentials": {
+      "kicker": "Documentos emitidos",
+      "heading": "Título y certificados",
+      "lead": "Título universitario en Análisis y Desarrollo de Sistemas y certificados técnicos. Cada documento abre en su PDF original.",
+      "degreeAlt": "Diploma digital de Análisis y Desarrollo de Sistemas, Universidade Anhanguera - Uniderp",
+      "registered": "Registrado",
+      "degreeCode": "Título de educación superior, MEC",
+      "degreeTitle": "Análisis y Desarrollo de Sistemas (ADS)",
+      "fDegree": "Grado",
+      "vDegree": "Tecnólogo",
+      "fConferred": "Colación de grado",
+      "vConferred": "19 de agosto de 2025",
+      "fRegister": "Registro del diploma",
+      "book": "libro",
+      "fValidator": "Código validador MEC",
+      "openDiploma": "Abrir diploma (PDF)",
+      "validate": "Validador oficial",
+      "certHeading": "Certificados, DIO",
+      "hours": "{count}h de carga horaria",
+      "issued": "Emitido el",
+      "certs": {
+        "ux-architecture": "Fundamentos de la Arquitectura de User Experience (UX)",
+        "dbms": "Sistemas de Gestión de Bases de Datos",
+        "php-oop": "Orientación a Objetos, Excepciones y Bases de Datos con PHP",
+        "git-github": "Control de Versiones con Git y GitHub"
+      }
+    },
+    "projects": {
+      "kicker": "Registro",
+      "heading": "Otros sistemas en producción",
+      "lead": "Cinco sitios y tiendas más que construí y que están en línea hoy. Cada fila abre el sitio.",
+      "colNo": "Nº",
+      "colName": "Carga",
+      "colType": "Qué es",
+      "colDest": "Destino",
+      "opens": "Abre el sitio en línea en una pestaña nueva"
+    },
+    "faq": {
+      "kicker": "Antes de escribir",
+      "heading": "Trabajar con una sola persona",
+      "q1": {
+        "q": "¿Quién construye el sistema, en realidad?",
+        "a": "Yo. Me encargo personalmente de requisitos, arquitectura, desarrollo en front-end y back-end, refinamiento y entrega. No hay un equipo detrás del nombre."
+      },
+      "q2": {
+        "q": "¿Cómo se desarrolla un proyecto?",
+        "a": "Cinco etapas: requisitos, arquitectura, construcción, refinamiento y entrega. Antes de la entrega, mi propia herramienta de auditoría prueba el sistema de principio a fin."
+      },
+      "q3": {
+        "q": "¿Qué tipo de sistemas construyes?",
+        "a": "Sistemas de gestión: CRM, ERP, e-commerce con panel propio, facturación electrónica (NF-e), plataformas de cumplimiento, además de landing pages y portafolios corporativos."
+      },
+      "q4": {
+        "q": "¿En qué idiomas podemos trabajar?",
+        "a": "Español, inglés o portugués. Escribe en el que prefieras."
+      },
+      "q5": {
+        "q": "¿Cómo empezamos?",
+        "a": "Envía un resumen corto por WhatsApp o correo: qué tiene que hacer el sistema, quién trabaja en él y qué tiene que reemplazar. Leo y respondo cada mensaje personalmente."
+      },
+      "q6": {
+        "q": "¿Aceptas un empleo fijo?",
+        "a": "Sí. Estoy abierto a un empleo fijo (CLT, en Brasil) si la propuesta es buena. En Log Trade trabajé en el equipo de TI, en los sistemas internos de la empresa, con PHP, Laravel y bases de datos, así que conozco la rutina del trabajo en equipo. También sigo atendiendo proyectos."
+      }
+    },
+    "contact": {
+      "kicker": "Despacho",
+      "to": "Para",
+      "heading": "¿Tienes una vacante o un sistema por construir?",
+      "lead": "Para una vacante, cuéntame el puesto, el tipo de contrato y dónde está la descripción. Para un proyecto, basta un resumen corto: qué tiene que hacer el sistema y quién trabaja en él. Respondo yo mismo.",
+      "whatsapp": "Escribir por WhatsApp",
+      "copy": "Copiar dirección de correo",
+      "copied": "Dirección de correo copiada",
+      "langLabel": "Idiomas",
+      "langs": "Respondo en español, inglés y portugués.",
+      "hire": "Hablar sobre una vacante"
+    }
+  }
+}

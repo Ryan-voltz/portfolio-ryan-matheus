@@ -1,0 +1,126 @@
+{
+  "lower": {
+    "about": {
+      "kicker": "Rota de origem",
+      "heading": "Uma pessoa, a entrega inteira",
+      "lead": "Construo sistemas de gestão sob medida e já trabalhei por dentro de uma empresa, nos sistemas internos e junto ao time de TI. Esta é a rota que me trouxe até aqui.",
+      "l1": {
+        "code": "Origem",
+        "title": "Log Trade",
+        "body": "Foi onde adquiri experiência com logística e despacho aduaneiro. Trabalhei nos sistemas internos da empresa com PHP, Laravel, SQL e Firebird, e aprendi como funciona o dia a dia de um time de TI."
+      },
+      "l2": {
+        "code": "Fundação",
+        "title": "Voltz Agency",
+        "body": "Fundei a agência e desenvolvo pessoalmente os sistemas principais dela, de ponta a ponta."
+      },
+      "l3": {
+        "code": "Hoje",
+        "title": "Aberto a vaga CLT e a projetos",
+        "body": "Atendo projetos direto com a empresa que precisa do sistema. E, se surgir uma boa proposta, estou aberto a uma vaga CLT para trabalhar dentro de um time."
+      },
+      "portraitCode": "Consignatário",
+      "portraitAlt": "Retrato de Ryan Matheus, desenvolvedor full-stack",
+      "portraitCaption": "Ryan Matheus, fundador da Voltz Agency",
+      "howHeading": "Como um sistema é entregue",
+      "s1": {
+        "title": "Requisitos",
+        "body": "Mapeio o que o sistema precisa fazer, quem trabalha nele e o que ele substitui."
+      },
+      "s2": {
+        "title": "Arquitetura",
+        "body": "Desenho o modelo de dados e a estrutura do sistema antes de construir."
+      },
+      "s3": {
+        "title": "Construção",
+        "body": "Desenvolvimento acelerado por IA no front-end e no back-end, conduzido por mim."
+      },
+      "s4": {
+        "title": "Refinamento",
+        "body": "Refinamento manual: segurança, casos de borda, finalização. Depois, minha própria ferramenta de auditoria testa o sistema de ponta a ponta."
+      },
+      "s5": {
+        "title": "Entrega",
+        "body": "O sistema entra no ar e é entregue."
+      },
+      "stackHeading": "Tecnologias com que trabalho"
+    },
+    "credentials": {
+      "kicker": "Documentos emitidos",
+      "heading": "Diploma e certificados",
+      "lead": "Graduação em Análise e Desenvolvimento de Sistemas e certificados técnicos. Cada documento abre no PDF original.",
+      "degreeAlt": "Diploma digital de Análise e Desenvolvimento de Sistemas, Universidade Anhanguera - Uniderp",
+      "registered": "Registrado",
+      "degreeCode": "Diploma de nível superior, MEC",
+      "degreeTitle": "Análise e Desenvolvimento de Sistemas (ADS)",
+      "fDegree": "Grau",
+      "vDegree": "Tecnólogo",
+      "fConferred": "Colação de grau",
+      "vConferred": "19 de agosto de 2025",
+      "fRegister": "Registro do diploma",
+      "book": "livro",
+      "fValidator": "Código validador MEC",
+      "openDiploma": "Abrir diploma (PDF)",
+      "validate": "Validador oficial",
+      "certHeading": "Certificados, DIO",
+      "hours": "{count}h de carga horária",
+      "issued": "Emitido em",
+      "certs": {
+        "ux-architecture": "Fundamentos da Arquitetura de User Experience (UX)",
+        "dbms": "Sistemas de Gerenciamento de Banco de Dados",
+        "php-oop": "Orientação a Objetos, Exceções e Banco de Dados com PHP",
+        "git-github": "Versionamento de Código com Git e GitHub"
+      }
+    },
+    "projects": {
+      "kicker": "Registro",
+      "heading": "Outros sistemas em produção",
+      "lead": "Mais cinco sites e lojas que construí e que estão no ar hoje. Cada linha abre o site.",
+      "colNo": "Nº",
+      "colName": "Carga",
+      "colType": "O que é",
+      "colDest": "Destino",
+      "opens": "Abre o site no ar em uma nova aba"
+    },
+    "faq": {
+      "kicker": "Antes de escrever",
+      "heading": "Trabalhar com uma pessoa só",
+      "q1": {
+        "q": "Quem constrói o sistema, de fato?",
+        "a": "Eu. Cuido pessoalmente de requisitos, arquitetura, desenvolvimento no front-end e no back-end, refinamento e entrega. Não há equipe por trás do nome."
+      },
+      "q2": {
+        "q": "Como um projeto acontece?",
+        "a": "Cinco etapas: requisitos, arquitetura, construção, refinamento e entrega. Antes da entrega, minha própria ferramenta de auditoria testa o sistema de ponta a ponta."
+      },
+      "q3": {
+        "q": "Que tipo de sistema você constrói?",
+        "a": "Sistemas de gestão: CRM, ERP, e-commerce com painel próprio, emissão de nota fiscal eletrônica (NF-e), plataformas de compliance, além de landing pages e portfólios institucionais."
+      },
+      "q4": {
+        "q": "Em que idiomas podemos trabalhar?",
+        "a": "Português, inglês ou espanhol. Escreva no que preferir."
+      },
+      "q5": {
+        "q": "Como começamos?",
+        "a": "Mande um resumo curto por WhatsApp ou e-mail: o que o sistema precisa fazer, quem trabalha nele e o que ele precisa substituir. Eu leio e respondo cada mensagem pessoalmente."
+      },
+      "q6": {
+        "q": "Você aceita uma vaga CLT?",
+        "a": "Sim. Estou aberto a uma vaga CLT se a proposta for boa. Na Log Trade trabalhei no time de TI, nos sistemas internos da empresa, com PHP, Laravel e banco de dados, então conheço a rotina de trabalho em equipe. Sigo também atendendo projetos."
+      }
+    },
+    "contact": {
+      "kicker": "Despacho",
+      "to": "Para",
+      "heading": "Tem uma vaga ou um sistema para construir?",
+      "lead": "Para uma vaga, me conte o cargo, o modelo de contratação e onde está a descrição. Para um projeto, um resumo curto basta: o que o sistema precisa fazer e quem trabalha nele. Eu mesmo respondo.",
+      "whatsapp": "Mandar mensagem no WhatsApp",
+      "copy": "Copiar endereço de e-mail",
+      "copied": "Endereço de e-mail copiado",
+      "langLabel": "Idiomas",
+      "langs": "Respondo em português, inglês e espanhol.",
+      "hire": "Falar sobre uma vaga"
+    }
+  }
+}

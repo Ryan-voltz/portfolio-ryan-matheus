@@ -1,0 +1,21 @@
+{
+  "case": {
+    "back": "Todas as cargas",
+    "manifest": "Manifesto do case",
+    "status": "Status",
+    "statusLive": "Em produção",
+    "author": "Autor",
+    "shotCaption": "Captura do site no ar",
+    "contextCode": "Folha 1 / Contexto",
+    "cargoCode": "Folha 2 / Carga",
+    "deliveredCode": "Folha 3 / Checkpoints",
+    "resultCode": "Folha 4 / Resultado",
+    "deliveredNote": "Cada checkpoint foi construído e aprovado por mim.",
+    "previous": "Carga anterior",
+    "next": "Próxima carga",
+    "closeCode": "Despacho",
+    "closeHeading": "O seu sistema pode ser a próxima carga.",
+    "closeLead": "Me conte o que a sua empresa precisa para rodar. Eu mesmo respondo, normalmente pelo WhatsApp.",
+    "email": "Mandar um e-mail"
+  }
+}
