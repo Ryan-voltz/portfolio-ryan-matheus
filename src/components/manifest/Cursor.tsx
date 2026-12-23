@@ -36,6 +36,10 @@ export default function Cursor() {
     let magnet: HTMLElement | null = null;
     let mx: ((v: number) => void) | null = null;
     let my: ((v: number) => void) | null = null;
+    // The magnet's resting centre, measured on entry and after a scroll only.
+    let cx = 0;
+    let cy = 0;
+    let atY = 0;
 
     const setMode = (next: typeof mode, text = '') => {
       if (next === mode) return;
@@ -73,7 +77,8 @@ export default function Cursor() {
       else setMode('idle');
 
       const m = t.closest<HTMLElement>(MAGNETIC);
-      if (m !== magnet) {
+      const fresh = m !== magnet;
+      if (fresh) {
         release();
         if (m) {
           magnet = m;
@@ -82,9 +87,12 @@ export default function Cursor() {
         }
       }
       if (magnet && mx && my) {
-        const b = magnet.getBoundingClientRect();
-        const cx = b.left + b.width / 2 - (gsap.getProperty(magnet, 'x') as number);
-        const cy = b.top + b.height / 2 - (gsap.getProperty(magnet, 'y') as number);
+        if (fresh || atY !== window.scrollY) {
+          const b = magnet.getBoundingClientRect();
+          cx = b.left + b.width / 2 - (gsap.getProperty(magnet, 'x') as number);
+          cy = b.top + b.height / 2 - (gsap.getProperty(magnet, 'y') as number);
+          atY = window.scrollY;
+        }
         mx((e.clientX - cx) * 0.3);
         my((e.clientY - cy) * 0.4);
       }

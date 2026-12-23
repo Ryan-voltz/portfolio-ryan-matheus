@@ -3,10 +3,10 @@ import { site } from '@/content/site';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${site.name} — ${site.headline}`,
+    name: `${site.name}, ${site.headline}`,
     short_name: site.name,
     description:
-      'Full-stack developer building custom business systems — CRM, ERP, e-commerce and compliance platforms.',
+      'Custom websites, online stores and business systems, with video and images produced with AI.',
     start_url: '/',
     display: 'standalone',
     background_color: '#eff1f2',

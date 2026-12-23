@@ -63,14 +63,14 @@ export default async function Header({ stations }: { stations: Station[] }) {
 
           <div className="flex items-center gap-2.5 sm:gap-3 md:gap-4">
             <nav aria-label={t('sections')} className="hidden lg:block">
-              <ul className="flex items-center gap-6">
+              <ul className="flex items-center gap-3.5 xl:gap-6">
                 {stations
                   .filter((s) => s.id !== 'top')
                   .map((station) => (
                     <li key={station.id}>
                       <a
                         href={`#${station.id}`}
-                        className="u-label text-[0.6875rem] font-medium tracking-[0.14em] text-[var(--ink-2)] transition-colors duration-150 hover:text-[var(--ink)]"
+                        className="u-label whitespace-nowrap text-[0.6875rem] font-medium tracking-[0.04em] xl:tracking-[0.14em] text-[var(--ink-2)] transition-colors duration-150 hover:text-[var(--ink)]"
                       >
                         {station.name}
                       </a>

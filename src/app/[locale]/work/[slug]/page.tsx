@@ -17,6 +17,7 @@ import Stamp from '@/components/manifest/Stamp';
 import CaseMotion from '@/components/case/CaseMotion';
 import SmoothScroll from "@/components/manifest/SmoothScroll";
 import RouteRail from "@/components/manifest/RouteRail";
+import SiteReel from '@/components/SiteReel';
 import { ArrowRight, ArrowLeft, ArrowOut, WhatsApp } from '@/components/Icons';
 
 const stackKey = (name: string) => name.toLowerCase().replace(/[^a-z]/g, '');
@@ -41,13 +42,16 @@ export async function generateMetadata({
 
   return {
     metadataBase: new URL(site.url),
-    title: t('name'),
+    title: `${t('name')}: ${t('type')}`,
     description: t('summary'),
     alternates: alternates(locale as Locale, path),
     openGraph: {
-      title: `${t('name')} | ${site.name}`,
+      type: 'article',
+      siteName: site.name,
+      title: `${t('name')}: ${t('type')} | ${site.name}`,
       description: t('summary'),
       url: absolute(locale as Locale, path),
+      images: [{ url: `/${locale}/opengraph-image`, width: 1200, height: 630 }],
     },
   };
 }
@@ -192,6 +196,7 @@ export default async function CasePage({
                   <span className="mf-code truncate">{project.domain}</span>
                   <span className="mf-code">{code}</span>
                 </div>
+                <div className="relative">
                 <Image
                   src={project.shot}
                   alt={t('shotAlt')}
@@ -200,6 +205,8 @@ export default async function CasePage({
                   priority
                   sizes="(min-width: 1280px) 1200px, 100vw"
                 />
+                <SiteReel slug={project.slug} />
+                </div>
                 <figcaption className="mf-code border-t border-[var(--rule-strong)] bg-[var(--sheet)] px-4 py-2.5 normal-case tracking-[0.04em]">
                   {k('shotCaption')}
                 </figcaption>

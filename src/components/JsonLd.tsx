@@ -8,20 +8,20 @@ import { absolute } from '@/lib/seo';
  * Nothing here is a claim the visible site does not make: the same name, role,
  * channels, languages and technologies, in the vocabulary a search engine and
  * an AI assistant can read. No ratings, no counts, no employer or client
- * relationships beyond the one Ryan states himself.
+ * relationships beyond the ones Ryan states himself.
  */
 
-const escape = (data: unknown) => JSON.stringify(data).replace(/</g, '\u003c');
+const escape = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c');
 
-function person(locale: Locale) {
+function person(locale: Locale, role: string = site.headline) {
   return {
     '@type': 'Person',
     '@id': `${site.url}/#ryan`,
     name: site.name,
     url: absolute(locale),
     email: `mailto:${site.email}`,
-    jobTitle: 'Full-Stack Developer',
-    description: site.headline,
+    image: `${site.url}/profile/ryan-matheus-portrait.webp`,
+    jobTitle: role,
     sameAs: [site.links.linkedin, site.links.github],
     worksFor: {
       '@type': 'Organization',
@@ -29,10 +29,12 @@ function person(locale: Locale) {
     },
     knowsLanguage: locales.map((l) => localeTags[l]),
     knowsAbout: [
+      'Full stack web development',
+      'Website and landing page development',
+      'E-commerce development',
       'Custom CRM development',
       'ERP development',
-      'E-commerce development',
-      'Compliance platforms',
+      'AI video and image production',
       'React',
       'Vite',
       'Supabase',
@@ -48,32 +50,84 @@ function person(locale: Locale) {
 
 export function HomeJsonLd({
   locale,
+  title,
+  role,
   description,
+  projects,
+  services,
+  faqs,
 }: {
   locale: Locale;
+  title: string;
+  role: string;
   description: string;
+  projects: { name: string; type: string; href: string; shot: string }[];
+  services: { name: string; description: string }[];
+  faqs: { q: string; a: string }[];
 }) {
+  const url = absolute(locale);
+  const inLanguage = localeTags[locale];
   const data = {
     '@context': 'https://schema.org',
     '@graph': [
-      person(locale),
+      person(locale, role),
       {
         '@type': 'WebSite',
         '@id': `${site.url}/#website`,
-        url: absolute(locale),
+        url,
         name: site.name,
         description,
-        inLanguage: localeTags[locale],
+        inLanguage,
         publisher: { '@id': `${site.url}/#ryan` },
       },
       {
         '@type': 'ProfilePage',
-        url: absolute(locale),
-        name: `${site.name} — ${site.headline}`,
+        url,
+        name: title,
         description,
-        inLanguage: localeTags[locale],
+        inLanguage,
         mainEntity: { '@id': `${site.url}/#ryan` },
         isPartOf: { '@id': `${site.url}/#website` },
+      },
+      {
+        '@type': 'ProfessionalService',
+        '@id': `${site.url}/#service`,
+        name: `${site.name}, ${role}`,
+        url,
+        description,
+        image: `${site.url}/profile/ryan-matheus-portrait.webp`,
+        telephone: `+${site.links.whatsapp}`,
+        email: `mailto:${site.email}`,
+        founder: { '@id': `${site.url}/#ryan` },
+        areaServed: { '@type': 'Country', name: 'Brazil' },
+        makesOffer: services.map((s) => ({
+          '@type': 'Offer',
+          itemOffered: { '@type': 'Service', name: s.name, description: s.description },
+        })),
+      },
+      {
+        '@type': 'ItemList',
+        itemListElement: projects.map((p, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          item: {
+            '@type': 'CreativeWork',
+            name: p.name,
+            description: p.type,
+            url: p.href,
+            image: `${site.url}${p.shot}`,
+            creator: { '@id': `${site.url}/#ryan` },
+          },
+        })),
+      },
+      {
+        '@type': 'FAQPage',
+        inLanguage,
+        mainEntity: faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
       },
     ],
   };

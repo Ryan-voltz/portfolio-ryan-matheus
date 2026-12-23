@@ -34,7 +34,10 @@ const martian = Martian_Mono({
   variable: '--font-martian',
   display: 'swap',
   preload: false,
-  fallback: ['ui-monospace', 'SFMono-Regular', 'monospace'],
+  // The generated fallback is Arial, far wider than this face: the header and
+  // the hero jumped when it swapped. See 'Mono Fallback' in manifest.css.
+  adjustFontFallback: false,
+  fallback: ['Mono Fallback', 'ui-monospace', 'SFMono-Regular', 'monospace'],
 });
 
 export function generateStaticParams() {
@@ -65,8 +68,8 @@ export async function generateMetadata({
   return {
     metadataBase: new URL(site.url),
     title: {
-      default: `${site.name} — ${t('titleSuffix')}`,
-      template: `%s — ${site.name}`,
+      default: t('title'),
+      template: `%s | ${site.name}`,
     },
     description: t('description'),
     applicationName: site.name,
@@ -76,17 +79,18 @@ export async function generateMetadata({
     openGraph: {
       type: 'website',
       siteName: site.name,
-      title: `${site.name} — ${t('titleSuffix')}`,
+      title: t('title'),
       description: t('description'),
       url: absolute(locale as Locale),
       locale: localeTags[locale as Locale].replace('-', '_'),
+      alternateLocale: routing.locales.filter((l) => l !== locale).map((l) => localeTags[l].replace('-', '_')),
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${site.name} — ${t('titleSuffix')}`,
+      title: t('title'),
       description: t('description'),
     },
-    robots: { index: true, follow: true },
+    robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } },
     // The site already ships real, authored translations in EN/PT/ES with
     // correct hreflang alternates and a visible language switcher — Chrome's
     // "Translate this page?" prompt only offers a worse, machine-translated

@@ -12,6 +12,7 @@ estão em `DESIGN.md` (sistema visual) e `PRODUCT.md` (verdade do produto e regr
 | Texto do hero e dos 3 cases da home | `messages/<idioma>/manifest.json` |
 | Sobre, formação, outros projetos, FAQ, contato | `messages/<idioma>/lower.json` |
 | Páginas de case (`/work/<slug>`) | `messages/<idioma>/case.json` e `messages/<idioma>.json` → `work.<slug>` |
+| Serviços (sites, sistemas, vídeos e imagens com IA) | `messages/<idioma>/lower.json` → `services` e `src/components/lower/Services.tsx` (vídeo em `public/video/`) |
 | Navegação, metadados, nomes e tipos dos projetos | `messages/<idioma>.json` |
 | E-mail, WhatsApp, LinkedIn, GitHub, domínio, headline | `src/content/site.ts` |
 | Adicionar ou editar projetos | `src/content/projects.ts` (+ nome e tipo nos 3 `messages/<idioma>.json`, + print em `public/shots/`) |
@@ -37,6 +38,13 @@ as mesmas chaves e os mesmos fatos.
   seções com fundo próprio entram com uma cunha diagonal (`.mf-wipe`). O cursor customizado e os
   botões magnéticos ficam em `Cursor.tsx`, só em mouse. O trilho de rota fica em `RouteRail.tsx`.
   O marquee de stack fica em `lower/Marquee.tsx`. O Flip home → case fica em `src/lib/shotFlip.ts`.
+  Cada print vira um filme do site real rolando (`SiteReel.tsx`, arquivos em `public/reels/`,
+  gravados com `node scripts/record-sites.mjs <slug>`).
+  O hero mostra os projetos no ar em um baralho (`HeroDeck.tsx`; a ordem é `DECK` em `page.tsx`).
+  Títulos h2 sobem por linha (`lower/LowerMotion.tsx`), a galeria abre por máscara
+  (`lower/GalleryMotion.tsx`) e a rota do processo é desenhada pelo scroll (`lower/ProcessMotion.tsx`).
+  O vídeo dos serviços é um loop mudo; o player nativo só é montado no clique (`lower/ServiceVideo.tsx`),
+  porque os controles nativos travavam a rolagem.
   Os números dos fatos do hero contam até o valor real. Com `prefers-reduced-motion` ou sem JS,
   nada se move, os cases voltam a ser uma pilha e os carimbos já aparecem batidos.
 
@@ -45,8 +53,8 @@ as mesmas chaves e os mesmos fatos.
 - Nunca invente métricas, clientes, depoimentos, preços, prazos ou resultados.
 - Nunca cite o nome de ferramenta de IA. Descreva o processo em termos gerais.
 - Os 3 cases principais foram feitos pelo Ryan sozinho: nada de linguagem de equipe.
-- Tom sóbrio e factual, em primeira pessoa. Sem travessão (—) em texto novo; a headline fixa
-  em `site.ts` é a exceção.
+- Tom sóbrio e factual, em primeira pessoa. Sem travessão (—) em texto novo.
+- Nada de CLT ou vaga. O título é só "Desenvolvedor Full Stack" (`meta.role`).
 
 ## Comandos
 

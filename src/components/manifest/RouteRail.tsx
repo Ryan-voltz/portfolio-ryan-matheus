@@ -7,7 +7,7 @@ type Station = { id: string; name: string };
 
 /**
  * The dispatch route, down the left edge on desktop. The line is drawn
- * (DrawSVG) as the page is read; each section is a stop on it, placed where
+ * as the page is read; each section is a stop on it, placed where
  * that section starts in the scroll, and it is marked once passed. The name
  * of the current stop reads beside it. Decorative: the header carries the
  * same stations as real links. Touch-sized screens and reduced motion: off.
@@ -24,22 +24,13 @@ export default function RouteRail({ stations }: { stations: Station[] }) {
 
       mm.add('(min-width: 1024px)', () => {
         el.dataset.on = 'true';
-        const svg = el.querySelector('svg')!;
-        const line = el.querySelector<SVGLineElement>('[data-rail-draw]')!;
-        const base = el.querySelector<SVGLineElement>('[data-rail-base]')!;
+        const line = el.querySelector<HTMLElement>('[data-rail-draw]')!;
         const stops = gsap.utils.toArray<HTMLElement>('[data-rail-stop]', el);
-
-        const size = () => {
-          const h = String(svg.clientHeight);
-          line.setAttribute('y2', h);
-          base.setAttribute('y2', h);
-        };
-        size();
 
         gsap.fromTo(
           line,
-          { drawSVG: '0% 0%' },
-          { drawSVG: '0% 100%', ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.4, invalidateOnRefresh: true } },
+          { scaleY: 0 },
+          { scaleY: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.4, invalidateOnRefresh: true } },
         );
 
         const mark = (stop: HTMLElement, self: ScrollTrigger) => {
@@ -63,9 +54,8 @@ export default function RouteRail({ stations }: { stations: Station[] }) {
 
         // Place each stop where its section starts along the drawn line.
         const place = () => {
-          size();
           const max = ScrollTrigger.maxScroll(window) || 1;
-          const h = svg.clientHeight;
+          const h = el.clientHeight;
           stops.forEach((stop, i) => {
             const st = triggers[i];
             const f = st ? gsap.utils.clamp(0, 1, st.start / max) : 0;
@@ -84,10 +74,8 @@ export default function RouteRail({ stations }: { stations: Station[] }) {
 
   return (
     <div ref={root} aria-hidden className="mf-rail">
-      <svg className="mf-rail-svg">
-        <line data-rail-base x1="1" y1="0" x2="1" y2="100%" />
-        <line data-rail-draw x1="1" y1="0" x2="1" y2="100%" />
-      </svg>
+      <span className="mf-rail-line" />
+      <span data-rail-draw className="mf-rail-line is-drawn" />
       {stations.map((s) => (
         <span key={s.id} data-rail-stop data-for={s.id} className="mf-rail-stop">
           <i />

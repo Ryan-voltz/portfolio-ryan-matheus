@@ -23,6 +23,9 @@ const SITES = [
   { slug: 'fipec', url: 'https://fipec.com.br/' },
   { slug: 'g7-comercio', url: 'https://g7comercio.com.br/' },
   { slug: 'grupo-educare', url: 'https://editoraeducare.com.br/' },
+  { slug: 'dellas-bolsas', url: 'https://dellasbolsaseacessorios.lovable.app/' },
+  { slug: 'blumen-arquitetura', url: 'https://blumenarquitetura.com.br/' },
+  { slug: 'xtreme-suplementos', url: 'https://xtreme-suplementos.vercel.app/' },
 ];
 
 const OUT_DIR = path.join(process.cwd(), 'public', 'shots');

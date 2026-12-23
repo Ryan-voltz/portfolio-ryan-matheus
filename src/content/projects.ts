@@ -74,6 +74,24 @@ export const featuredProjects: FeaturedProject[] = [
 
 export const otherProjects: OtherProject[] = [
   {
+    slug: 'xtreme-suplementos',
+    url: 'https://xtreme-suplementos.vercel.app/',
+    domain: 'xtreme-suplementos.vercel.app',
+    shot: '/shots/xtreme-suplementos.webp',
+  },
+  {
+    slug: 'dellas-bolsas',
+    url: 'https://dellasbolsaseacessorios.lovable.app/',
+    domain: 'dellasbolsaseacessorios.lovable.app',
+    shot: '/shots/dellas-bolsas.webp',
+  },
+  {
+    slug: 'blumen-arquitetura',
+    url: 'https://blumenarquitetura.com.br/',
+    domain: 'blumenarquitetura.com.br',
+    shot: '/shots/blumen-arquitetura.webp',
+  },
+  {
     slug: 'seu-puto-store',
     url: 'https://seuputostore.com.br/',
     domain: 'seuputostore.com.br',

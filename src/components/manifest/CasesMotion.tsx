@@ -81,16 +81,16 @@ export default function CasesMotion({ children }: { children: ReactNode }) {
         cases.forEach((c, i) => {
           const stamp = c.querySelector('[data-strike]');
           const sheet = c.querySelector('[data-case-sheet]');
-          const shot = c.querySelector('[data-case-shot]');
+          const shot = c.querySelector('[data-case-drift]');
           const rows = c.querySelectorAll('[data-case-row]');
 
           // Parallax: the screenshot drifts against the track inside its frame.
-          gsap.set(shot, { scale: 1.16 });
+          gsap.set(shot, { scale: 1.08 });
           gsap.fromTo(
             shot,
-            { xPercent: i === 0 ? 0 : -6 },
+            { xPercent: i === 0 ? 0 : -3 },
             {
-              xPercent: 6,
+              xPercent: 3,
               ease: 'none',
               scrollTrigger: { trigger: c, containerAnimation: slide, start: 'left right', end: 'right left', scrub: true },
             },

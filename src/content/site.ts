@@ -6,11 +6,15 @@
 
 export const site = {
   name: 'Ryan Matheus',
-  /** Pinned headline. Do not reword. */
-  headline: 'Full-Stack Developer — CRM/ERP, E-commerce, Landing Pages & Portfolios',
+  /** Role in English, for metadata that has no language. The visible, translated role is `meta.role`. */
+  headline: 'Full Stack Developer',
   email: 'ryan.voltzagency@gmail.com',
-  domain: 'ryanmatheus.com.br',
-  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://ryanmatheus.com.br',
+  /**
+   * The address search engines are told is the official one. It must be a
+   * domain that opens: after registering ryanmatheus.com.br, change both.
+   */
+  domain: 'portfolio-ryan-matheus.vercel.app',
+  url: 'https://portfolio-ryan-matheus.vercel.app',
 
   /** Drawing metadata rendered in the cartouche and the title block. */
   drawingNumber: 'RM-2026',

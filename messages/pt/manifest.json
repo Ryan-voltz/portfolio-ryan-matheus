@@ -2,46 +2,43 @@
   "manifest": {
     "kicker": "Manifesto de entrega",
     "consignee": "Responsável pela carga",
-    "offer": "Eu construo sistemas de gestão sob medida, como CRM, ERP, e-commerce com painel e plataformas de compliance, e conduzo sozinho cada etapa, do requisito ao handoff.",
-    "dispatch": "Pedir um orçamento pelo WhatsApp",
+    "offer": "Eu transformo a sua ideia em site, loja virtual ou sistema completo, do design ao banco de dados. E uso inteligência artificial para criar vídeos e imagens com acabamento profissional.",
+    "dispatch": "Pedir orçamento no WhatsApp",
     "copyEmail": "Copiar e-mail",
     "copied": "E-mail copiado",
     "facts": {
-      "live": "8 sistemas no ar",
-      "years": "3+ anos em produção",
-      "languages": "Atendo em PT · EN · ES",
-      "open": "Aberto a vaga CLT"
+      "live": "11 projetos no ar",
+      "years": "3+ anos de experiência",
+      "languages": "Atendo em PT · EN · ES"
     },
-    "checkpointsLabel": "Postos de liberação",
-    "checkpointsNote": "Todos os postos passam pela mesma mão.",
     "stamp": "Liberado",
     "stampBy": "R. Matheus",
     "checkpoints": {
       "c1": {
         "name": "Levantamento",
-        "detail": "O que o sistema precisa fazer, e quem trabalha dentro dele."
+        "detail": "Você me conta o objetivo, e eu entendo o que precisa ser feito e para quem."
       },
       "c2": {
-        "name": "Arquitetura",
-        "detail": "Modelo de dados, telas e integrações decididos antes do código."
+        "name": "Planejamento",
+        "detail": "Estrutura, telas e roteiro definidos antes da primeira linha de código."
       },
       "c3": {
-        "name": "Desenvolvimento",
-        "detail": "Front-end e back-end, do banco à interface."
+        "name": "Criação",
+        "detail": "O projeto ganha forma, do primeiro layout à versão completa."
       },
       "c4": {
         "name": "Refinamento",
-        "detail": "Segurança, casos de borda e auditoria end-to-end com ferramenta própria."
+        "detail": "Testes, segurança e acabamento. Nos sistemas, uma auditoria com ferramenta própria."
       },
       "c5": {
-        "name": "Handoff",
-        "detail": "Publicado, testado e entregue para a operação."
+        "name": "Entrega",
+        "detail": "Tudo publicado, testado e pronto para usar."
       }
     },
     "cases": {
       "kicker": "Cargas liberadas",
-      "heading": "Três sistemas que eu fiz sozinho, do começo ao fim.",
-      "lead": "Cada um está no ar e cada um tem o próprio manifesto, com contexto, stack e o que foi entregue.",
+      "heading": "Três sistemas que criei do zero",
+      "lead": "Abra um case e veja o desafio, a solução e o que foi entregue.",
       "consignment": "Consignação",
       "destination": "Destino",
       "cargo": "Stack",
@@ -49,10 +46,16 @@
       "liveStamp": "No ar",
       "openManifest": "Abrir o case completo",
       "visit": "Ver o site no ar",
-      "author": "Feito por Ryan Matheus, 100%"
+      "author": "Tudo feito por Ryan Matheus"
     },
-    "hire": "Falar sobre uma vaga",
-    "hireMessage": "Olá, Ryan! Vi seu portfólio e tenho uma vaga que pode combinar com você. Podemos conversar?",
-    "openLine": "Estou aberto a vaga CLT e a projetos, e já trabalhei com sistemas internos dentro de um time de TI."
+    "openLine": "Você fala direto com quem faz.",
+    "processHeading": "Da ideia ao ar em cinco etapas",
+    "deck": {
+      "label": "Projetos no ar",
+      "pause": "Pausar a sequência",
+      "play": "Continuar a sequência",
+      "next": "Próximo projeto"
+    },
+    "seeWork": "Ver projetos"
   }
 }

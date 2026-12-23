@@ -40,17 +40,10 @@ npm run typecheck  # tsc --noEmit
 
 1. Push the repo to GitHub and import it in Vercel. No build settings need changing —
    Vercel detects Next.js.
-2. Add the environment variable, in **Production** and **Preview**:
-
-   ```
-   NEXT_PUBLIC_SITE_URL=https://ryanmatheus.com.br
-   ```
-
-   It drives `metadataBase`, canonical URLs, the `hreflang` alternates, `sitemap.xml`,
-   `robots.txt` and the Open Graph card. Without it the site falls back to the same
-   value hard-coded in `src/content/site.ts`.
-3. In **Settings → Domains**, add `ryanmatheus.com.br` and `www.ryanmatheus.com.br`, then
-   point the registrar's DNS at the records Vercel shows.
+2. The official address is `site.url` in `src/content/site.ts`. It drives the canonical URLs,
+   `hreflang`, `sitemap.xml`, `robots.txt` and the Open Graph card, so it must be a domain
+   that opens. `ryanmatheus.com.br` is not registered yet: register it, add it in
+   **Settings → Domains**, and only then change `site.url` and `site.domain`.
 
 Everything except the locale middleware is statically generated (`next build` prerenders
 all nine pages plus three Open Graph images), so the site serves from the edge cache.

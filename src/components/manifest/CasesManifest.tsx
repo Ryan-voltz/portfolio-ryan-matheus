@@ -3,7 +3,9 @@ import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { featuredProjects } from '@/content/projects';
 import Stamp from './Stamp';
+import SiteReel from '@/components/SiteReel';
 import CasesMotion from './CasesMotion';
+import LowerMotion from '@/components/lower/LowerMotion';
 import { ArrowRight, ArrowOut } from '@/components/Icons';
 
 /**
@@ -18,7 +20,7 @@ export default async function CasesManifest() {
 
   return (
     <section id="work" aria-labelledby="work-heading" className="mf-section mf-wipe tone-field relative lg:pb-0">
-      <div className="sheet">
+      <LowerMotion className="sheet">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
             <h2 id="work-heading" className="mf-h2">
@@ -27,7 +29,7 @@ export default async function CasesManifest() {
           </div>
           <p className="u-lead lg:col-span-4">{t('lead')}</p>
         </div>
-      </div>
+      </LowerMotion>
 
       <CasesMotion>
         {/* ≥1024px: a viewport-tall window over one horizontal track of three
@@ -101,6 +103,7 @@ export default async function CasesManifest() {
                       aria-hidden
                       className="block overflow-hidden"
                     >
+                      <div data-case-drift className="relative origin-center">
                       <Image
                         data-case-shot
                         src={project.shot}
@@ -108,8 +111,9 @@ export default async function CasesManifest() {
                         width={1600}
                         height={1000}
                         sizes="(min-width: 1024px) 56vw, 100vw"
-                        className="origin-center"
                       />
+                      <SiteReel slug={project.slug} />
+                      </div>
                     </Link>
                   </figure>
                   <Stamp

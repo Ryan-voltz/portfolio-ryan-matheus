@@ -60,7 +60,8 @@ export function registerGsap() {
     gsap.ticker.lagSmoothing(500, 33);
     registered = true;
   }
-  if (!ScrollSmoother.get() && !prefersReducedMotion()) {
+  // Touch-only screens scroll natively, so they skip the smoother altogether.
+  if (!ScrollSmoother.get() && !prefersReducedMotion() && ScrollTrigger.isTouch !== 1) {
     const wrapper = document.getElementById('smooth-wrapper');
     const content = document.getElementById('smooth-content');
     if (wrapper && content) {
@@ -76,11 +77,35 @@ export function registerGsap() {
   }
 }
 
-/** Run `fn` once the web fonts have settled, so split text never reflows mid-animation. */
+/**
+ * Run `fn` once the display face is in, so split text never reflows
+ * mid-animation. It does not wait for the mono face, which only sets labels.
+ */
 export function afterFonts(fn: () => void) {
   if (typeof document === 'undefined' || !('fonts' in document)) return fn();
   if (document.fonts.status === 'loaded') return fn();
-  document.fonts.ready.then(fn);
+  const face = getComputedStyle(document.documentElement).getPropertyValue('--font-archivo').split(',')[0];
+  document.fonts.load(`800 40px ${face || 'sans-serif'}`).then(fn, fn);
+}
+
+/**
+ * Set up below-the-fold motion in small pieces while the browser is idle,
+ * one job per slice, in the order the sections mounted. Doing it all at once
+ * froze the page during load on a phone. Returns the cancel function.
+ */
+const jobs: (() => void)[] = [];
+let pumping = false;
+const slice = (fn: () => void) =>
+  typeof requestIdleCallback === 'function' ? requestIdleCallback(fn, { timeout: 300 }) : setTimeout(fn, 30);
+const pump = () => {
+  jobs.shift()?.();
+  if (jobs.length) slice(pump);
+  else { pumping = false; ScrollTrigger.sort(); }
+};
+export function whenIdle(fn: () => void) {
+  jobs.push(fn);
+  if (!pumping) { pumping = true; slice(pump); }
+  return () => { const i = jobs.indexOf(fn); if (i >= 0) jobs.splice(i, 1); };
 }
 
 /**

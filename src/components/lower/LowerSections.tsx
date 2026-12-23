@@ -3,10 +3,13 @@ import { getTranslations } from 'next-intl/server';
 import { otherProjects } from '@/content/projects';
 import { site, whatsappHref } from '@/content/site';
 import Stamp from '@/components/manifest/Stamp';
-import { ArrowOut, ArrowRight, WhatsApp } from '@/components/Icons';
+import { ArrowOut, WhatsApp } from '@/components/Icons';
 import LowerMotion from './LowerMotion';
 import Marquee from './Marquee';
+import SiteReel from '@/components/SiteReel';
 import CopyEmail from './CopyEmail';
+import GalleryMotion from './GalleryMotion';
+import Process from './Process';
 
 /** Facts of the issued documents (same data as CredentialsSection). */
 const diploma = {
@@ -28,8 +31,7 @@ const certificates = [
 const stack = ['React', 'Next.js', 'JavaScript (ES6+)', 'TypeScript', 'Python', 'Node.js', 'PHP / Laravel', 'PostgreSQL', 'Supabase', 'Three.js', 'Tailwind CSS', 'Framer Motion'];
 
 const legs = ['l1', 'l2', 'l3'] as const;
-// q6 (open to a full-time role) leads: recruiters arrive here from LinkedIn.
-const faqs = ['q6', 'q1', 'q2', 'q3', 'q4', 'q5'] as const;
+const faqs = ['q3', 'q1', 'q2', 'q6', 'q5', 'q4'] as const;
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
@@ -57,7 +59,7 @@ async function About() {
             />
             <figcaption className="mt-2 text-xs leading-snug text-[var(--ink-3)]">{t('portraitCaption')}</figcaption>
           </figure>
-          <p className="u-lead max-w-[46rem] text-[clamp(1.15rem,1rem+0.6vw,1.45rem)]">{t('lead')}</p>
+          <p data-words className="u-lead max-w-[46rem] text-[clamp(1.15rem,1rem+0.6vw,1.45rem)]">{t('lead')}</p>
         </div>
 
         {/* The route: three legs side by side on desktop, a line joining them */}
@@ -173,7 +175,11 @@ async function Credentials() {
 }
 
 /* --------------------------------------------------------------- Ledger */
+/** Uneven widths, so the sites read as a wall of work and not as a grid. */
+const spans = ['lg:col-span-7', 'lg:col-span-5 lg:mt-32', 'lg:col-span-5', 'lg:col-span-7 lg:mt-24', 'lg:col-span-9 lg:col-start-3', 'lg:col-span-5', 'lg:col-span-7 lg:mt-24', 'lg:col-span-9 lg:col-start-3'];
+
 async function Ledger() {
+  const m = await getTranslations('manifest.cases');
   const t = await getTranslations('lower.projects');
   const p = await getTranslations('projects');
   return (
@@ -186,39 +192,32 @@ async function Ledger() {
           <p className="u-lead lg:col-span-4">{t('lead')}</p>
         </div>
 
-        <div className="mt-14 hidden grid-cols-[3rem_minmax(0,1.2fr)_minmax(0,1.4fr)_minmax(0,1fr)_2rem] gap-4 border-b border-[var(--rule-strong)] pb-3 md:grid">
-          <span className="mf-code">{t('colNo')}</span>
-          <span className="mf-code">{t('colName')}</span>
-          <span className="mf-code">{t('colType')}</span>
-          <span className="mf-code">{t('colDest')}</span>
-        </div>
-        <ul className="mt-14 border-t border-[var(--rule-strong)] md:mt-0 md:border-t-0">
-          {otherProjects.map((proj, i) => (
-            <li key={proj.slug} data-rise className="group relative">
-              <a
-                href={proj.url}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="mf-row grid-cols-[2.5rem_minmax(0,1fr)] md:grid-cols-[3rem_minmax(0,1.2fr)_minmax(0,1.4fr)_minmax(0,1fr)_2rem] md:py-7"
-              >
-                <span className="mf-code">{pad(i + 1)}</span>
-                <span className="text-xl font-bold tracking-tight text-[var(--ink)] md:text-2xl">{p(`${proj.slug}.name`)}</span>
-                <span className="u-body col-start-2 md:col-start-auto">{p(`${proj.slug}.type`)}</span>
-                <span className="col-start-2 break-all font-mono text-[0.8rem] text-[var(--ink-2)] md:col-start-auto">{proj.domain}</span>
-                <span className="sr-only">{t('opens')}</span>
-                <span aria-hidden className="hidden text-[var(--stamp-ink)] md:block md:justify-self-end">
-                  <ArrowOut size={16} />
-                </span>
-              </a>
-              <div
-                aria-hidden
-                className="pointer-events-none absolute right-12 top-1/2 z-10 hidden w-[22rem] -translate-y-1/2 border border-[var(--rule-strong)] bg-[var(--sheet)] opacity-0 transition-opacity duration-[var(--dur-micro)] group-hover:opacity-100 lg:block"
-              >
-                <Image src={proj.shot} alt="" width={1600} height={1000} sizes="22rem" className="h-auto w-full" />
-              </div>
-            </li>
-          ))}
-        </ul>
+        <GalleryMotion>
+          <ul className="mt-14 grid gap-x-8 gap-y-14 md:mt-20 lg:grid-cols-12 lg:gap-y-24">
+            {otherProjects.map((proj, i) => (
+              <li key={proj.slug} className={spans[i % spans.length]}>
+                <a href={proj.url} target="_blank" rel="noreferrer noopener" data-cursor="view" data-cursor-label={m('visit')} className="group block">
+                  <div data-frame className="overflow-hidden border border-[var(--rule-strong)] bg-[var(--sheet)]">
+                    <div data-frame-shot className="relative">
+                      <Image src={proj.shot} alt={`${p(`${proj.slug}.name`)}: ${p(`${proj.slug}.type`)}`} width={1600} height={1000} sizes="(min-width: 1024px) 58vw, 100vw" className="block h-auto w-full" />
+                      <SiteReel slug={proj.slug} />
+                    </div>
+                  </div>
+                  <div className="mt-5 flex items-start justify-between gap-6">
+                    <div>
+                      <h3 className="text-2xl font-bold tracking-tight text-[var(--ink)] md:text-3xl">{p(`${proj.slug}.name`)}</h3>
+                      <p className="u-body mt-1.5">{p(`${proj.slug}.type`)}</p>
+                    </div>
+                    <span aria-hidden className="mf-out">
+                      <ArrowOut size={18} />
+                    </span>
+                  </div>
+                  <span className="sr-only">{t('opens')}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </GalleryMotion>
       </LowerMotion>
     </section>
   );
@@ -254,22 +253,17 @@ async function Faq() {
 async function Contact() {
   const t = await getTranslations('lower.contact');
   const c = await getTranslations('contact');
-  const m = await getTranslations('manifest');
   return (
     <section id="contact" aria-labelledby="contact-heading" className="mf-section mf-wipe tone-cobalt">
       <LowerMotion className="sheet">
+        <h2 id="contact-heading" className="mf-display text-[clamp(2.5rem,1rem+6vw,6.5rem)]">{t('heading')}</h2>
         <div data-rise className="relative">
-          <h2 id="contact-heading" className="mf-display text-[clamp(2.5rem,1rem+6vw,6.5rem)]">{t('heading')}</h2>
           <p className="u-lead mt-6 max-w-[40rem]">{t('lead')}</p>
 
           <div className="mt-10 flex flex-wrap gap-3">
             <a href={whatsappHref(c('whatsappMessage'))} target="_blank" rel="noreferrer noopener" className="mf-dispatch">
               <WhatsApp size={18} />
               {t('whatsapp')}
-            </a>
-            <a href={whatsappHref(m('hireMessage'))} target="_blank" rel="noreferrer noopener" className="mf-ghost">
-              {t('hire')}
-              <ArrowRight size={14} />
             </a>
             <CopyEmail email={site.email} label={t('copy')} done={t('copied')} />
           </div>
@@ -301,9 +295,10 @@ async function Contact() {
 export default async function LowerSections() {
   return (
     <>
+      <Ledger />
+      <Process />
       <About />
       <Credentials />
-      <Ledger />
       <Faq />
       <Contact />
     </>

@@ -22,8 +22,6 @@ for (const f of files) {
 const projects = readFileSync(path.join(root, 'src/content/projects.ts'), 'utf8');
 for (const m of projects.matchAll(/slug: '([^']+)'[\s\S]*?result: '(pending)'/g)) missing.push(`src/content/projects.ts: result of "${m[1]}" is still pending`);
 
-// 3. The production URL.
-if (!process.env.NEXT_PUBLIC_SITE_URL) missing.push('NEXT_PUBLIC_SITE_URL is not set (falls back to https://ryanmatheus.com.br)');
 
 if (missing.length) {
   console.warn(`launch-guard: ${missing.length} item(s) to settle before launch:`);

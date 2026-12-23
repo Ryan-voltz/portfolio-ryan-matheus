@@ -1,7 +1,8 @@
 {
   "meta": {
-    "titleSuffix": "Full-Stack Developer · CRM, ERP & internal systems · Open to work",
-    "description": "Full-stack developer open to full-time roles and projects. Experience with companies’ internal systems (PHP, Laravel, SQL) and with custom CRM, ERP and e-commerce, delivered end to end."
+    "description": "Full stack developer building websites, online stores and custom systems, plus AI video and images. See 11 live projects and get a quote.",
+    "role": "Full Stack Developer",
+    "title": "Ryan Matheus | Full Stack Developer: websites and systems"
   },
   "nav": {
     "home": "Ryan Matheus — home",
@@ -14,7 +15,8 @@
     "projects": "Projects",
     "contact": "Contact",
     "write": "WhatsApp",
-    "close": "Close"
+    "close": "Close",
+    "services": "Services"
   },
   "common": {
     "skipToContent": "Skip to content",
@@ -61,8 +63,8 @@
       "systems": "08 live · Systems & Pages",
       "industries": "Any sector",
       "education": "B.S. Systems Analysis (ADS)",
-      "status": "Open to full-time roles and projects",
-      "statusShort": "Open to work"
+      "status": "Available for new projects",
+      "statusShort": "Available for projects"
     },
     "credentials": {
       "gutter": "Credentials",
@@ -84,7 +86,7 @@
       "lead": "Where I started, what I build, and how a system gets from a requirement to a handoff.",
       "n1": "I build custom business systems — CRM, ERP, e-commerce, electronic invoicing (NF-e) systems, high-converting landing pages, and corporate portfolios — for companies across any sector.",
       "n2": "At Log Trade I gained experience in logistics and customs brokerage, working on the company's internal systems. That is where I learned SQL, PHP, Firebird and Laravel.",
-      "n3": "I founded Voltz Agency, where I personally build the company’s core systems end to end. I take on projects directly and I am open to a full-time role, if the offer is a good one.",
+      "n3": "I founded Voltz Agency, where I personally develop the company’s flagship systems, end to end. I take on projects directly.",
       "n4": "I own the full delivery process: requirements and system architecture, AI-accelerated development across front end and back end, and hands-on refinement — security, edge cases and finalization — before every handoff. I hold a certification in prompt engineering.",
       "n5": "I built my own automated auditing tool to test delivered systems end to end.",
       "n6": "I develop with industry-leading technologies including React, Next.js, modern JavaScript (ES6+), TypeScript, and Python, backed by robust back-ends in Node.js and PHP/Laravel with PostgreSQL and Supabase.",
@@ -125,53 +127,65 @@
     "grupo-educare": {
       "name": "Grupo Educare",
       "type": "Textbook distributor for school networks across Brazil"
+    },
+    "dellas-bolsas": {
+      "name": "D’ellas Bolsas e Acessórios",
+      "type": "Online store for bags, accessories and fashion"
+    },
+    "blumen-arquitetura": {
+      "name": "Blumen Arquitetura",
+      "type": "Architecture website and portfolio"
+    },
+    "xtreme-suplementos": {
+      "name": "Xtreme Suplementos",
+      "type": "Online supplement store"
     }
   },
   "work": {
     "volare": {
       "name": "Volare Company",
       "type": "Public procurement compliance platform",
-      "summary": "Advisory for Brazilian public tenders: automated search across the PNCP, continuous monitoring of tender notices, and compliance with Law 14.133/2021.",
+      "summary": "A platform that finds public tenders on PNCP by itself, tracks each one continuously and keeps Brazil’s Law 14.133/2021 at hand.",
       "shotAlt": "The Volare Company home page, presenting its public tender advisory service.",
-      "context": "Volare Company advises businesses that sell to the Brazilian public sector. Every opportunity begins as a tender notice published on the PNCP — the federal government's public procurement portal — and each one has to be read against Law 14.133/2021, the Brazilian public procurement act, before a company commits to bidding.",
+      "context": "Volare Company advises businesses that sell to the Brazilian public sector. Every opportunity starts as a tender published on PNCP, the federal procurement portal, and each one has to be read against Law 14.133/2021 before a company decides to bid.",
       "challenge": "Finding the relevant notices on the PNCP, and keeping track of the ones already in play, was work done by hand, notice by notice. The platform had to automate that search, keep watching the notices as they change, and hold the requirements of Law 14.133/2021 alongside each one.",
       "delivered": {
         "d1": "Automated search across the PNCP, the Brazilian government's public procurement portal.",
         "d2": "Continuous monitoring of tender notices.",
         "d3": "Compliance with Law 14.133/2021 built into the way notices are handled.",
-        "d4": "Architecture, front end, back end, hardening and handoff — developed by me alone, 100%."
+        "d4": "Architecture, front end, back end, refinement and delivery, all done by me."
       },
-      "result": "The platform launched recently and is still in early use, so there are no result figures to report — and none have been invented here. What it changes today is qualitative: a search that used to be run by hand now runs automatically, and notices are watched continuously instead of being checked one at a time."
+      "result": "Searching for tenders used to be manual. Now it runs by itself, and every tender is tracked continuously instead of being checked one by one."
     },
     "voltz-hub": {
       "name": "Voltz Hub",
       "type": "Task and project management SaaS",
-      "summary": "Voltz Agency's own product for running tasks and projects — designed, built and released by me as the agency's founder.",
+      "summary": "A whole agency’s tasks and projects in one product. I designed, coded and shipped every part of it.",
       "shotAlt": "The Voltz Hub home page, presenting its task and project management product.",
-      "context": "Voltz Hub is Voltz Agency's own product. I founded Voltz, and I developed Voltz Hub end to end, alone — which means the requirements came from inside the company rather than from a client brief.",
+      "context": "Voltz Hub is the product of Voltz Agency, the agency I founded. The requirements came from inside the operation, and I built it end to end.",
       "challenge": "Task management and project management had to work as one product, not as two sets of screens that happen to share a login. That meant a single data model behind both, an interface fast enough to work inside all day, and state that stays legible as work moves.",
       "delivered": {
         "d1": "Task management and project management as one product.",
         "d2": "React and Vite front end, with Framer Motion carrying the interface motion.",
         "d3": "Supabase as the data, authentication and API layer.",
-        "d4": "Architecture, front end, back end, hardening and release — developed by me alone, 100%."
+        "d4": "Architecture, front end, back end, refinement and release, all done by me."
       },
-      "result": "Voltz Hub isn't sold — it's the product Voltz Agency runs its own operation on, so there's no external metric to report. What changed is qualitative: task tracking and project tracking, which used to live across spreadsheets and chat threads, now run from one product with a single data model behind both."
+      "result": "Tasks and projects used to be scattered across spreadsheets and chats. Now they run in one place. It is the tool Voltz Agency uses for its own operation."
     },
     "blumenns": {
       "name": "Blumenns",
       "type": "E-commerce with an admin panel",
-      "summary": "A semi-jewelry store — 925 silver and 18k gold plating — with an authenticated admin panel for managing the catalogue.",
+      "summary": "Online jewelry store for 925 silver plated in 18k gold, with its own admin panel to manage the catalog.",
       "shotAlt": "The Blumenns home page, presenting its semi-jewelry collection.",
-      "context": "Blumenns sells semi-jewelry: 925 sterling silver with 18k gold plating. The build is two products in one — a storefront where the pieces are presented, and an authenticated admin panel where the catalogue is maintained from inside the store instead of through a developer.",
-      "challenge": "One person had to build and secure both halves: a storefront that does the pieces justice, and an admin area behind authentication where products are created and edited without touching code.",
+      "context": "Blumenns sells jewelry in 925 silver plated in 18k gold. It is two products in one: the store, where the pieces are presented, and the login-protected panel, where the catalog is managed without depending on a developer.",
+      "challenge": "Build two halves that work together: a storefront that does justice to the pieces, and a protected admin area where products are created and edited without touching code.",
       "delivered": {
         "d1": "Storefront for the 925 silver and 18k gold-plated catalogue.",
         "d2": "Authenticated admin panel for product management.",
         "d3": "React and Vite across both the storefront and the admin panel.",
-        "d4": "Architecture, build, hardening and handoff — developed by me alone, 100%."
+        "d4": "Architecture, development, refinement and delivery, all done by me."
       },
-      "result": "No sales or traffic figures are tracked here, so none are reported. What changed is qualitative: before this build, updating the catalogue meant asking a developer to edit code. Now it's done from inside the authenticated admin panel — creating, pricing and retiring pieces without touching a single line."
+      "result": "Updating the catalog used to mean asking a developer for help. Now pieces are created, priced and removed in the panel, without touching a line of code."
     }
   },
   "sheet": {
@@ -206,9 +220,9 @@
     "heading": "Tell me what your company runs on.",
     "lead": "Send a short note about the system you need: what it has to do, who works inside it, and what it has to replace. I read and answer every message myself.",
     "cta": "Write to Ryan",
-    "status": "Open to full-time roles and projects",
+    "status": "Available for new projects",
     "note": "Write in English, Portuguese or Spanish — whichever you prefer.",
-    "whatsappMessage": "Hi Ryan, I saw your portfolio and I would like to talk about a system."
+    "whatsappMessage": "Hi Ryan! I saw your portfolio and I would like to talk about a project."
   },
   "titleBlock": {
     "drawnBy": "Drawn by",

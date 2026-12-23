@@ -2,48 +2,27 @@
   "lower": {
     "about": {
       "kicker": "Route of origin",
-      "heading": "One person, the whole delivery",
-      "lead": "I build custom business systems, and I have worked inside a company, on its internal systems and alongside its IT team. This is the route that brought me here.",
+      "heading": "You talk to the person who builds",
+      "lead": "I am a full stack developer. I started inside a company’s internal systems, alongside its IT team. Today I build complete websites, online stores and systems, and I use artificial intelligence to produce video and images of professional quality.",
       "l1": {
         "code": "Origin",
         "title": "Log Trade",
-        "body": "That is where I gained experience in logistics and customs brokerage. I worked on the company’s internal systems with PHP, Laravel, SQL and Firebird, and learned how an IT team works day to day."
+        "body": "This is where I learned how a company works from the inside. I worked on its internal systems with PHP, Laravel, SQL and Firebird, and gained experience in logistics and customs brokerage."
       },
       "l2": {
         "code": "Founded",
         "title": "Voltz Agency",
-        "body": "I founded the agency and personally develop its flagship systems, end to end."
+        "body": "I founded my own agency and personally develop its flagship systems, end to end."
       },
       "l3": {
         "code": "Now",
-        "title": "Open to a full-time role and to projects",
-        "body": "I take on projects directly with the company that needs the system. And if a good offer comes along, I am open to a full-time position (CLT, in Brazil) working within a team."
+        "title": "Client projects",
+        "body": "I build websites, stores and systems for companies and for people just starting out, with AI video and images when the project calls for it."
       },
       "portraitCode": "Consignee",
       "portraitAlt": "Portrait of Ryan Matheus, full-stack developer",
       "portraitCaption": "Ryan Matheus, founder of Voltz Agency",
-      "howHeading": "How a system gets delivered",
-      "s1": {
-        "title": "Requirements",
-        "body": "I map what the system has to do, who works inside it and what it replaces."
-      },
-      "s2": {
-        "title": "Architecture",
-        "body": "I design the data model and the structure of the system before building."
-      },
-      "s3": {
-        "title": "Build",
-        "body": "AI-accelerated development across front end and back end, directed by me."
-      },
-      "s4": {
-        "title": "Hardening",
-        "body": "Hands-on refinement: security, edge cases, finalization. Then my own auditing tool tests the system end to end."
-      },
-      "s5": {
-        "title": "Handoff",
-        "body": "The system goes live and is handed over."
-      },
-      "stackHeading": "Stack I work in"
+      "stackHeading": "Technologies I use"
     },
     "credentials": {
       "kicker": "Issued documents",
@@ -74,53 +53,70 @@
     },
     "projects": {
       "kicker": "Ledger",
-      "heading": "Other systems in production",
-      "lead": "Five more sites and stores I built that are live today. Each row opens the site.",
-      "colNo": "No.",
-      "colName": "Consignment",
-      "colType": "What it is",
-      "colDest": "Destination",
+      "heading": "Sites and stores you can open now",
+      "lead": "Eight live projects, filmed as they run. Click any of them to look around.",
       "opens": "Opens the live site in a new tab"
     },
     "faq": {
       "kicker": "Before you write",
-      "heading": "Working with one person",
+      "heading": "Frequently asked questions",
       "q1": {
-        "q": "Who actually builds the system?",
-        "a": "I do. I handle requirements, architecture, development across front end and back end, hardening and handoff myself. There is no team behind the name."
+        "q": "Who will build my project?",
+        "a": "I will, from start to finish. You talk directly to the person who designs, codes and publishes it, with no middlemen."
       },
       "q2": {
-        "q": "How does a project run?",
-        "a": "Five checkpoints: requirements, architecture, build, hardening, handoff. Before handoff, my own auditing tool tests the delivered system end to end."
+        "q": "How does a project work?",
+        "a": "Five steps: brief, planning, making, refinement and delivery. For systems, my own auditing tool tests everything end to end before release."
       },
       "q3": {
-        "q": "What kind of systems do you build?",
-        "a": "Business systems: CRM, ERP, e-commerce with its own admin, electronic invoicing (NF-e), compliance platforms, plus landing pages and corporate portfolios."
+        "q": "What kind of projects do you take on?",
+        "a": "Company websites, landing pages, portfolios, online stores and business systems such as CRM, ERP and admin panels. I also produce video and images with artificial intelligence to present your business."
       },
       "q4": {
         "q": "Which languages can we work in?",
         "a": "Portuguese, English or Spanish. Write in whichever you prefer."
       },
       "q5": {
-        "q": "How do we start?",
-        "a": "Send a short note by WhatsApp or email: what the system has to do, who works inside it, and what it has to replace. I read and answer every message myself."
+        "q": "How do I get started?",
+        "a": "Send me a WhatsApp message or an email about what you need. You do not need to have everything ready: I reply personally and plan the next steps with you."
       },
       "q6": {
-        "q": "Are you open to a full-time job?",
-        "a": "Yes. I am open to a full-time position (CLT, in Brazil) if the offer is a good one. At Log Trade I worked in the IT team on the company’s internal systems, with PHP, Laravel and databases, so I know how teamwork runs day to day. I keep taking on projects as well."
+        "q": "How do you use artificial intelligence?",
+        "a": "As a production tool. It speeds up video, images and part of the development, and I direct, review and finish everything before delivery."
       }
     },
     "contact": {
       "kicker": "Dispatch",
       "to": "To",
-      "heading": "Hiring, or need a system built?",
-      "lead": "For a role, tell me the position, the type of contract and where the description is. For a project, a short note is enough: what the system has to do and who works inside it. I answer myself.",
-      "whatsapp": "Message on WhatsApp",
+      "heading": "Ready to get your project off the ground?",
+      "lead": "Tell me in a few lines what you need. I read it, reply personally and show you where to start.",
+      "whatsapp": "Message me on WhatsApp",
       "copy": "Copy email address",
       "copied": "Email address copied",
       "langLabel": "Languages",
-      "langs": "I answer in Portuguese, English and Spanish.",
-      "hire": "Talk about a role"
+      "langs": "I answer in Portuguese, English and Spanish."
+    },
+    "services": {
+      "heading": "What I build for your business",
+      "lead": "From the first layout to launch, you deal with one person: the one who designs, codes and delivers.",
+      "s1": {
+        "title": "Websites and online stores",
+        "body": "Landing pages, company websites, portfolios and e-commerce with its own admin panel, so you can run your products without depending on anyone.",
+        "link": "See live sites"
+      },
+      "s2": {
+        "title": "Custom systems",
+        "body": "CRM, ERP, admin panels and electronic invoicing, designed around the routine of the people who use them every day.",
+        "link": "See the cases"
+      },
+      "s3": {
+        "title": "Video and images with AI",
+        "body": "Ads, reels, product images and visual identity. Artificial intelligence speeds up production. The direction, editing and finish are mine."
+      },
+      "videoLabel": "Video: Voltz ERP ad, in Portuguese",
+      "videoCaption": "Ad for Voltz ERP, a Voltz Agency product. Shortened version, in Portuguese.",
+      "ask": "Get my quote",
+      "videoPlay": "Watch with sound"
     }
   }
 }

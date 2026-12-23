@@ -19,7 +19,7 @@ export default function Marquee({ items }: { items: readonly string[] }) {
       el.dataset.running = 'true';
       const track = el.querySelector<HTMLElement>('[data-marquee-track]')!;
 
-      const loop = gsap.to(track, { xPercent: -50, ease: 'none', duration: 38, repeat: -1 });
+      const loop = gsap.to(track, { xPercent: -50, ease: 'none', duration: 38, repeat: -1, paused: true });
       let dir = 1;
       const pace = { v: 1 };
       const settle = gsap.quickTo(pace, 'v', {

@@ -47,7 +47,7 @@ export default function ThemeToggle({ className, ariaLabel = 'Alternar tema clar
       onClick={toggle}
       aria-label={ariaLabel}
       title="Alternar tema claro/escuro"
-      className={`relative flex h-11 w-11 lg:h-9 lg:w-9 shrink-0 items-center justify-center border border-[var(--rule)] bg-[var(--sheet)] text-[var(--ink-2)] transition-all duration-200 hover:border-[var(--brand)] hover:bg-[var(--field)] hover:text-[var(--brand-ink)] focus-visible:outline-2 focus-visible:outline-[var(--brand)] ${className ?? ''}`}
+      className={`relative flex h-11 w-11 lg:h-9 lg:w-9 shrink-0 items-center justify-center border border-[var(--rule)] bg-[var(--sheet)] text-[var(--ink-2)] transition-colors duration-200 hover:border-[var(--brand)] hover:bg-[var(--field)] hover:text-[var(--brand-ink)] focus-visible:outline-2 focus-visible:outline-[var(--brand)] ${className ?? ''}`}
     >
       <Sun size={15} className="hidden dark:block transition-transform duration-300 hover:rotate-45" />
       <Moon size={15} className="block dark:hidden transition-transform duration-300 hover:-rotate-12" />

@@ -16,3 +16,8 @@ overall-cla.webp  <-  https://overalclasuplementos.com.br/
 fipec.webp  <-  https://fipec.com.br/
 g7-comercio.webp  <-  https://g7comercio.com.br/
 grupo-educare.webp  <-  https://editoraeducare.com.br/
+
+Captured 2026-12-23:
+dellas-bolsas.webp  <-  https://dellasbolsaseacessorios.lovable.app/
+blumen-arquitetura.webp  <-  https://blumenarquitetura.com.br/
+xtreme-suplementos.webp  <-  https://xtreme-suplementos.vercel.app/

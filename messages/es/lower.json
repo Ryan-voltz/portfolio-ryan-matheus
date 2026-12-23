@@ -2,48 +2,27 @@
   "lower": {
     "about": {
       "kicker": "Ruta de origen",
-      "heading": "Una sola persona, la entrega completa",
-      "lead": "Construyo sistemas de gestión a medida y ya trabajé dentro de una empresa, en sus sistemas internos y junto a su equipo de TI. Esta es la ruta que me trajo hasta aquí.",
+      "heading": "Quien te atiende es quien lo hace",
+      "lead": "Soy desarrollador full stack. Empecé dentro de los sistemas internos de una empresa, junto a su equipo de TI. Hoy creo sitios, tiendas online y sistemas completos, y uso inteligencia artificial para producir videos e imágenes con calidad profesional.",
       "l1": {
         "code": "Origen",
         "title": "Log Trade",
-        "body": "Ahí adquirí experiencia en logística y despacho aduanero. Trabajé en los sistemas internos de la empresa con PHP, Laravel, SQL y Firebird, y aprendí cómo funciona el día a día de un equipo de TI."
+        "body": "Ahí aprendí cómo funciona una empresa por dentro. Trabajé en los sistemas internos con PHP, Laravel, SQL y Firebird y gané experiencia en logística y despacho aduanero."
       },
       "l2": {
         "code": "Fundación",
         "title": "Voltz Agency",
-        "body": "Fundé la agencia y desarrollo personalmente sus sistemas principales, de principio a fin."
+        "body": "Fundé mi propia agencia y desarrollo personalmente sus sistemas principales, de principio a fin."
       },
       "l3": {
         "code": "Hoy",
-        "title": "Abierto a empleo fijo y a proyectos",
-        "body": "Atiendo proyectos directamente con la empresa que necesita el sistema. Y, si llega una buena propuesta, estoy abierto a un empleo fijo (CLT, en Brasil) para trabajar dentro de un equipo."
+        "title": "Proyectos para clientes",
+        "body": "Creo sitios, tiendas y sistemas para empresas y para quien está empezando, con videos e imágenes hechos con IA cuando el proyecto lo pide."
       },
       "portraitCode": "Consignatario",
       "portraitAlt": "Retrato de Ryan Matheus, desarrollador full-stack",
       "portraitCaption": "Ryan Matheus, fundador de Voltz Agency",
-      "howHeading": "Cómo se entrega un sistema",
-      "s1": {
-        "title": "Requisitos",
-        "body": "Defino qué tiene que hacer el sistema, quién trabaja en él y qué reemplaza."
-      },
-      "s2": {
-        "title": "Arquitectura",
-        "body": "Diseño el modelo de datos y la estructura del sistema antes de construir."
-      },
-      "s3": {
-        "title": "Construcción",
-        "body": "Desarrollo acelerado por IA en front-end y back-end, dirigido por mí."
-      },
-      "s4": {
-        "title": "Refinamiento",
-        "body": "Refinamiento manual: seguridad, casos límite, finalización. Después, mi propia herramienta de auditoría prueba el sistema de principio a fin."
-      },
-      "s5": {
-        "title": "Entrega",
-        "body": "El sistema sale a producción y se entrega."
-      },
-      "stackHeading": "Tecnologías con las que trabajo"
+      "stackHeading": "Tecnologías que uso"
     },
     "credentials": {
       "kicker": "Documentos emitidos",
@@ -74,53 +53,70 @@
     },
     "projects": {
       "kicker": "Registro",
-      "heading": "Otros sistemas en producción",
-      "lead": "Cinco sitios y tiendas más que construí y que están en línea hoy. Cada fila abre el sitio.",
-      "colNo": "Nº",
-      "colName": "Carga",
-      "colType": "Qué es",
-      "colDest": "Destino",
+      "heading": "Sitios y tiendas para abrir ahora",
+      "lead": "Ocho proyectos en línea, filmados en funcionamiento. Haz clic en cualquiera para navegar.",
       "opens": "Abre el sitio en línea en una pestaña nueva"
     },
     "faq": {
       "kicker": "Antes de escribir",
-      "heading": "Trabajar con una sola persona",
+      "heading": "Preguntas frecuentes",
       "q1": {
-        "q": "¿Quién construye el sistema, en realidad?",
-        "a": "Yo. Me encargo personalmente de requisitos, arquitectura, desarrollo en front-end y back-end, refinamiento y entrega. No hay un equipo detrás del nombre."
+        "q": "¿Quién va a hacer mi proyecto?",
+        "a": "Yo, de principio a fin. Hablas directamente con quien diseña, programa y publica, sin intermediarios."
       },
       "q2": {
-        "q": "¿Cómo se desarrolla un proyecto?",
-        "a": "Cinco etapas: requisitos, arquitectura, construcción, refinamiento y entrega. Antes de la entrega, mi propia herramienta de auditoría prueba el sistema de principio a fin."
+        "q": "¿Cómo funciona un proyecto?",
+        "a": "Son cinco etapas: levantamiento, planificación, creación, refinamiento y entrega. En los sistemas, mi propia herramienta de auditoría prueba todo de principio a fin antes de publicar."
       },
       "q3": {
-        "q": "¿Qué tipo de sistemas construyes?",
-        "a": "Sistemas de gestión: CRM, ERP, e-commerce con panel propio, facturación electrónica (NF-e), plataformas de cumplimiento, además de landing pages y portafolios corporativos."
+        "q": "¿Qué tipo de proyectos haces?",
+        "a": "Sitios corporativos, landing pages, portafolios, tiendas online y sistemas de gestión como CRM, ERP y paneles administrativos. También produzco videos e imágenes con inteligencia artificial para presentar tu negocio."
       },
       "q4": {
         "q": "¿En qué idiomas podemos trabajar?",
         "a": "Español, inglés o portugués. Escribe en el que prefieras."
       },
       "q5": {
-        "q": "¿Cómo empezamos?",
-        "a": "Envía un resumen corto por WhatsApp o correo: qué tiene que hacer el sistema, quién trabaja en él y qué tiene que reemplazar. Leo y respondo cada mensaje personalmente."
+        "q": "¿Cómo empiezo?",
+        "a": "Envíame un mensaje por WhatsApp o correo contándome qué necesitas. No hace falta tenerlo todo listo: respondo personalmente y organizo los próximos pasos contigo."
       },
       "q6": {
-        "q": "¿Aceptas un empleo fijo?",
-        "a": "Sí. Estoy abierto a un empleo fijo (CLT, en Brasil) si la propuesta es buena. En Log Trade trabajé en el equipo de TI, en los sistemas internos de la empresa, con PHP, Laravel y bases de datos, así que conozco la rutina del trabajo en equipo. También sigo atendiendo proyectos."
+        "q": "¿Cómo usas la inteligencia artificial?",
+        "a": "Como herramienta de producción. Acelera videos, imágenes y parte del desarrollo, y yo dirijo, reviso y termino todo antes de entregar."
       }
     },
     "contact": {
       "kicker": "Despacho",
       "to": "Para",
-      "heading": "¿Tienes una vacante o un sistema por construir?",
-      "lead": "Para una vacante, cuéntame el puesto, el tipo de contrato y dónde está la descripción. Para un proyecto, basta un resumen corto: qué tiene que hacer el sistema y quién trabaja en él. Respondo yo mismo.",
+      "heading": "¿Hacemos realidad tu proyecto?",
+      "lead": "Cuéntame en pocas líneas qué necesitas. Lo leo, respondo personalmente y te muestro por dónde empezar.",
       "whatsapp": "Escribir por WhatsApp",
       "copy": "Copiar dirección de correo",
       "copied": "Dirección de correo copiada",
       "langLabel": "Idiomas",
-      "langs": "Respondo en español, inglés y portugués.",
-      "hire": "Hablar sobre una vacante"
+      "langs": "Respondo en español, inglés y portugués."
+    },
+    "services": {
+      "heading": "Lo que construyo para tu negocio",
+      "lead": "Del primer diseño a la publicación, tratas con una sola persona: quien diseña, programa y entrega.",
+      "s1": {
+        "title": "Sitios y tiendas online",
+        "body": "Landing pages, sitios corporativos, portafolios y e-commerce con panel propio, para que gestiones tus productos sin depender de nadie.",
+        "link": "Ver sitios en línea"
+      },
+      "s2": {
+        "title": "Sistemas a medida",
+        "body": "CRM, ERP, paneles administrativos y facturación electrónica, diseñados para la rutina de quienes los usan todos los días.",
+        "link": "Ver los casos"
+      },
+      "s3": {
+        "title": "Videos e imágenes con IA",
+        "body": "Anuncios, reels, imágenes de producto e identidad visual. La inteligencia artificial acelera la producción. La dirección, la edición y el acabado son míos."
+      },
+      "videoLabel": "Video: anuncio de Voltz ERP, en portugués",
+      "videoCaption": "Anuncio de Voltz ERP, producto de Voltz Agency. Versión reducida, en portugués.",
+      "ask": "Pedir mi presupuesto",
+      "videoPlay": "Ver con sonido"
     }
   }
 }

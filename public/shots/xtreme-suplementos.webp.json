@@ -1,0 +1,4 @@
+{
+  "prompt": "SOURCED, NOT GENERATED. Automated headless-Chromium screenshot of the live production site https://xtreme-suplementos.vercel.app/, captured at 1440x900 @2x on 2026-12-23 and downscaled to 1600px wide WebP (quality 78). Real page built by Ryan Matheus. No AI generation, no stock, no compositing. Recapture with: node scripts/capture-sites.mjs xtreme-suplementos",
+  "createdAt": "2026-12-23T00:00:00.000Z"
+}

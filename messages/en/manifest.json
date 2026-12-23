@@ -2,46 +2,43 @@
   "manifest": {
     "kicker": "Delivery manifest",
     "consignee": "Consignee",
-    "offer": "I build custom business systems, such as CRM, ERP, e-commerce with admin panels and compliance platforms, and I run every stage myself, from requirements to handoff.",
-    "dispatch": "Request a quote on WhatsApp",
+    "offer": "I turn your idea into a website, an online store or a complete system, from design to database. And I use artificial intelligence to create video and images with a professional finish.",
+    "dispatch": "Get a quote on WhatsApp",
     "copyEmail": "Copy email",
     "copied": "Email copied",
     "facts": {
-      "live": "8 systems live",
-      "years": "3+ years in production",
-      "languages": "Working in EN · PT · ES",
-      "open": "Open to full-time roles"
+      "live": "11 projects live",
+      "years": "3+ years of experience",
+      "languages": "Working in EN · PT · ES"
     },
-    "checkpointsLabel": "Clearance checkpoints",
-    "checkpointsNote": "Every checkpoint goes through the same hand.",
     "stamp": "Cleared",
     "stampBy": "R. Matheus",
     "checkpoints": {
       "c1": {
-        "name": "Requirements",
-        "detail": "What the system has to do, and who works inside it."
+        "name": "Brief",
+        "detail": "You tell me the goal, and I work out what has to be done and for whom."
       },
       "c2": {
-        "name": "Architecture",
-        "detail": "Data model, screens and integrations settled before the code."
+        "name": "Planning",
+        "detail": "Structure, screens and script settled before the first line of code."
       },
       "c3": {
-        "name": "Build",
-        "detail": "Front-end and back-end, from the database to the interface."
+        "name": "Making",
+        "detail": "The project takes shape, from the first layout to the complete version."
       },
       "c4": {
-        "name": "Hardening",
-        "detail": "Security, edge cases and an end-to-end audit run with my own tool."
+        "name": "Refinement",
+        "detail": "Testing, security and finish. Systems also go through an audit with my own tool."
       },
       "c5": {
-        "name": "Handoff",
-        "detail": "Published, tested and handed over to the operation."
+        "name": "Delivery",
+        "detail": "Everything published, tested and ready to use."
       }
     },
     "cases": {
       "kicker": "Cleared consignments",
-      "heading": "Three systems I built alone, end to end.",
-      "lead": "Each one is live, and each one has its own manifest: context, stack and what was delivered.",
+      "heading": "Three systems I built from scratch",
+      "lead": "Open a case to see the challenge, the solution and what was delivered.",
       "consignment": "Consignment",
       "destination": "Destination",
       "cargo": "Stack",
@@ -49,10 +46,16 @@
       "liveStamp": "Live",
       "openManifest": "Open the full case",
       "visit": "See it live",
-      "author": "Built by Ryan Matheus, 100%"
+      "author": "All built by Ryan Matheus"
     },
-    "hire": "Talk about a role",
-    "hireMessage": "Hi Ryan! I saw your portfolio and I have a role that could be a fit for you. Can we talk?",
-    "openLine": "I am open to a full-time role and to projects, and I have worked on internal systems inside an IT team."
+    "openLine": "You talk directly to the person who builds it.",
+    "processHeading": "From idea to live in five steps",
+    "deck": {
+      "label": "Live projects",
+      "pause": "Pause the sequence",
+      "play": "Resume the sequence",
+      "next": "Next project"
+    },
+    "seeWork": "See projects"
   }
 }

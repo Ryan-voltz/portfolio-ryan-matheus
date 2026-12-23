@@ -123,6 +123,12 @@
   gap: 1rem;
   padding-block: var(--row-y);
   border-bottom: 1px solid var(--rule);
+  transition: border-color var(--dur-micro) var(--ease-out);
+}
+/* Only links lift on hover. A transform transition on a row GSAP moves would
+   smooth the same motion twice and make it drag. */
+a.mf-row:not([data-rise], [data-case-row]),
+.mf-row[data-interactive]:not([data-rise], [data-case-row]) {
   transition:
     transform var(--dur-micro) var(--ease-out),
     border-color var(--dur-micro) var(--ease-out);
@@ -495,23 +501,44 @@ html:not(.js-motion) .mf-stamp[data-strike] {
   }
 }
 
+/* Stand-in for Martian Mono while it loads, scaled to the same letter width. */
+@font-face {
+  font-family: 'Mono Fallback';
+  src: local('Courier New'), local('CourierNewPSMT'), local('Menlo'), local('Liberation Mono'), local('Droid Sans Mono');
+  size-adjust: 108.7%;
+}
+
 /* --- Motion layers --------------------------------------------------------
    Only what moves during the pinned scrub is promoted, nothing else. */
-[data-case-shot],
-[data-case-sheet] {
-  will-change: transform;
-  backface-visibility: hidden;
+@media (min-width: 1024px) {
+  [data-case-drift] {
+    will-change: transform;
+  }
 }
 
 /* --- Section wipe ----------------------------------------------------------
    A wedge of the section's own ground cut into the one above. It is scaled by
    --wipe (1 → 0 on scroll), so the scrub moves a transform and nothing else.
+   --wipe is registered as non-inheriting: otherwise every scrub frame would
+   recalculate the style of everything inside the section. Only ::before
+   opts back in.
    Without JS --wipe is 0 and the edge is simply straight. */
+@property --wipe {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
 .mf-wipe {
   position: relative;
   --wipe: 0;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .js-motion .mf-wipe {
+    --wipe: 1;
+  }
+}
 .mf-wipe::before {
+  --wipe: inherit;
   content: '';
   position: absolute;
   inset-inline: 0;
@@ -548,7 +575,6 @@ html:not(.js-motion) [data-case] > .sheet { height: auto; }
   overflow: hidden;
   background: var(--field);
   pointer-events: none;
-  will-change: transform, width, height;
 }
 .mf-flip img {
   display: block;
@@ -567,6 +593,7 @@ html:not(.js-motion) [data-case] > .sheet { height: auto; }
   z-index: 90;
   pointer-events: none;
   visibility: hidden;
+  contain: strict;
   border-radius: 999px;
   will-change: transform;
 }
@@ -623,6 +650,126 @@ html.has-cursor .mf-ghost:hover {
   transform: none;
 }
 
+/* --- Split title lines: room for descenders inside the mask --------------- */
+.mf-line {
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+/* --- Hero deck -------------------------------------------------------------
+   Sheets are layers only while the deck is in view: the shuffle composites. */
+.mf-deck-card {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 1px solid var(--rule-strong);
+  background: var(--sheet);
+  transform-origin: 0 100%;
+}
+[data-live] > .mf-deck-card {
+  will-change: transform, opacity;
+}
+.mf-deck-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--rule-strong);
+  color: var(--ink);
+  transition: background-color var(--dur-ui) var(--ease-out), border-color var(--dur-ui) var(--ease-out);
+}
+.mf-deck-btn:hover {
+  border-color: var(--stamp);
+  background: var(--stamp-wash);
+}
+
+/* --- Site reels: the filmed site fades in over its screenshot -------------- */
+.mf-reel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  opacity: 0;
+  transition: opacity 500ms var(--ease-out);
+  pointer-events: none;
+}
+.mf-reel[data-on] {
+  opacity: 1;
+}
+
+/* --- Service video --------------------------------------------------------- */
+.mf-video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--rule-strong);
+  background: #000;
+}
+
+/* --- Site gallery ---------------------------------------------------------- */
+.mf-out {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--rule-strong);
+  color: var(--stamp-ink);
+  transition: background-color var(--dur-ui) var(--ease-out), color var(--dur-ui) var(--ease-out), transform var(--dur-ui) var(--ease-out);
+}
+.group:hover .mf-out {
+  background: var(--stamp);
+  color: #fff;
+  transform: translate(4px, -4px);
+}
+
+/* --- Process route: down the left on small screens, across the top on large */
+.mf-route {
+  position: absolute;
+  top: 0.6rem;
+  bottom: 0;
+  left: calc(clamp(0.75rem, 3vw, 2.25rem) + 6px);
+  width: 2px;
+  background: var(--rule-strong);
+}
+.mf-route i {
+  position: absolute;
+  inset: 0;
+  background: var(--stamp);
+  transform-origin: 0 0;
+}
+.mf-route-node {
+  position: absolute;
+  left: 0;
+  top: 0.55rem;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--rule-strong);
+  background: var(--sheet);
+  transform: rotate(45deg);
+  transition: background-color var(--dur-ui) var(--ease-out), border-color var(--dur-ui) var(--ease-out), transform var(--dur-enter) var(--ease-out);
+}
+[data-cleared] .mf-route-node {
+  border-color: var(--stamp);
+  background: var(--stamp);
+  transform: rotate(225deg);
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .mf-route { left: calc(clamp(1.5rem, 4vw, 3.5rem) + 6px); }
+}
+@media (min-width: 1024px) {
+  .mf-route {
+    top: 6px;
+    bottom: auto;
+    height: 2px;
+    width: auto;
+    left: clamp(1.5rem, 4vw, 3.5rem);
+    right: 0;
+  }
+  .mf-route-node { top: 0; }
+}
+
 /* --- Route rail (≥1024px, JS on) ------------------------------------------ */
 .mf-rail {
   display: none;
@@ -637,21 +784,16 @@ html.has-cursor .mf-ghost:hover {
   width: 2px;
   pointer-events: none;
 }
-.mf-rail-svg {
+.mf-rail-line {
   position: absolute;
   inset: 0;
-  width: 2px;
-  height: 100%;
-  overflow: visible;
+  background: color-mix(in oklab, #94a3b8 30%, transparent);
+  transform-origin: 50% 0;
 }
-.mf-rail-svg line {
-  stroke-width: 1.5;
-}
-.mf-rail-svg [data-rail-base] {
-  stroke: color-mix(in oklab, #94a3b8 30%, transparent);
-}
-.mf-rail-svg [data-rail-draw] {
-  stroke: #3b82f6;
+.mf-rail-line.is-drawn {
+  background: #3b82f6;
+  transform: scaleY(0);
+  will-change: transform;
 }
 .mf-rail-stop {
   position: absolute;
@@ -721,10 +863,28 @@ html.has-cursor .mf-ghost:hover {
    Fail-safe: if the script never runs, they appear after 2.5s on their own. */
 .js-motion [data-hero-name],
 .js-motion [data-hero-rise],
-.js-motion [data-cp-row],
 .js-motion [data-case-name] {
   visibility: hidden;
   animation: mf-failsafe 0s linear 2.5s forwards;
+}
+/* Hero text enters in CSS, so it shows at first paint instead of waiting for
+   the scripts to load, and it runs off the main thread. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-hero-in] {
+    animation: mf-hero-in 900ms cubic-bezier(0.16, 1, 0.3, 1) 60ms backwards;
+  }
+  [data-hero-in]:nth-of-type(2n) {
+    animation-delay: 130ms;
+  }
+  div[data-hero-in] {
+    animation-delay: 200ms;
+  }
+  ul[data-hero-in] {
+    animation-delay: 270ms;
+  }
+}
+@keyframes mf-hero-in {
+  from { opacity: 0; transform: translateY(22px); }
 }
 @keyframes mf-failsafe {
   to { visibility: visible; }
@@ -732,7 +892,6 @@ html.has-cursor .mf-ghost:hover {
 @media (prefers-reduced-motion: reduce) {
   .js-motion [data-hero-name],
   .js-motion [data-hero-rise],
-  .js-motion [data-cp-row],
   .js-motion [data-case-name] {
     visibility: visible;
     animation: none;

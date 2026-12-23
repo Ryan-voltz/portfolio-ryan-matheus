@@ -8,9 +8,10 @@ export default async function TitleBlock() {
   const t = await getTranslations('titleBlock');
   const h = await getTranslations('home');
   const c = await getTranslations('contact');
+  const r = await getTranslations('meta');
 
   const cells = [
-    { label: t('drawnBy'), value: site.name, sub: site.headline },
+    { label: t('drawnBy'), value: site.name, sub: r('role') },
     { label: t('drawing'), value: site.drawingNumber, sub: site.domain },
     {
       label: t('contact'),
@@ -47,7 +48,7 @@ export default async function TitleBlock() {
                 className="brand-logo-dark h-9 sm:h-11 md:h-12 w-auto transition-transform duration-200 hover:scale-[1.02]"
               />
             </div>
-            <p className="mf-code normal-case tracking-[0.04em]">{site.headline}</p>
+            <p className="mf-code normal-case tracking-[0.04em]">{r('role')}</p>
           </div>
 
           <div className="flex items-center gap-4">

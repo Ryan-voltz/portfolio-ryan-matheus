@@ -26,6 +26,8 @@ A personal portfolio that converts evaluation into a first conversation by email
 
 ## Positioning
 
+**Updated by Ryan (2026-12-23):** he presents himself as a Full Stack Developer who also uses artificial intelligence to produce video and images professionally. No CLT or job-seeking copy anywhere. The title stays "Full Stack Developer" alone: AI, video and logos never go in it. Services: websites and online stores, custom systems, AI video and images.
+
 Ryan builds *business systems*, not marketing sites — CRM, ERP, e-commerce with admin panels, and compliance/financial platforms — and he owns the entire delivery himself: requirements and system architecture, AI-accelerated development across front-end and back-end, and hands-on refinement (security, edge cases, finalization) before every handoff. He built his own automated auditing tool to test delivered systems end-to-end. All three featured cases were developed by him personally, alone, 100%.
 
 The differentiator a neighboring freelancer could not truthfully copy: sole authorship of production systems that companies actually run on, across three industries, plus a self-built end-to-end auditing tool for the handoff.
@@ -52,7 +54,7 @@ Site structure is fixed by the brief:
 ## Brand Commitments
 
 - Name: **Ryan Matheus**
-- Headline: **"Full-Stack Developer — Custom CRM/ERP, E-commerce & Business Systems"**
+- Headline: **"Full-Stack Developer — Systems, Websites, AI Video & Logos"**
 - Contact email: **ryan.voltzagency@gmail.com**
 - LinkedIn: https://www.linkedin.com/in/ryan-matheus-7955b2231/
 - GitHub: https://github.com/Ryan-voltz
